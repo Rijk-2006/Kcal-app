@@ -67,6 +67,10 @@ test('het plan klopt voor het standaardvoorbeeld', async ({ page }) => {
   await naarPlan(page);
   // 68 kg, 180 cm, 20 jaar, man: rust 1710, x 1,65 = 2822, + 15% = 3245, afgerond 3240
   await expect(page.locator('#p-kcal')).toHaveText('3.240', { timeout: 3000 });
+  // Top 3 bovenaan: kcal, eiwit en training
+  await expect(page.locator('#top3 li')).toHaveCount(3);
+  await expect(page.locator('#top3')).toContainText('3.240');
+  await expect(page.locator('#top3')).toContainText('trainen per week');
 });
 
 test('wie niet traint, krijgt trainingsadvies en een kleiner overschot', async ({ page }) => {

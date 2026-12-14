@@ -16,6 +16,14 @@
   --lime: #B6EE3C; --lime-ink: #142003; --amber: #F0A541;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* Kleurenthema's (test). Een thema geeft alleen andere waarden aan dezelfde kleurnamen. */
+[data-theme="forest"] { --canvas: #0F241B; --card: #17382B; --raised: #21473A; --text: #EEF3EE; --soft: #C3D1C8; --muted: #A1B5A9; --dim: #5F786B; --lime: #CDB8E6; --lime-ink: #231833; }
+[data-theme="dusk"] { --canvas: #1A1C2B; --card: #23253A; --raised: #2E3149; --text: #EEF0F5; --soft: #C4C9D6; --muted: #959FB3; --dim: #646B80; --lime: #B9C6DE; --lime-ink: #1A1C2B; }
+[data-theme="moss"] { --canvas: #E3E9D6; --card: #F2F5EC; --raised: #D5DDC7; --text: #1C2418; --soft: #36432F; --muted: #535F4B; --dim: #7A8671; --lime: #4A6340; --lime-ink: #FFFFFF; --amber: #9A5B0B; }
+.themes { display: flex; gap: 6px; align-items: center; max-width: 440px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) 20px 0; font-size: 13px; color: var(--muted); }
+.themes button { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--soft); font-size: 13px; }
+.themes button[aria-pressed="true"] { background: var(--text); color: var(--canvas); border-color: var(--text); }
+.themes .demo { margin-left: auto; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html, body { background: var(--canvas); }
@@ -56,7 +64,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .opt small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.35; margin-top: 2px; }
 .opt .tick { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--dim); display: grid; place-items: center; transition: all 200ms var(--ease); }
 .opt .tick svg { width: 13px; height: 13px; opacity: 0; color: var(--lime-ink); }
-.opt[aria-pressed="true"] { border-color: var(--lime); background: #1F1F14; }
+.opt[aria-pressed="true"] { border-color: var(--lime); background: color-mix(in srgb, var(--lime) 7%, var(--canvas)); }
 .opt[aria-pressed="true"] .tick { background: var(--lime); border-color: var(--lime); }
 .opt[aria-pressed="true"] .tick svg { opacity: 1; }
 .opt.multi .tick { border-radius: 7px; }
@@ -80,10 +88,10 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .stepper output { min-width: 96px; text-align: center; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .stepper output small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 3px; }
 .stepper .field, .own-box .field { min-width: 104px; height: 44px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding: 0 8px; border-radius: 12px; background: var(--canvas); border: 1.5px solid var(--line-strong); cursor: text; transition: border-color 200ms var(--ease), background 200ms var(--ease); align-items: center; }
-.stepper .field:focus-within, .own-box .field:focus-within { border-color: var(--lime); background: #1F1F14; }
+.stepper .field:focus-within, .own-box .field:focus-within { border-color: var(--lime); background: color-mix(in srgb, var(--lime) 7%, var(--canvas)); }
 .stepper .field input, .own-box .field input { width: 3.6ch; background: none; border: 0; outline: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-align: right; padding: 0; -moz-appearance: textfield; }
 .stepper .field small, .own-box .field small { font-size: 13px; color: var(--muted); font-weight: 500; }
-.stepper .field:hover, .own-box .field:hover { border-color: rgba(255,236,214,.28); }
+.stepper .field:hover, .own-box .field:hover { border-color: color-mix(in srgb, var(--text) 28%, transparent); }
 .type-hint { color: var(--dim); font-size: 12.5px; margin: 2px 2px 0; }
 .num.bad .field { border-color: var(--amber); }
 .num.own { padding: 6px 6px 6px 18px; margin-top: -2px; }
@@ -101,7 +109,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 
 /* welcome */
 .welcome .art { width: min(100%, 300px); aspect-ratio: 1; margin: 10px auto 18px; position: relative; }
-.welcome .art::before { content: ""; position: absolute; inset: 24%; border-radius: 50%; background: radial-gradient(circle, rgba(182,238,60,.22), transparent 70%); filter: blur(22px); }
+.welcome .art::before { content: ""; position: absolute; inset: 24%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--lime) 22%, transparent), transparent 70%); filter: blur(22px); }
 .welcome .art svg { position: relative; width: 100%; height: 100%; }
 .draw { stroke-dasharray: 704; stroke-dashoffset: 704; animation: draw 1600ms var(--ease) 200ms forwards; }
 @keyframes draw { to { stroke-dashoffset: 211; } }
@@ -115,7 +123,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .trust .ic svg { width: 18px; height: 18px; }
 
 /* safety notice */
-.notice { margin-top: 14px; padding: 16px; border-radius: 18px; background: rgba(240,165,65,.08); border: 1px solid rgba(240,165,65,.28); color: var(--soft); font-size: 14.5px; }
+.notice { margin-top: 14px; padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--amber) 8%, transparent); border: 1px solid color-mix(in srgb, var(--amber) 28%, transparent); color: var(--soft); font-size: 14.5px; }
 .notice b { color: var(--amber); display: block; margin-bottom: 4px; font-size: 15px; }
 .notice a { color: var(--text); }
 
@@ -158,6 +166,16 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .promise li svg { width: 18px; height: 18px; color: var(--lime); margin-top: 1px; }
 .reason { color: var(--soft); font-size: 14.5px; text-align: center; margin: -2px 0 12px; }
 .reason b { color: var(--text); }
+/* Top 3: de drie dingen om te onthouden. Valt op door een eigen vlak, grote heldere getallen en de rest gedimd; geen extra kleur. */
+.top3 { margin: 4px 0 6px; padding: 14px 16px 6px; border-radius: 20px; background: var(--raised); }
+.top3 h2 { font-size: 15px; font-weight: 600; color: var(--soft); margin: 0 0 6px; }
+.top3 ol { list-style: none; margin: 0; padding: 0; }
+.top3 li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; padding: 10px 0; }
+.top3 li + li { border-top: 1px solid var(--line); }
+.top3 .n { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+.top3 .n small { font-size: 14px; font-weight: 600; margin-left: 2px; }
+.top3 .t { color: var(--text); font-size: 15px; font-weight: 600; }
+.top3 .t span { display: block; color: var(--muted); font-size: 13.5px; font-weight: 500; margin-top: 1px; }
 .day .dh { padding: 16px 16px 4px; display: grid; gap: 2px; }
 .day .dh b { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .day .dh span { color: var(--muted); font-size: 13px; }
@@ -176,7 +194,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .you ul { list-style: none; padding: 8px 16px 6px; margin: 0; display: grid; gap: 14px; }
 .you ul > li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
 .you ul > li .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; color: var(--soft); }
-.you ul > li.key .ic { background: rgba(182,238,60,.14); color: var(--lime); }
+.you ul > li.key .ic { background: color-mix(in srgb, var(--lime) 14%, transparent); color: var(--lime); }
 .you ul > li .ic svg { width: 18px; height: 18px; }
 .you ul > li b { display: block; font-size: 15px; font-weight: 600; }
 .you ul > li span.d { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; margin-top: 2px; }
@@ -196,7 +214,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .tp .dh span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
 .tp .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 10px 16px 4px; }
 .tp .week span { text-align: center; font-size: 12px; font-weight: 600; color: var(--dim); padding: 7px 0; border-radius: 10px; background: var(--raised); }
-.tp .week span.on { background: rgba(182,238,60,.14); color: var(--lime); }
+.tp .week span.on { background: color-mix(in srgb, var(--lime) 14%, transparent); color: var(--lime); }
 .tp .sess { display: grid; gap: 8px; padding: 10px 16px 4px; }
 .tp .s { padding: 12px 14px; border-radius: 14px; background: var(--raised); }
 .tp .s b { font-size: 15px; font-weight: 700; }
@@ -212,20 +230,25 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 </style>
 </head>
 <body>
+<!-- Alleen voor de test: wissel tussen kleurenthema's -->
+<div class="themes" role="group" aria-label="Kleurenthema">
+  <button data-theme-btn="">Warm</button><button data-theme-btn="forest">Forest</button><button data-theme-btn="dusk">Dusk</button><button data-theme-btn="moss">Moss</button>
+  <button class="demo" id="demo">Voorbeeldplan</button>
+</div>
 <main class="shell">
   <div class="bar" id="bar" hidden>
     <button class="back" id="back" aria-label="Vorige vraag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="prog" aria-live="polite"><span id="prog-t">Vraag 1 van 7</span>
-      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="#28231D" stroke-width="4"/><circle class="arc" id="prog-arc" cx="14" cy="14" r="11" fill="none" stroke="#B6EE3C" stroke-width="4" stroke-linecap="round" transform="rotate(-90 14 14)" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg></div>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" style="stroke:var(--raised)" stroke-width="4"/><circle class="arc" id="prog-arc" cx="14" cy="14" r="11" fill="none" style="stroke:var(--lime)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 14 14)" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg></div>
   </div>
 
   <!-- 0. Welkom -->
   <section class="step welcome on" data-step="welkom">
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 300 300">
-        <circle cx="150" cy="150" r="138" fill="none" stroke="rgba(255,236,214,.08)"/>
-        <circle cx="150" cy="150" r="112" fill="none" stroke="#28231D" stroke-width="14"/>
-        <circle class="draw" cx="150" cy="150" r="112" fill="none" stroke="#B6EE3C" stroke-width="14" stroke-linecap="round" transform="rotate(-90 150 150)"/>
+        <circle cx="150" cy="150" r="138" fill="none" style="stroke:color-mix(in srgb, var(--text) 8%, transparent)"/>
+        <circle cx="150" cy="150" r="112" fill="none" style="stroke:var(--raised)" stroke-width="14"/>
+        <circle class="draw" cx="150" cy="150" r="112" fill="none" style="stroke:var(--lime)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 150 150)"/>
         <g id="welcome-dots"></g>
       </svg>
     </div>
@@ -427,6 +450,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
     <div class="dial"><svg id="plan-dial" viewBox="0 0 340 340" role="img" aria-label="Je eetmomenten over de dag"></svg>
       <div class="center"><div class="big" id="p-kcal">0</div><div class="lbl">kcal per dag</div></div></div>
     <p class="reason" id="reason"></p>
+    <div class="top3" id="top3"></div>
     <div class="cards" id="cards">
     <div class="fact you" id="you" open-state="0"></div>
     <div class="fact tp" id="tp" open-state="0"></div>
@@ -448,6 +472,16 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+/* ---------- kleurenthema (test) ---------- */
+function setTheme(t) {
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  document.querySelectorAll('[data-theme-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeBtn === t));
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim();
+  localStorage.setItem('kcal-thema', t);
+}
+document.querySelectorAll('[data-theme-btn]').forEach(b => b.onclick = () => setTheme(b.dataset.themeBtn));
+setTheme(localStorage.getItem('kcal-thema') || '');
+
 /* ---------- bronnen ---------- */
 const SRC = {
   mifflin: { t: 'Mifflin MD, St Jeor ST e.a. (1990). A new predictive equation for resting energy expenditure in healthy individuals. American Journal of Clinical Nutrition, 51(2), 241–247.', u: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
@@ -517,7 +551,13 @@ const fmt = n => Math.round(n).toLocaleString('nl-NL');
 const dec = (n, d = 1) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
 const hm = t => { t = ((t % 24) + 24) % 24; const h = Math.floor(t), m = Math.round((t - h) * 60); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; };
 const NS = 'http://www.w3.org/2000/svg';
-const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const svgEl = (tag, attrs) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  // kleuren uit het thema (var(--...)) werken alleen via style
+  for (const k of ['fill', 'stroke']) if (/^(var|color-mix)\(/.test(attrs[k] || '')) e.style[k] = attrs[k];
+  return e;
+};
 
 /* ---------- stappen ---------- */
 const steps = [...document.querySelectorAll('.step')];
@@ -540,6 +580,7 @@ function show(i, dir = 1) {
   check();
 }
 document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => show(cur + 1));
+$('#demo').onclick = () => { Object.assign(A, { goal: 'spier', why: ['sterker'], sex: 'm', work: 'zit', sessions: 3, exp: 'mid', days: 3, place: 'gym', time: 45, pain: 'nee', appetite: 'lastig', sport: 0, pref: 'any', diet: ['geen'], safety: ['geen'] }); show(steps.length - 1); };
 $('#back').onclick = () => show(Math.max(0, cur - 1), -1);
 
 /* ---------- keuzes ---------- */
@@ -709,16 +750,16 @@ function drawProj(rFast = 0.005, rSlow = 0.0025, rMid = null, svgSel = '#proj', 
   let ticks = '';
   const months = Math.ceil(ws / 4.35);
   const stepM = months > 12 ? 3 : months > 6 ? 2 : 1;
-  for (let m = 0; m <= months; m += stepM) { const w = m * 4.35; if (w > ws) break; const d = new Date(); d.setMonth(d.getMonth() + m); ticks += `<text x="${x(w)}" y="${H - 8}" fill="#5F574D" font-size="10" font-weight="600" text-anchor="middle">${m === 0 ? 'nu' : MONTHS[d.getMonth()]}</text>`; }
+  for (let m = 0; m <= months; m += stepM) { const w = m * 4.35; if (w > ws) break; const d = new Date(); d.setMonth(d.getMonth() + m); ticks += `<text x="${x(w)}" y="${H - 8}" style="fill:var(--dim)" font-size="10" font-weight="600" text-anchor="middle">${m === 0 ? 'nu' : MONTHS[d.getMonth()]}</text>`; }
   svg.innerHTML = `
-    <line x1="${L}" x2="${W - R}" y1="${y(A.target)}" y2="${y(A.target)}" stroke="rgba(255,236,214,.18)" stroke-dasharray="3 4"/>
-    <text x="${L - 6}" y="${y(A.target) + 4}" fill="#C9BFB2" font-size="10.5" font-weight="700" text-anchor="end">${dec(A.target, A.target % 1 ? 1 : 0)}</text>
-    <text x="${L - 6}" y="${y(A.weight) + 4}" fill="#5F574D" font-size="10.5" font-weight="600" text-anchor="end">${dec(A.weight, A.weight % 1 ? 1 : 0)}</text>
-    <path d="${band}" fill="rgba(182,238,60,.12)"/>
-    <path d="${f.d}" fill="none" stroke="rgba(182,238,60,.45)" stroke-width="1.5"/>
-    <path d="${s.d}" fill="none" stroke="rgba(182,238,60,.45)" stroke-width="1.5"/>
-    ${rMid ? `<path d="${line(rMid).d}" fill="none" stroke="#B6EE3C" stroke-width="2.5" stroke-linecap="round"/>` : ''}
-    <circle cx="${x(0)}" cy="${y(A.weight)}" r="4.5" fill="#F5EEE4"/>
+    <line x1="${L}" x2="${W - R}" y1="${y(A.target)}" y2="${y(A.target)}" style="stroke:color-mix(in srgb, var(--text) 18%, transparent)" stroke-dasharray="3 4"/>
+    <text x="${L - 6}" y="${y(A.target) + 4}" style="fill:var(--soft)" font-size="10.5" font-weight="700" text-anchor="end">${dec(A.target, A.target % 1 ? 1 : 0)}</text>
+    <text x="${L - 6}" y="${y(A.weight) + 4}" style="fill:var(--dim)" font-size="10.5" font-weight="600" text-anchor="end">${dec(A.weight, A.weight % 1 ? 1 : 0)}</text>
+    <path d="${band}" style="fill:color-mix(in srgb, var(--lime) 12%, transparent)"/>
+    <path d="${f.d}" fill="none" style="stroke:color-mix(in srgb, var(--lime) 45%, transparent)" stroke-width="1.5"/>
+    <path d="${s.d}" fill="none" style="stroke:color-mix(in srgb, var(--lime) 45%, transparent)" stroke-width="1.5"/>
+    ${rMid ? `<path d="${line(rMid).d}" fill="none" style="stroke:var(--lime)" stroke-width="2.5" stroke-linecap="round"/>` : ''}
+    <circle cx="${x(0)}" cy="${y(A.weight)}" r="4.5" style="fill:var(--text)"/>
     ${ticks}`;
   txt.innerHTML = rMid
     ? `Bij jouw tempo ben je rond <b>${inWeeks(weeksTo(A.weight, A.target, rMid))}</b> op ${dec(A.target, A.target % 1 ? 1 : 0)} kg. Het kan sneller of langzamer gaan: ieder lichaam is anders.`
@@ -730,7 +771,7 @@ function drawProj(rFast = 0.005, rSlow = 0.0025, rMid = null, svgSel = '#proj', 
   const g = $('#welcome-dots');
   [8, 12.5, 16, 19.5].forEach((t, i) => {
     const a = (t / 24) * Math.PI * 2 - Math.PI / 2;
-    const c = svgEl('circle', { cx: 150 + 138 * Math.cos(a), cy: 150 + 138 * Math.sin(a), r: 6.5, fill: '#F5EEE4', class: 'pop', style: `animation-delay:${900 + i * 160}ms` });
+    const c = svgEl('circle', { cx: 150 + 138 * Math.cos(a), cy: 150 + 138 * Math.sin(a), r: 6.5, fill: 'var(--text)', class: 'pop', style: `animation-delay:${900 + i * 160}ms` });
     g.appendChild(c);
   });
 })();
@@ -904,20 +945,20 @@ function renderPlan() {
   const d = $('#plan-dial'); d.innerHTML = '';
   const C = 170, R = 150, RI = 112;
   const pt = (t, r) => { const a = (t / 24) * Math.PI * 2 - Math.PI / 2; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
-  d.appendChild(svgEl('circle', { cx: C, cy: C, r: R, fill: 'none', stroke: 'rgba(255,236,214,.08)' }));
-  for (let h = 0; h < 24; h += 6) { const [x, y] = pt(h, R - 18); const t = svgEl('text', { x, y, fill: '#5F574D', 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }); t.textContent = h; d.appendChild(t); }
+  d.appendChild(svgEl('circle', { cx: C, cy: C, r: R, fill: 'none', stroke: 'color-mix(in srgb, var(--text) 8%, transparent)' }));
+  for (let h = 0; h < 24; h += 6) { const [x, y] = pt(h, R - 18); const t = svgEl('text', { x, y, fill: 'var(--dim)', 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }); t.textContent = h; d.appendChild(t); }
   // wakker-boog
   const [sx, sy] = pt(A.wake, R), [ex, ey] = pt(A.sleep, R);
   const span = A.sleep - A.wake;
-  d.appendChild(svgEl('path', { d: `M ${sx} ${sy} A ${R} ${R} 0 ${span > 12 ? 1 : 0} 1 ${ex} ${ey}`, fill: 'none', stroke: 'rgba(255,236,214,.3)', 'stroke-width': 2 }));
-  d.appendChild(svgEl('circle', { cx: C, cy: C, r: RI, fill: 'none', stroke: '#28231D', 'stroke-width': 12 }));
+  d.appendChild(svgEl('path', { d: `M ${sx} ${sy} A ${R} ${R} 0 ${span > 12 ? 1 : 0} 1 ${ex} ${ey}`, fill: 'none', stroke: 'color-mix(in srgb, var(--text) 30%, transparent)', 'stroke-width': 2 }));
+  d.appendChild(svgEl('circle', { cx: C, cy: C, r: RI, fill: 'none', stroke: 'var(--raised)', 'stroke-width': 12 }));
   const circ = 2 * Math.PI * RI;
-  const ring = svgEl('circle', { cx: C, cy: C, r: RI, fill: 'none', stroke: '#B6EE3C', 'stroke-width': 12, 'stroke-linecap': 'round', transform: `rotate(-90 ${C} ${C})`, 'stroke-dasharray': circ, 'stroke-dashoffset': circ, style: 'transition: stroke-dashoffset 1200ms cubic-bezier(0.16,1,0.3,1); filter: drop-shadow(0 0 10px rgba(182,238,60,.35))' });
+  const ring = svgEl('circle', { cx: C, cy: C, r: RI, fill: 'none', stroke: 'var(--lime)', 'stroke-width': 12, 'stroke-linecap': 'round', transform: `rotate(-90 ${C} ${C})`, 'stroke-dasharray': circ, 'stroke-dashoffset': circ, style: 'transition: stroke-dashoffset 1200ms cubic-bezier(0.16,1,0.3,1); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--lime) 35%, transparent))' });
   d.appendChild(ring);
   requestAnimationFrame(() => requestAnimationFrame(() => ring.setAttribute('stroke-dashoffset', 0)));
   p.times.forEach((t, i) => {
     const [x, y] = pt(t, R);
-    const c = svgEl('circle', { cx: x, cy: y, r: 7, fill: '#F5EEE4', stroke: '#14110E', 'stroke-width': 3, class: 'pop', style: `animation-delay:${500 + i * 120}ms` });
+    const c = svgEl('circle', { cx: x, cy: y, r: 7, fill: 'var(--text)', stroke: 'var(--canvas)', 'stroke-width': 3, class: 'pop', style: `animation-delay:${500 + i * 120}ms` });
     const ti = svgEl('title', {}); ti.textContent = `Eetmoment om ${hm(t)}`; c.appendChild(ti); d.appendChild(c);
   });
   // teller laten oplopen
@@ -930,6 +971,13 @@ function renderPlan() {
   const tr = buildTraining(A);
   renderYou(p, tr);
   renderTraining(tr);
+  // Top 3: eten, eiwit en training in één oogopslag
+  const top = [
+    [fmt(p.kcal), '', 'kcal per dag', `Zo kom je ongeveer ${dec(p.rate, 2)} kg per week aan`],
+    [p.protein, 'g', 'eiwit per dag', `Verdeeld over ${p.meals} keer, ongeveer ${p.perMeal} g per keer`],
+    [tr.days, 'x', 'trainen per week', `${tr.split === 'heel' ? 'Hele lichaam' : 'Boven- en onderlichaam om en om'}, ongeveer ${tr.time} minuten`],
+  ];
+  $('#top3').innerHTML = `<h2>Je 3 belangrijkste punten</h2><ol>${top.map(([n, u, t, d]) => `<li><span class="n">${n}${u ? `<small>${u}</small>` : ''}</span><span class="t">${t}<span>${d}</span></span></li>`).join('')}</ol>`;
   const surplus = Math.round(p.kcal - p.maintain);
   const facts = [
     { v: `${fmt(p.kcal)}<small>kcal per dag</small>`, t: `Je verbruik is ongeveer ${fmt(p.maintain)} kcal, plus ${fmt(surplus)} om aan te komen`,
