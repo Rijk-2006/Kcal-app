@@ -1,0 +1,14 @@
+{
+  "name": "kcal-app",
+  "version": "0.1.0",
+  "description": "App om aan te komen: kcal, eetmomenten en gewicht bijhouden",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 5180 --bind 127.0.0.1 --directory app",
+    "test": "playwright test",
+    "test:zien": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

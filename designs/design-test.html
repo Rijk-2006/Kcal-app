@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opbouw: vandaag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #090D16;
+    --card: rgba(17, 24, 39, 0.75);
+    --card-solid: #111827;
+    --raised: #1E293B;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --lime: #A3E635;
+    --mint: #10B981;
+    --amber: #F59E0B;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --dim: #475569;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 8px; }
+
+  .app { max-width: 1240px; margin: 0 auto; padding: 28px 24px 120px; }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .top h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .top p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .tabs { display: flex; gap: 4px; background: var(--card-solid); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .tabs button { padding: 8px 16px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 200ms var(--ease), background 200ms var(--ease); }
+  .tabs button[aria-current="page"] { background: var(--raised); color: var(--text); }
+  .tabs button:hover { color: var(--text); }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--raised); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+
+  /* bento */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: minmax(0, auto);
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px;
+    position: relative;
+    min-width: 0;
+  }
+  .card h2 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .card .sub { color: var(--muted); font-size: 13px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+
+  .dial-card { grid-column: span 5; grid-row: span 2; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+  .weight-card { grid-column: span 7; }
+  .macro-card { grid-column: span 4; }
+  .plan-card { grid-column: span 3; }
+  .quick-card { grid-column: span 8; }
+  .streak-card { grid-column: span 4; }
+  .moments-card { grid-column: span 7; }
+  .next-card { grid-column: span 5; }
+
+  /* dial */
+  .dial-card .head { width: 100%; }
+  .dial-wrap { position: relative; width: min(100%, 380px); aspect-ratio: 1; margin: auto; }
+  .dial-wrap::before {
+    content: ""; position: absolute; inset: 25%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(163, 230, 53, 0.22), transparent 70%);
+    filter: blur(24px);
+  }
+  .dial-wrap svg { position: relative; width: 100%; height: 100%; display: block; }
+  .dial-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+  .dial-center .big { font-size: 64px; font-weight: 600; line-height: 1; }
+  .dial-center .lbl { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .dial-center .of { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .ring-progress { transition: stroke-dashoffset 900ms var(--ease); }
+  .legend { display: flex; gap: 18px; color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.eaten { background: var(--lime); }
+  .dot.planned { border: 1.5px solid var(--muted); }
+  .dot.now { width: 2px; height: 12px; border-radius: 1px; background: var(--text); }
+
+  /* weight */
+  .weight-top { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+  .weight-top .big { font-size: 44px; font-weight: 600; line-height: 1; }
+  .weight-top .big small { font-size: 18px; color: var(--muted); margin-left: 4px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .badge.mint { background: rgba(16, 185, 129, 0.12); color: var(--mint); }
+  .badge.amber { background: rgba(245, 158, 11, 0.12); color: var(--amber); }
+  .badge.plain { background: var(--raised); color: var(--muted); }
+  .chart { width: 100%; height: 170px; display: block; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 12px;
+    background: var(--raised); border: 1px solid var(--line);
+    font-size: 14px; font-weight: 500;
+    transition: border-color 200ms var(--ease), background 200ms var(--ease);
+  }
+  .btn:hover { border-color: var(--line-strong); }
+  .btn.primary { background: var(--lime); color: #0B1205; border-color: transparent; font-weight: 600; }
+  .btn.primary:hover { background: #B5EE5A; }
+
+  /* macros */
+  .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+  .macro svg { width: 84px; height: 84px; display: block; margin: 0 auto 8px; }
+  .macro .v { font-size: 15px; }
+  .macro .v span { color: var(--muted); }
+  .macro .n { color: var(--muted); font-size: 13px; }
+
+  /* plan */
+  .calc { display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 12px 0 14px; }
+  .calc div { display: flex; justify-content: space-between; gap: 8px; }
+  .calc .total { color: var(--text); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; font-weight: 600; }
+  .slider-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .slider-row strong { color: var(--text); font-weight: 500; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--lime) var(--fill, 60%), var(--raised) var(--fill, 60%)); }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--raised); }
+  input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--lime); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--text); margin-top: -8px; border: 0; }
+  input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 0; }
+
+  /* quick add */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 14px;
+    background: var(--raised); border: 1px solid var(--line);
+    font-size: 14px; font-weight: 500;
+    transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+  }
+  .chip .k { color: var(--lime); font-size: 13px; }
+  .chip:hover { border-color: rgba(163, 230, 53, 0.45); }
+  .chip:active { transform: scale(0.97); }
+  .chip.add { color: var(--muted); border-style: dashed; background: transparent; }
+
+  /* streak */
+  .heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 4px; }
+  .heat i { height: 18px; border-radius: 5px; background: var(--raised); display: block; }
+  .heat i.l1 { background: rgba(163, 230, 53, 0.30); }
+  .heat i.l2 { background: rgba(163, 230, 53, 0.60); }
+  .heat i.l3 { background: var(--lime); }
+  .heat i.today { outline: 1.5px solid var(--text); outline-offset: 1px; }
+  .heat-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; color: var(--dim); font-size: 11px; text-align: center; margin-top: 6px; }
+
+  /* moments */
+  .moments { list-style: none; padding: 0; display: grid; }
+  .moments li { display: grid; grid-template-columns: 56px 18px 1fr auto; align-items: center; gap: 12px; padding: 9px 0; position: relative; }
+  .moments .t { color: var(--muted); font-size: 13px; }
+  .moments .mark { width: 12px; height: 12px; border-radius: 50%; justify-self: center; position: relative; z-index: 1; }
+  .moments li.done .mark { background: var(--lime); }
+  .moments li.plan .mark { border: 1.5px solid var(--muted); background: var(--card-solid); }
+  .moments li.next .mark { border: 2px solid var(--lime); background: var(--card-solid); box-shadow: 0 0 0 4px rgba(163, 230, 53, 0.15); }
+  .moments li::before { content: ""; position: absolute; left: 76px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .moments li:first-child::before { top: 50%; }
+  .moments li:last-child::before { bottom: 50%; }
+  .moments .what { font-size: 14px; }
+  .moments .what small { display: block; color: var(--muted); font-size: 12.5px; }
+  .moments li.plan .what { color: var(--muted); }
+  .moments .kc { font-size: 13px; color: var(--text); }
+  .moments li.plan .kc { color: var(--muted); }
+  .tip { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--raised); color: var(--muted); font-size: 13px; }
+
+  /* next */
+  .ideas { display: grid; gap: 10px; }
+  .idea { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); }
+  .idea .name { font-size: 14px; }
+  .idea .name small { display: block; color: var(--muted); font-size: 12.5px; }
+  .idea .num { color: var(--lime); font-size: 13px; white-space: nowrap; }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+    background: var(--raised); border: 1px solid var(--line-strong);
+    border-radius: 14px; padding: 12px 14px 12px 18px;
+    display: flex; align-items: center; gap: 16px; font-size: 14px;
+    width: max-content; max-width: calc(100vw - 32px); white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease), transform 300ms var(--ease);
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast button { color: var(--lime); font-weight: 600; }
+
+  /* mobile nav */
+  .mnav { display: none; }
+
+  @media (max-width: 1080px) {
+    .dial-card { grid-column: span 12; grid-row: auto; }
+    .weight-card { grid-column: span 12; }
+    .macro-card { grid-column: span 6; }
+    .plan-card { grid-column: span 6; }
+    .quick-card, .streak-card, .moments-card, .next-card { grid-column: span 12; }
+  }
+  @media (max-width: 680px) {
+    .app { padding: 18px 14px 110px; }
+    .tabs { display: none; }
+    .top h1 { font-size: 24px; }
+    .bento { gap: 12px; }
+    .card { padding: 18px; border-radius: 20px; }
+    .macro-card, .plan-card { grid-column: span 12; }
+    .dial-center .big { font-size: 52px; }
+    .quick-card { order: -1; }
+    .dial-card { order: -2; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 0 18px 4px; scrollbar-width: none; }
+    .chip { flex: none; }
+    .mnav {
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
+      background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line); border-radius: 22px; padding: 8px;
+    }
+    .mnav button { display: grid; justify-items: center; gap: 2px; font-size: 11px; color: var(--muted); padding: 6px 0; }
+    .mnav button[aria-current="page"] { color: var(--text); }
+    .mnav svg { width: 22px; height: 22px; }
+    .mnav .plus { width: 52px; height: 52px; border-radius: 18px; background: var(--lime); color: #0B1205; justify-self: center; display: grid; place-items: center; padding: 0; }
+    .toast { bottom: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Vandaag</h1>
+      <p>Maandag 14 december</p>
+    </div>
+    <nav class="tabs" aria-label="Hoofdmenu">
+      <button aria-current="page">Vandaag</button>
+      <button>Eten</button>
+      <button>Gewicht</button>
+      <button>Plan</button>
+    </nav>
+    <button class="avatar" aria-label="Profiel">R</button>
+  </header>
+
+  <main class="bento">
+    <!-- Hero: de dagklok -->
+    <section class="card dial-card" aria-labelledby="dial-title">
+      <div class="head">
+        <h2 id="dial-title">Je dag</h2>
+        <span class="sub">Doel <span class="num" id="goal-small">3.100</span> kcal</span>
+      </div>
+      <div class="dial-wrap">
+        <svg id="dial" viewBox="0 0 340 340" role="img" aria-label="Klok van je dag met eetmomenten en voortgang"></svg>
+        <div class="dial-center">
+          <div class="big num" id="left">960</div>
+          <div class="lbl">kcal te gaan</div>
+          <div class="of"><span class="num" id="eaten">2.140</span> gegeten</div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="dot eaten"></i>Gegeten</span>
+        <span><i class="dot planned"></i>Gepland</span>
+        <span><i class="dot now"></i>Nu</span>
+      </div>
+    </section>
+
+    <!-- Gewicht -->
+    <section class="card weight-card" aria-labelledby="w-title">
+      <div class="head">
+        <h2 id="w-title">Gewicht</h2>
+        <button class="btn">Gewicht invoeren</button>
+      </div>
+      <div class="weight-top">
+        <div class="big num">68,4<small>kg</small></div>
+        <span class="badge mint num">+0,6 kg in 4 weken</span>
+        <span class="badge plain">Doel <span class="num">75,0</span> kg</span>
+      </div>
+      <svg class="chart" id="chart" viewBox="0 0 640 170" preserveAspectRatio="none" role="img" aria-label="Gewicht van de laatste 4 weken met weekgemiddelde"></svg>
+      <div class="sub" style="display:flex; gap:18px; margin-top:6px;">
+        <span><i class="dot" style="background:var(--dim)"></i> Per dag</span>
+        <span><i class="dot eaten"></i> Gemiddelde van 7 dagen</span>
+      </div>
+    </section>
+
+    <!-- Macro's -->
+    <section class="card macro-card" aria-labelledby="m-title">
+      <div class="head"><h2 id="m-title">Voedingsstoffen</h2></div>
+      <div class="macros" id="macros"></div>
+    </section>
+
+    <!-- Plan -->
+    <section class="card plan-card" aria-labelledby="p-title">
+      <div class="head"><h2 id="p-title">Jouw plan</h2></div>
+      <div class="slider-row"><label for="pace">Tempo</label><strong class="num" id="pace-val">0,40 kg per week</strong></div>
+      <input type="range" id="pace" min="0.25" max="0.5" step="0.05" value="0.4">
+      <div class="calc">
+        <div><span>Rustverbruik</span><span class="num">1.714</span></div>
+        <div><span>Met beweging (x 1,55)</span><span class="num">2.657</span></div>
+        <div><span>Extra om aan te komen</span><span class="num" id="surplus">+443</span></div>
+        <div class="total"><span>Per dag</span><span class="num" id="goal">3.100</span></div>
+      </div>
+    </section>
+
+    <!-- Snel toevoegen -->
+    <section class="card quick-card" aria-labelledby="q-title">
+      <div class="head">
+        <h2 id="q-title">Snel toevoegen</h2>
+        <span class="sub">Je vaste dingen, met één tik</span>
+      </div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <!-- Streak -->
+    <section class="card streak-card" aria-labelledby="s-title">
+      <div class="head">
+        <h2 id="s-title">Doel gehaald</h2>
+        <span class="badge mint"><span class="num">12</span> dagen op rij</span>
+      </div>
+      <div class="heat" id="heat" aria-label="Laatste 5 weken"></div>
+      <div class="heat-days"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+    </section>
+
+    <!-- Eetmomenten -->
+    <section class="card moments-card" aria-labelledby="e-title">
+      <div class="head">
+        <h2 id="e-title">Eetmomenten</h2>
+        <span class="sub"><span class="num" id="done-count">4</span> van 6</span>
+      </div>
+      <ol class="moments" id="moments"></ol>
+      <p class="tip">Verspreid je eten over 5 tot 6 momenten. Hoeveel je op een dag eet, telt het meest. Het tijdstip helpt vooral om het vol te houden.</p>
+    </section>
+
+    <!-- Wat nu -->
+    <section class="card next-card" aria-labelledby="n-title">
+      <div class="head">
+        <h2 id="n-title">Wat kun je nog eten?</h2>
+        <span class="badge amber num" id="gap-badge">960 kcal tekort</span>
+      </div>
+      <div class="ideas" id="ideas"></div>
+    </section>
+  </main>
+</div>
+
+<nav class="mnav" aria-label="Hoofdmenu">
+  <button aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>Vandaag</button>
+  <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.5 2-2 4-2 7h3v11"/></svg>Eten</button>
+  <button class="plus" aria-label="Eten toevoegen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-6 4 3 7-9"/></svg>Gewicht</button>
+  <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Plan</button>
+</nav>
+
+<div class="toast" id="toast" role="status"><span id="toast-text"></span><button id="undo">Ongedaan maken</button></div>
+
+<script>
+const fmt = n => Math.round(n).toLocaleString('nl-NL');
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+const state = {
+  goal: 3100,
+  now: 16.67,
+  meals: [
+    { t: 8.17,  name: 'Ontbijt', what: 'Havermout met banaan en pindakaas', kcal: 640, done: true },
+    { t: 10.75, name: 'Tussendoor', what: 'Handje noten', kcal: 300, done: true },
+    { t: 13.33, name: 'Lunch', what: '3 boterhammen met kip en kaas, melk', kcal: 820, done: true },
+    { t: 16.0,  name: 'Na het sporten', what: 'Eiwitshake met banaan', kcal: 380, done: true },
+    { t: 18.5,  name: 'Avondeten', what: 'Gepland', kcal: 900, done: false },
+    { t: 21.5,  name: 'Avond', what: 'Gepland', kcal: 400, done: false },
+  ],
+  macros: [
+    { n: 'Eiwit', v: 104, g: 125, c: 'var(--mint)' },
+    { n: 'Koolhydraten', v: 262, g: 390, c: '#CBD5E1' },
+    { n: 'Vet', v: 71, g: 95, c: '#64748B' },
+  ],
+};
+const quick = [
+  { name: 'Havermout met pindakaas', kcal: 520 },
+  { name: 'Eiwitshake met banaan', kcal: 380 },
+  { name: 'Handje noten', kcal: 300 },
+  { name: 'Volle kwark met granola', kcal: 410 },
+  { name: '2 boterhammen met kaas', kcal: 360 },
+];
+const ideas = [
+  { name: 'Pasta met gehakt en geraspte kaas', why: 'Veel kcal en eiwit in één bord', kcal: 750 },
+  { name: 'Griekse yoghurt met honing en walnoten', why: 'Makkelijk weg te eten in de avond', kcal: 420 },
+  { name: 'Volle melk met 2 eetlepels pindakaas', why: 'Drinken gaat sneller dan kauwen', kcal: 390 },
+];
+
+/* Dial */
+const C = 170, R_OUT = 152, R_IN = 110, R_LBL = 134;
+const ang = t => (t / 24) * Math.PI * 2 - Math.PI / 2;
+const pt = (t, r) => [C + r * Math.cos(ang(t)), C + r * Math.sin(ang(t))];
+const dial = document.getElementById('dial');
+let ring, circ;
+function drawDial() {
+  dial.innerHTML = '';
+  dial.appendChild(el('circle', { cx: C, cy: C, r: R_OUT, fill: 'none', stroke: 'rgba(255,255,255,0.06)', 'stroke-width': 1 }));
+  for (let h = 0; h < 24; h++) {
+    const major = h % 6 === 0;
+    const [x1, y1] = pt(h, R_OUT - (major ? 6 : 3));
+    const [x2, y2] = pt(h, R_OUT + (major ? 6 : 3));
+    dial.appendChild(el('line', { x1, y1, x2, y2, stroke: major ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.12)', 'stroke-width': major ? 1.5 : 1 }));
+  }
+  [[0, '0'], [6, '6'], [12, '12'], [18, '18']].forEach(([h, txt]) => {
+    const [x, y] = pt(h, R_LBL);
+    const t = el('text', { x, y, fill: '#64748B', 'font-size': 11, 'font-family': 'JetBrains Mono', 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
+    t.textContent = txt; dial.appendChild(t);
+  });
+  // part of the day already passed
+  const [sx, sy] = pt(0, R_OUT); const [ex, ey] = pt(state.now, R_OUT);
+  dial.appendChild(el('path', { d: `M ${sx} ${sy} A ${R_OUT} ${R_OUT} 0 ${state.now > 12 ? 1 : 0} 1 ${ex} ${ey}`, fill: 'none', stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 2 }));
+  // now marker
+  const [nx1, ny1] = pt(state.now, R_OUT - 10); const [nx2, ny2] = pt(state.now, R_OUT + 10);
+  dial.appendChild(el('line', { x1: nx1, y1: ny1, x2: nx2, y2: ny2, stroke: '#F8FAFC', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+  // meals
+  state.meals.forEach(m => {
+    const [x, y] = pt(m.t, R_OUT);
+    const r = 6;
+    const c = el('circle', m.done
+      ? { cx: x, cy: y, r, fill: '#A3E635', stroke: '#111827', 'stroke-width': 3 }
+      : { cx: x, cy: y, r, fill: '#111827', stroke: '#94A3B8', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' });
+    const title = el('title'); title.textContent = `${m.name}, ${fmt(m.kcal)} kcal`; c.appendChild(title);
+    dial.appendChild(c);
+  });
+  // progress ring
+  circ = 2 * Math.PI * R_IN;
+  dial.appendChild(el('circle', { cx: C, cy: C, r: R_IN, fill: 'none', stroke: '#1E293B', 'stroke-width': 12 }));
+  ring = el('circle', { class: 'ring-progress', cx: C, cy: C, r: R_IN, fill: 'none', stroke: '#A3E635', 'stroke-width': 12, 'stroke-linecap': 'round', transform: `rotate(-90 ${C} ${C})`, 'stroke-dasharray': circ, 'stroke-dashoffset': circ });
+  dial.appendChild(ring);
+}
+function update() {
+  const eaten = state.meals.filter(m => m.done).reduce((s, m) => s + m.kcal, 0);
+  const left = Math.max(0, state.goal - eaten);
+  const p = Math.min(1, eaten / state.goal);
+  requestAnimationFrame(() => ring.setAttribute('stroke-dashoffset', circ * (1 - p)));
+  document.getElementById('left').textContent = fmt(left);
+  document.getElementById('eaten').textContent = fmt(eaten);
+  document.getElementById('goal-small').textContent = fmt(state.goal);
+  document.getElementById('gap-badge').textContent = left > 0 ? `${fmt(left)} kcal tekort` : 'Doel gehaald';
+  document.getElementById('gap-badge').className = 'badge num ' + (left > 0 ? 'amber' : 'mint');
+  document.getElementById('done-count').textContent = state.meals.filter(m => m.done).length;
+  renderMoments();
+}
+
+/* Moments */
+function renderMoments() {
+  const list = document.getElementById('moments'); list.innerHTML = '';
+  const sorted = [...state.meals].sort((a, b) => a.t - b.t);
+  const nextIdx = sorted.findIndex(m => !m.done);
+  sorted.forEach((m, i) => {
+    const hh = Math.floor(m.t), mm = Math.round((m.t - hh) * 60);
+    const li = document.createElement('li');
+    li.className = m.done ? 'done' : (i === nextIdx ? 'next' : 'plan');
+    li.innerHTML = `<span class="t num">${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}</span><span class="mark"></span>
+      <span class="what">${m.name}<small>${m.done ? m.what : (i === nextIdx ? 'Volgende' : 'Gepland')}</small></span>
+      <span class="kc num">${m.done ? '' : '± '}${fmt(m.kcal)}</span>`;
+    list.appendChild(li);
+  });
+}
+
+/* Macros */
+function renderMacros() {
+  const wrap = document.getElementById('macros');
+  state.macros.forEach(m => {
+    const r = 34, c = 2 * Math.PI * r, p = Math.min(1, m.v / m.g);
+    const d = document.createElement('div'); d.className = 'macro';
+    d.innerHTML = `<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="#1E293B" stroke-width="8"/>
+      <circle cx="42" cy="42" r="${r}" fill="none" stroke="${m.c}" stroke-width="8" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/></svg>
+      <div class="v num">${m.v}<span>/${m.g} g</span></div><div class="n">${m.n}</div>`;
+    wrap.appendChild(d);
+  });
+}
+
+/* Weight chart */
+function renderChart() {
+  const svg = document.getElementById('chart');
+  const noise = [0.3,-0.2,0.1,0.4,-0.3,0.0,0.2,-0.1,0.3,-0.4,0.1,0.2,-0.2,0.0,0.3,-0.1,0.2,-0.3,0.1,0.4,-0.2,0.0,0.2,-0.1,0.3,-0.2,0.1,0.0];
+  const days = noise.map((n, i) => 67.8 + i * (0.6 / 27) + n * 0.6);
+  const avg = days.map((_, i) => { const s = days.slice(Math.max(0, i - 6), i + 1); return s.reduce((a, b) => a + b, 0) / s.length; });
+  const W = 640, H = 170, min = 67.0, max = 69.2;
+  const x = i => 8 + i * ((W - 16) / 27), y = v => H - 12 - ((v - min) / (max - min)) * (H - 28);
+  const defs = el('defs'); const g = el('linearGradient', { id: 'wg', x1: 0, y1: 0, x2: 0, y2: 1 });
+  g.appendChild(el('stop', { offset: '0%', 'stop-color': '#A3E635', 'stop-opacity': 0.28 }));
+  g.appendChild(el('stop', { offset: '100%', 'stop-color': '#A3E635', 'stop-opacity': 0 }));
+  defs.appendChild(g); svg.appendChild(defs);
+  [67.5, 68.0, 68.5, 69.0].forEach(v => svg.appendChild(el('line', { x1: 0, x2: W, y1: y(v), y2: y(v), stroke: 'rgba(255,255,255,0.05)' })));
+  const line = avg.map((v, i) => `${i ? 'L' : 'M'} ${x(i)} ${y(v)}`).join(' ');
+  svg.appendChild(el('path', { d: `${line} L ${x(27)} ${H} L ${x(0)} ${H} Z`, fill: 'url(#wg)' }));
+  days.forEach((v, i) => svg.appendChild(el('circle', { cx: x(i), cy: y(v), r: 2.5, fill: '#475569' })));
+  svg.appendChild(el('path', { d: line, fill: 'none', stroke: '#A3E635', 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }));
+  svg.appendChild(el('circle', { cx: x(27), cy: y(avg[27]), r: 5, fill: '#A3E635', stroke: '#111827', 'stroke-width': 3 }));
+}
+
+/* Streak heatmap */
+function renderHeat() {
+  const levels = [2,3,1,0,3,2,3, 3,2,3,3,1,0,2, 1,3,3,2,3,3,3, 3,3,2,3,3,3,3, 3,3,3,3,3,0,0];
+  const wrap = document.getElementById('heat');
+  levels.forEach((l, i) => {
+    const c = document.createElement('i');
+    if (i < 33) c.className = l ? 'l' + l : '';
+    if (i === 32) c.classList.add('today');
+    if (i >= 33) c.style.opacity = '0.35';
+    wrap.appendChild(c);
+  });
+}
+
+/* Ideas */
+function renderIdeas() {
+  const wrap = document.getElementById('ideas');
+  ideas.forEach(it => {
+    const d = document.createElement('div'); d.className = 'idea';
+    d.innerHTML = `<div class="name">${it.name}<small>${it.why}</small></div><span class="num">± ${fmt(it.kcal)} kcal</span>`;
+    wrap.appendChild(d);
+  });
+}
+
+/* Quick add + toast */
+let lastAdded = null, toastTimer;
+function renderChips() {
+  const wrap = document.getElementById('chips');
+  quick.forEach(q => {
+    const b = document.createElement('button'); b.className = 'chip';
+    b.innerHTML = `${q.name}<span class="k num">+${q.kcal}</span>`;
+    b.addEventListener('click', () => {
+      lastAdded = { t: state.now, name: 'Snel toegevoegd', what: q.name, kcal: q.kcal, done: true };
+      state.meals.push(lastAdded);
+      drawDial(); ring.setAttribute('stroke-dashoffset', circ * (1 - Math.min(1, (state.meals.filter(m => m.done).reduce((s, m) => s + m.kcal, 0) - q.kcal) / state.goal)));
+      update();
+      showToast(`+${q.kcal} kcal toegevoegd`);
+    });
+    wrap.appendChild(b);
+  });
+  const add = document.createElement('button'); add.className = 'chip add'; add.textContent = 'Iets anders zoeken';
+  wrap.appendChild(add);
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+document.getElementById('undo').addEventListener('click', () => {
+  if (!lastAdded) return;
+  state.meals = state.meals.filter(m => m !== lastAdded); lastAdded = null;
+  drawDial(); ring.setAttribute('stroke-dashoffset', circ * (1 - Math.min(1, (state.meals.filter(m => m.done).reduce((s, m) => s + m.kcal, 0)) / state.goal)));
+  update();
+  showToast('Weggehaald');
+});
+
+/* Plan slider */
+const pace = document.getElementById('pace');
+function onPace() {
+  const v = parseFloat(pace.value);
+  state.goal = Math.round((2657 + v * 7700 / 7) / 10) * 10;
+  const surplus = state.goal - 2657;
+  pace.style.setProperty('--fill', ((v - 0.25) / 0.25 * 100) + '%');
+  document.getElementById('pace-val').textContent = v.toLocaleString('nl-NL', { minimumFractionDigits: 2 }) + ' kg per week';
+  document.getElementById('surplus').textContent = '+' + fmt(surplus);
+  document.getElementById('goal').textContent = fmt(state.goal);
+  update();
+}
+pace.addEventListener('input', onPace);
+
+drawDial(); renderMacros(); renderChart(); renderHeat(); renderIdeas(); renderChips(); onPace();
+</script>
+</body>
+</html>
