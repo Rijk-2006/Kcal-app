@@ -72,6 +72,12 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .stepper button:active { transform: scale(0.92); }
 .stepper output { min-width: 96px; text-align: center; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .stepper output small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 3px; }
+.stepper .field { min-width: 104px; height: 44px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding: 0 8px; border-radius: 12px; border: 1.5px solid transparent; cursor: text; transition: border-color 200ms var(--ease), background 200ms var(--ease); align-items: center; }
+.stepper .field:focus-within { border-color: var(--lime); background: #1F1F14; }
+.stepper .field input { width: 3.6ch; background: none; border: 0; outline: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-align: right; padding: 0; -moz-appearance: textfield; }
+.stepper .field small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.num.bad .field { border-color: var(--amber); }
+.num .err { grid-column: 1 / -1; color: var(--amber); font-size: 12.5px; margin-top: -4px; }
 
 /* footer CTA */
 .foot { margin-top: auto; padding-top: 20px; display: grid; gap: 10px; }
@@ -128,6 +134,17 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .sources summary { cursor: pointer; color: var(--soft); font-size: 14px; font-weight: 600; list-style: none; padding: 6px 0; }
 .sources ol { padding-left: 18px; margin-top: 6px; color: var(--muted); font-size: 12.5px; display: grid; gap: 6px; }
 .sources a { color: var(--soft); word-break: break-word; }
+.proj { margin-top: 6px; padding: 14px 14px 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.proj svg { width: 100%; height: auto; display: block; }
+.proj-t { color: var(--soft); font-size: 14px; margin-top: 8px; }
+.proj-t b { color: var(--text); }
+.promise { margin-top: 12px; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.promise h2 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+.promise ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.promise li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--soft); font-size: 14.5px; line-height: 1.4; }
+.promise li svg { width: 18px; height: 18px; color: var(--lime); margin-top: 1px; }
+.reason { color: var(--soft); font-size: 14.5px; text-align: center; margin: -2px 0 12px; }
+.reason b { color: var(--text); }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--raised); border: 1px solid var(--line-strong); padding: 12px 16px; border-radius: 14px; font-size: 14px; transition: all 300ms var(--ease); max-width: calc(100vw - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .draw { stroke-dashoffset: 211; } .pop { opacity: 1; } }
@@ -172,6 +189,20 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
     <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
   </section>
 
+  <!-- 1b. Reden -->
+  <section class="step" data-step="reden">
+    <h1>Waarom wil je aankomen?</h1>
+    <p class="why">Je eigen reden helpt je doorzetten. De app laat hem zien op de dagen dat het tegenzit. Kies wat voor jou geldt.</p>
+    <div class="body" data-multi="why">
+      <button class="opt small multi" data-v="sterker"><span><b>Sterker worden</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="sport"><span><b>Beter in mijn sport</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="uiterlijk"><span><b>Meer gespierd zijn</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="energie"><span><b>Fitter en energieker voelen</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="gezond"><span><b>Gezonder gewicht</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
   <!-- 2. Over jou -->
   <section class="step" data-step="jij">
     <h1>Over jou</h1>
@@ -184,7 +215,18 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
       <p class="why" style="margin:0 2px 4px;font-size:13px">Lichamelijk geslacht, want de formule rekent daar verschillend mee.</p>
       <div class="num"><span class="k">Leeftijd</span><div class="stepper" data-k="age" data-step="1" data-min="18" data-max="80" data-unit="jaar"><button aria-label="Jonger">−</button><output></output><button aria-label="Ouder">+</button></div></div>
       <div class="num"><span class="k">Lengte</span><div class="stepper" data-k="height" data-step="1" data-min="140" data-max="220" data-unit="cm"><button aria-label="Korter">−</button><output></output><button aria-label="Langer">+</button></div></div>
-      <div class="num"><span class="k">Gewicht</span><div class="stepper" data-k="weight" data-step="0.5" data-min="40" data-max="160" data-unit="kg"><button aria-label="Lichter">−</button><output></output><button aria-label="Zwaarder">+</button></div></div>
+      <div class="num"><span class="k">Gewicht</span><div class="stepper" data-k="weight" data-step="0.1" data-min="40" data-max="160" data-unit="kg"><button aria-label="Lichter">−</button><output></output><button aria-label="Zwaarder">+</button></div></div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 2b. Streefgewicht -->
+  <section class="step" data-step="streef">
+    <h1>Wat is je streefgewicht?</h1>
+    <p class="why">Een richtpunt, geen harde belofte. We laten zien wanneer je er ongeveer bent als je het plan volgt.</p>
+    <div class="body">
+      <div class="num"><span class="k">Streefgewicht</span><div class="stepper" data-k="target" data-step="0.1" data-min="40" data-max="200" data-unit="kg"><button aria-label="Lager">−</button><output></output><button aria-label="Hoger">+</button></div></div>
+      <div class="proj"><svg id="proj" viewBox="0 0 320 150" role="img" aria-label="Vooruitblik naar je streefgewicht"></svg><p class="proj-t" id="proj-t"></p></div>
     </div>
     <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
   </section>
@@ -228,8 +270,8 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
     <h1>Wat is je ritme?</h1>
     <p class="why">Eiwit werkt het best verdeeld over minstens vier momenten. We plannen ze tussen opstaan en slapen.</p>
     <div class="body">
-      <div class="num"><span class="k">Ik sta op om</span><div class="stepper" data-k="wake" data-step="0.5" data-min="4" data-max="12" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
-      <div class="num"><span class="k">Ik ga slapen om</span><div class="stepper" data-k="sleep" data-step="0.5" data-min="20" data-max="26" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
+      <div class="num"><span class="k">Ik sta op om</span><div class="stepper" data-k="wake" data-step="0.25" data-min="4" data-max="12" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
+      <div class="num"><span class="k">Ik ga slapen om</span><div class="stepper" data-k="sleep" data-step="0.25" data-min="20" data-max="26" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
       <p class="label">Hoeveel eetmomenten per dag?</p>
       <div class="row2" data-single="meals" style="grid-template-columns:repeat(3,1fr)">
         <button class="opt small" data-v="4"><span><b>4</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
@@ -280,9 +322,16 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
     <h1 style="font-size:26px">Jouw plan</h1>
     <div class="dial"><svg id="plan-dial" viewBox="0 0 340 340" role="img" aria-label="Je eetmomenten over de dag"></svg>
       <div class="center"><div class="big" id="p-kcal">0</div><div class="lbl">kcal per dag</div></div></div>
+    <p class="reason" id="reason"></p>
     <div class="facts" id="facts"></div>
-    <p class="adapt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
-      <span>Dit is je startpunt. Formules zijn een schatting en ieder lichaam is anders. Weeg je een paar keer per week; na twee weken stelt de app je plan bij op je echte gewicht.</span></p>
+    <div class="promise">
+      <h2>Zo werkt je plan</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Een dag afwijken is niet erg.</b> Te veel of te weinig gegeten? De app oordeelt niet en rekent gewoon verder.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><b>Elke week bijsturen.</b> Formules zijn een schatting en ieder lichaam is anders. Weeg je een paar keer per week; de app kijkt naar je trend, niet naar één dag.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Je ziet altijd waarom.</b> Achter elk getal zit uitleg en een bron.</span></li>
+      </ul>
+    </div>
     <details class="sources"><summary>Alle bronnen (6)</summary><ol id="src-list"></ol></details>
     <div class="foot"><button class="cta" id="start">Start mijn eerste dag</button></div>
   </section>
@@ -303,7 +352,7 @@ const SRC_ORDER = ['mifflin', 'frank', 'fao', 'iraki', 'morton', 'schoen'];
 const cite = k => `<a href="${SRC[k].u}" target="_blank" rel="noopener">[${SRC_ORDER.indexOf(k) + 1}]</a>`;
 
 /* ---------- antwoorden ---------- */
-const A = { goal: null, sex: null, age: 20, height: 180, weight: 68, work: null, sessions: null, exp: null, wake: 7.5, sleep: 23.5, meals: null, diet: [], safety: [] };
+const A = { why: [], target: 74, goal: null, sex: null, age: 20, height: 180, weight: 68, work: null, sessions: null, exp: null, wake: 7.5, sleep: 23.5, meals: null, diet: [], safety: [] };
 
 /* ---------- berekening ---------- */
 function plan(a) {
@@ -375,8 +424,8 @@ document.querySelectorAll('[data-multi]').forEach(g => {
     b.setAttribute('aria-pressed', 'false');
     b.onclick = () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
-      if (b.dataset.v === none) g.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', 'false'));
-      else g.querySelector(`[data-v="${none}"]`).setAttribute('aria-pressed', 'false');
+      if (none && b.dataset.v === none) g.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      else if (none) g.querySelector(`[data-v="${none}"]`).setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-pressed', on);
       A[key] = [...g.querySelectorAll('.opt[aria-pressed="true"]')].map(x => x.dataset.v);
       if (key === 'safety') safetyNotice();
@@ -394,13 +443,48 @@ function safetyNotice() {
 }
 
 /* ---------- steppers ---------- */
+// Getallen kun je met - en + aanpassen, of zelf intypen (tik op het getal).
 document.querySelectorAll('.stepper').forEach(s => {
   const k = s.dataset.k, st = +s.dataset.step, min = +s.dataset.min, max = +s.dataset.max, unit = s.dataset.unit;
-  const out = s.querySelector('output');
-  const draw = () => { out.innerHTML = unit === 'time' ? hm(A[k]) : `${k === 'weight' ? dec(A[k], A[k] % 1 ? 1 : 0) : A[k]}<small>${unit}</small>`; };
-  const [minus, , plus] = s.children;
+  const isTime = unit === 'time';
+  const decimals = st < 1 && !isTime ? 1 : 0;
+  const [minus, out, plus] = s.children;
+  const row = s.closest('.num');
+  let input = null;
+  if (!isTime) {
+    const field = document.createElement('label');
+    field.className = 'field';
+    field.innerHTML = `<input inputmode="${decimals ? 'decimal' : 'numeric'}" enterkeyhint="done" aria-label="${row.querySelector('.k').textContent} in ${unit}"><small>${unit}</small>`;
+    out.replaceWith(field);
+    input = field.querySelector('input');
+    const err = document.createElement('p'); err.className = 'err'; err.hidden = true; row.appendChild(err);
+    const commit = () => {
+      const v = parseFloat(input.value.replace(',', '.'));
+      if (isNaN(v) || v < min || v > max) {
+        row.classList.add('bad'); err.hidden = false; err.textContent = `Vul een getal in tussen ${min} en ${max} ${unit}.`;
+        A[k] = null;
+      } else {
+        row.classList.remove('bad'); err.hidden = true;
+        A[k] = Math.round(v * 10 ** decimals) / 10 ** decimals;
+      }
+      check();
+    };
+    input.addEventListener('input', commit);
+    input.addEventListener('blur', () => { if (A[k] !== null) draw(); });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+    input.addEventListener('focus', () => input.select());
+  }
+  const draw = () => {
+    if (isTime) out.textContent = hm(A[k]);
+    else input.value = A[k].toLocaleString('nl-NL', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  };
   let timer;
-  const bump = d => { A[k] = Math.min(max, Math.max(min, Math.round((A[k] + d) * 10) / 10)); draw(); check(); };
+  const bump = d => {
+    const base = A[k] === null ? (min + max) / 2 : A[k];
+    A[k] = Math.min(max, Math.max(min, Math.round((base + d) * 100) / 100));
+    row.classList.remove('bad'); const e = row.querySelector('.err'); if (e) e.hidden = true;
+    draw(); check();
+  };
   const hold = d => { bump(d); timer = setTimeout(function rep() { bump(d); timer = setTimeout(rep, 70); }, 380); };
   [[minus, -st], [plus, st]].forEach(([b, d]) => {
     b.addEventListener('pointerdown', e => { e.preventDefault(); hold(d); });
@@ -413,12 +497,51 @@ document.querySelectorAll('.stepper').forEach(s => {
 /* ---------- mag je door? ---------- */
 function check() {
   const s = steps[cur].dataset.step;
+  if (s === 'streef') drawProj();
   const ok = {
-    doel: !!A.goal, jij: !!A.sex, dag: !!A.work, training: A.sessions !== null && !!A.exp,
+    doel: !!A.goal, reden: A.why.length > 0, streef: A.target !== null && A.target > A.weight, jij: !!A.sex && A.age !== null && A.height !== null && A.weight !== null, dag: !!A.work, training: A.sessions !== null && !!A.exp,
     ritme: !!A.meals && A.sleep - A.wake >= 10, wensen: A.diet.length > 0, check: A.safety.length > 0,
   }[s];
   const btn = steps[cur].querySelector('[data-next]');
   if (btn) btn.disabled = ok === false;
+}
+
+/* ---------- vooruitblik naar streefgewicht ---------- */
+// Weken tot je doel bij een tempo van r (deel van je gewicht per week).
+const weeksTo = (from, to, r) => Math.log(to / from) / Math.log(1 + r);
+const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+const inWeeks = w => { const d = new Date(); d.setDate(d.getDate() + Math.round(w * 7)); return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+function drawProj(rFast = 0.005, rSlow = 0.0025, rMid = null, svgSel = '#proj', txtSel = '#proj-t') {
+  const svg = $(svgSel), txt = $(txtSel);
+  if (A.target === null || A.weight === null || A.target <= A.weight) {
+    svg.innerHTML = ''; txt.innerHTML = A.target !== null && A.weight !== null && A.target <= A.weight ? 'Je streefgewicht moet hoger zijn dan je huidige gewicht.' : ''; return;
+  }
+  const wf = weeksTo(A.weight, A.target, rFast), ws = weeksTo(A.weight, A.target, rSlow);
+  const W = 320, H = 150, L = 34, R = 10, T = 14, B = 26;
+  const x = w => L + (w / ws) * (W - L - R), y = kg => T + (1 - (kg - A.weight) / (A.target - A.weight)) * (H - T - B);
+  const pts = r => { const end = weeksTo(A.weight, A.target, r); return Array.from({ length: 25 }, (_, i) => { const w = end * i / 24; return [x(w).toFixed(1), y(A.weight * Math.pow(1 + r, w)).toFixed(1)]; }); };
+  const path = ps => ps.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
+  const fp = pts(rFast), sp = pts(rSlow);
+  const line = r => ({ d: path(pts(r)) });
+  const f = { d: path(fp) }, s = { d: path(sp) };
+  const band = path([...fp, [x(ws).toFixed(1), y(A.target).toFixed(1)], ...sp.slice().reverse()]) + ' Z';
+  let ticks = '';
+  const months = Math.ceil(ws / 4.35);
+  const stepM = months > 12 ? 3 : months > 6 ? 2 : 1;
+  for (let m = 0; m <= months; m += stepM) { const w = m * 4.35; if (w > ws) break; const d = new Date(); d.setMonth(d.getMonth() + m); ticks += `<text x="${x(w)}" y="${H - 8}" fill="#5F574D" font-size="10" font-weight="600" text-anchor="middle">${m === 0 ? 'nu' : MONTHS[d.getMonth()]}</text>`; }
+  svg.innerHTML = `
+    <line x1="${L}" x2="${W - R}" y1="${y(A.target)}" y2="${y(A.target)}" stroke="rgba(255,236,214,.18)" stroke-dasharray="3 4"/>
+    <text x="${L - 6}" y="${y(A.target) + 4}" fill="#C9BFB2" font-size="10.5" font-weight="700" text-anchor="end">${dec(A.target, A.target % 1 ? 1 : 0)}</text>
+    <text x="${L - 6}" y="${y(A.weight) + 4}" fill="#5F574D" font-size="10.5" font-weight="600" text-anchor="end">${dec(A.weight, A.weight % 1 ? 1 : 0)}</text>
+    <path d="${band}" fill="rgba(182,238,60,.12)"/>
+    <path d="${f.d}" fill="none" stroke="rgba(182,238,60,.45)" stroke-width="1.5"/>
+    <path d="${s.d}" fill="none" stroke="rgba(182,238,60,.45)" stroke-width="1.5"/>
+    ${rMid ? `<path d="${line(rMid).d}" fill="none" stroke="#B6EE3C" stroke-width="2.5" stroke-linecap="round"/>` : ''}
+    <circle cx="${x(0)}" cy="${y(A.weight)}" r="4.5" fill="#F5EEE4"/>
+    ${ticks}`;
+  txt.innerHTML = rMid
+    ? `Bij jouw tempo ben je rond <b>${inWeeks(weeksTo(A.weight, A.target, rMid))}</b> op ${dec(A.target, A.target % 1 ? 1 : 0)} kg. Het kan sneller of langzamer gaan: ieder lichaam is anders.`
+    : `Als je het plan volgt, ben je ergens tussen <b>${inWeeks(wf)}</b> en <b>${inWeeks(ws)}</b> op ${dec(A.target, A.target % 1 ? 1 : 0)} kg. Hoe snel precies, hangt af van je training; dat vragen we zo.`;
 }
 
 /* ---------- welkom-animatie ---------- */
@@ -458,6 +581,9 @@ function renderPlan() {
   const target = p.kcal, t0 = performance.now();
   (function count(now) { const k = Math.min(1, (now - t0) / 1100); $('#p-kcal').textContent = fmt(target * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(count); })(t0);
 
+  const WHY = { sterker: 'sterker worden', sport: 'beter worden in je sport', uiterlijk: 'meer gespierd zijn', energie: 'je fitter en energieker voelen', gezond: 'een gezonder gewicht' };
+  const ws = A.why.map(w => WHY[w]);
+  $('#reason').innerHTML = ws.length ? `Voor ${ws.length > 1 ? ws.slice(0, -1).join(', ') + ' en ' + ws.at(-1) : ws[0]}.` : '';
   const surplus = Math.round(p.kcal - p.maintain);
   const facts = [
     { v: `${fmt(p.kcal)}<small>kcal per dag</small>`, t: `Je verbruik is ongeveer ${fmt(p.maintain)} kcal, plus ${fmt(surplus)} om aan te komen`,
@@ -469,6 +595,9 @@ function renderPlan() {
     { v: `${dec(p.rate, 2)}<small>kg per week erbij</small>`, t: `Dat is ${dec(p.ratePct * 100, 2).replace(/0$/, '')}% van je gewicht per week`,
       why: `Rustig aankomen geeft meer spier en minder vet. Voor wie nog niet lang traint is het advies 0,25 tot 0,5% van je gewicht per week; voor ervaren sporters ongeveer 0,25% ${cite('iraki')}.`,
       src: ['iraki'] },
+    { v: `${dec(A.target, A.target % 1 ? 1 : 0)}<small>kg rond ${inWeeks(weeksTo(A.weight, A.target, p.ratePct))}</small>`, t: `Je streefgewicht, bij ${dec(p.rate, 2)} kg per week`,
+      why: `<span class="proj" style="display:block;margin:0 0 10px"><svg id="proj2" viewBox="0 0 320 150"></svg><span class="proj-t" id="proj2-t" style="display:block"></span></span>Dit is een schatting met een marge, geen belofte. Iedereen komt in een ander tempo aan, en de app stuurt elke week bij. De lichtgroene band laat zien hoe het kan gaan tussen 0,25 en 0,5% per week ${cite('iraki')}.`,
+      src: ['iraki'] },
     { v: `${A.meals}<small>eetmomenten</small>`, t: p.times.map(hm).join(', '),
       why: `Eiwit verspreid over de dag werkt beter dan alles in één keer ${cite('schoen')}. We plannen je momenten tussen een half uur na opstaan en anderhalf uur voor het slapen.`,
       src: ['schoen'] },
@@ -478,6 +607,7 @@ function renderPlan() {
       <button aria-expanded="false" aria-controls="more-${i}"><span><span class="v">${f.v}</span><br><span class="t">${f.t}</span></span><span class="w">Waarom?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span></button>
       <div class="more" id="more-${i}"><div><p>${f.why}</p><p>Bron: ${f.src.map(k => SRC[k].t.split('(')[0].trim() + ' (' + SRC[k].t.match(/\((\d{4})\)/)[1] + ')').join('; ')}</p></div></div>
     </div>`).join('');
+  drawProj(0.005, 0.0025, p.ratePct, '#proj2', '#proj2-t');
   $('#facts').querySelectorAll('.fact > button').forEach(b => b.onclick = () => {
     const f = b.parentElement, open = f.getAttribute('open-state') === '1';
     f.setAttribute('open-state', open ? '0' : '1'); b.setAttribute('aria-expanded', !open);
