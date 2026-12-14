@@ -72,10 +72,12 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .stepper button:active { transform: scale(0.92); }
 .stepper output { min-width: 96px; text-align: center; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .stepper output small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 3px; }
-.stepper .field { min-width: 104px; height: 44px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding: 0 8px; border-radius: 12px; border: 1.5px solid transparent; cursor: text; transition: border-color 200ms var(--ease), background 200ms var(--ease); align-items: center; }
+.stepper .field { min-width: 104px; height: 44px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding: 0 8px; border-radius: 12px; background: var(--canvas); border: 1.5px solid var(--line-strong); cursor: text; transition: border-color 200ms var(--ease), background 200ms var(--ease); align-items: center; }
 .stepper .field:focus-within { border-color: var(--lime); background: #1F1F14; }
 .stepper .field input { width: 3.6ch; background: none; border: 0; outline: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-align: right; padding: 0; -moz-appearance: textfield; }
 .stepper .field small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.stepper .field:hover { border-color: rgba(255,236,214,.28); }
+.type-hint { color: var(--dim); font-size: 12.5px; margin: 2px 2px 0; }
 .num.bad .field { border-color: var(--amber); }
 .num .err { grid-column: 1 / -1; color: var(--amber); font-size: 12.5px; margin-top: -4px; }
 
@@ -216,6 +218,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
       <div class="num"><span class="k">Leeftijd</span><div class="stepper" data-k="age" data-step="1" data-min="18" data-max="80" data-unit="jaar"><button aria-label="Jonger">−</button><output></output><button aria-label="Ouder">+</button></div></div>
       <div class="num"><span class="k">Lengte</span><div class="stepper" data-k="height" data-step="1" data-min="140" data-max="220" data-unit="cm"><button aria-label="Korter">−</button><output></output><button aria-label="Langer">+</button></div></div>
       <div class="num"><span class="k">Gewicht</span><div class="stepper" data-k="weight" data-step="0.1" data-min="40" data-max="160" data-unit="kg"><button aria-label="Lichter">−</button><output></output><button aria-label="Zwaarder">+</button></div></div>
+      <p class="type-hint">Tik op een getal om het zelf in te typen.</p>
     </div>
     <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
   </section>
