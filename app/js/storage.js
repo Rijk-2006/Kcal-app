@@ -29,3 +29,13 @@ localStorage.setItem(KEY, JSON.stringify(data));
   //   - JSON.stringify(...)
   // Kijk hoe load() hierboven werkt: save doet precies het omgekeerde.
 }
+
+// Alles wissen (voor de knop "Gegevens wissen" op het scherm Profiel).
+export function clear() {
+  // OPDRACHT 4
+  // Haal alles weg wat onder de sleutel KEY bewaard is.
+  // Je hebt één ding nodig: localStorage.removeItem(sleutel)
+  // Daarna geeft load() weer null terug, en ziet de app je als nieuwe gebruiker.
+  // Probeer het: Profiel → Gegevens wissen → Ja, wis alles. Kom je bij het beginscherm? Dan werkt het.
+  // Klaar? Haal dan in tests/profiel.spec.js het woord 'fixme' weg bij de test van OPDRACHT 4.
+}

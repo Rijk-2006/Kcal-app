@@ -3,21 +3,12 @@
 // Een object { } is een setje eigenschappen met een naam en een waarde.
 // Een array [ ] is een lijstje.
 
-// Jouw gegevens (aan te passen op het scherm Plan).
-// act = hoe actief je bent, pace = hoeveel kilo je per week wilt aankomen.
-export const profile = { sex: 'm', age: 20, height: 180, weight: 68.4, act: 1.55, pace: 0.4 };
-
-// Wat je vandaag gegeten hebt (t = tijd in uren, p = gram eiwit) en wat nog gepland is.
-export const state = {
-  goal: 3100, now: 16.67,
-  meals: [
-    { t: 8.17, name: 'Ontbijt', what: 'Havermout, banaan, pindakaas', kcal: 640, p: 22, src: 'Snel' },
-    { t: 10.75, name: 'Tussendoor', what: 'Handje noten', kcal: 300, p: 10, src: 'Snel' },
-    { t: 13.33, name: 'Lunch', what: '3 boterhammen kip en kaas, melk', kcal: 820, p: 48, src: 'Foto' },
-    { t: 16.0, name: 'Na het sporten', what: 'Eiwitshake met banaan', kcal: 380, p: 30, src: 'Barcode' },
-  ],
-  planned: [ { t: 18.5, name: 'Avondeten', kcal: 900 }, { t: 21.5, name: 'Avond', kcal: 400 } ],
-};
+// Je dag van vandaag. Hij begint leeg; main.js vult hem met je plan.
+//   goal    = je dagdoel in kcal (uit je plan)
+//   protein = je eiwit per dag in gram (uit je plan)
+//   meals   = wat je vandaag gegeten hebt (t = tijd in uren, p = gram eiwit)
+//   planned = je eetmomenten die nog komen (uit je plan)
+export const state = { goal: 0, protein: 0, meals: [], planned: [] };
 
 // De knoppen onder 'Snel toevoegen'.
 export const quick = [
