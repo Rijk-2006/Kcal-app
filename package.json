@@ -4,7 +4,7 @@
   "description": "App om aan te komen: kcal, eetmomenten en gewicht bijhouden",
   "private": true,
   "scripts": {
-    "start": "python -m http.server 5180 --bind 127.0.0.1 --directory app",
+    "start": "node server.js 5180",
     "test": "playwright test",
     "test:zien": "playwright test --headed"
   },

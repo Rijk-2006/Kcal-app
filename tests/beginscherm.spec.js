@@ -1,8 +1,6 @@
 // Tests voor het beginscherm (onboarding-test.html).
 const { test, expect } = require('@playwright/test');
 test.setTimeout(60000);
-// Google Fonts niet laden: anders hangt page.goto soms op een trage internetverbinding.
-test.beforeEach(({ page }) => page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort()));
 
 // Loopt alle vragen door met standaardantwoorden en komt uit bij "Jouw plan".
 async function naarPlan(page, training = '3', opties = {}) {

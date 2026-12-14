@@ -4,17 +4,20 @@ const { defineConfig, devices } = require('@playwright/test');
 module.exports = defineConfig({
   testDir: './tests',
 
-  // Start eerst de app op http://127.0.0.1:5180 voordat de tests beginnen.
+  // De tests starten hun eigen server op poort 5181 en stoppen hem daarna weer.
+  // Niet 5180: daar kan jouw eigen 'npm start' al draaien.
   webServer: {
-    command: 'npm start',
-    url: 'http://127.0.0.1:5180',
-    reuseExistingServer: true,
+    command: 'node server.js 5181',
+    url: 'http://127.0.0.1:5181',
+    reuseExistingServer: false,
   },
 
   use: {
-    baseURL: 'http://127.0.0.1:5180',
+    baseURL: 'http://127.0.0.1:5181',
     // Test de app zoals op een telefoon.
     ...devices['iPhone 13'],
     browserName: 'chromium',
+    // Service worker uit: die liet tests soms vastlopen. Alleen de offline-test zet hem aan.
+    serviceWorkers: 'block',
   },
 });

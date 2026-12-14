@@ -10,6 +10,9 @@ test('de app heeft een manifest met naam en icoon', async ({ page, request }) =>
   expect(manifest.icons.length).toBeGreaterThan(0);
 });
 
+test.describe('offline', () => {
+  test.use({ serviceWorkers: 'allow' });   // hier is de service worker juist nodig
+
 test('de app opent ook zonder internet', async ({ page, context }) => {
   await page.goto('/');
   // Wacht tot de service worker klaar is met het opslaan van de bestanden.
@@ -20,4 +23,5 @@ test('de app opent ook zonder internet', async ({ page, context }) => {
   await page.reload();
   await expect(page.locator('#left')).toHaveText('960');
   await context.setOffline(false);
+});
 });
