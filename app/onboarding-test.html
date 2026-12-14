@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110E">
+<title>Opbouw: welkom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #14110E; --card: #1D1915; --raised: #28231D;
+  --line: rgba(255, 236, 214, 0.08); --line-strong: rgba(255, 236, 214, 0.16);
+  --text: #F5EEE4; --soft: #C9BFB2; --muted: #978D80; --dim: #5F574D;
+  --lime: #B6EE3C; --lime-ink: #142003; --amber: #F0A541;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { background: var(--canvas); }
+body { color: var(--text); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 10px; }
+
+.shell { max-width: 440px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom)); position: relative; }
+@media (min-width: 700px) { body { padding: 28px 0; } .shell { min-height: 860px; height: 860px; border: 1px solid var(--line-strong); border-radius: 44px; overflow: hidden; } }
+
+/* top bar */
+.bar { display: flex; align-items: center; gap: 12px; height: 44px; margin-bottom: 18px; }
+.back { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); }
+.back svg { width: 20px; height: 20px; }
+.prog { display: flex; align-items: center; gap: 10px; margin-left: auto; color: var(--muted); font-size: 13.5px; }
+.prog svg { width: 28px; height: 28px; }
+.prog .arc { transition: stroke-dashoffset 600ms var(--ease); }
+
+/* steps */
+.step { display: none; flex: 1; flex-direction: column; }
+.step.on { display: flex; animation: enter 380ms var(--ease); }
+@keyframes enter { from { opacity: 0; transform: translateX(14px); } }
+.step.back-anim.on { animation-name: enter-back; }
+@keyframes enter-back { from { opacity: 0; transform: translateX(-14px); } }
+h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.035em; }
+.why { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 34ch; }
+.body { margin-top: 26px; display: grid; gap: 10px; align-content: start; }
+
+/* option cards */
+.opt { display: grid; grid-template-columns: 44px 1fr 22px; gap: 14px; align-items: center; text-align: left;
+  padding: 14px 16px; min-height: 72px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line);
+  transition: border-color 200ms var(--ease), background 200ms var(--ease), transform 120ms var(--ease); }
+.opt:active { transform: scale(0.98); }
+.opt .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; color: var(--soft); }
+.opt .ic svg { width: 22px; height: 22px; }
+.opt b { display: block; font-weight: 600; font-size: 16px; }
+.opt small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.35; margin-top: 2px; }
+.opt .tick { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--dim); display: grid; place-items: center; transition: all 200ms var(--ease); }
+.opt .tick svg { width: 13px; height: 13px; opacity: 0; color: var(--lime-ink); }
+.opt[aria-pressed="true"] { border-color: var(--lime); background: #1F1F14; }
+.opt[aria-pressed="true"] .tick { background: var(--lime); border-color: var(--lime); }
+.opt[aria-pressed="true"] .tick svg { opacity: 1; }
+.opt.multi .tick { border-radius: 7px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt.small { grid-template-columns: 1fr 22px; min-height: 56px; padding: 12px 14px; }
+.label { color: var(--soft); font-size: 14px; font-weight: 600; margin: 14px 2px 2px; }
+
+/* number fields */
+.num { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.num .k { color: var(--soft); font-size: 15px; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper button { width: 44px; height: 44px; border-radius: 12px; background: var(--raised); font-size: 22px; line-height: 1; color: var(--soft); transition: transform 120ms var(--ease); }
+.stepper button:active { transform: scale(0.92); }
+.stepper output { min-width: 96px; text-align: center; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.stepper output small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 3px; }
+
+/* footer CTA */
+.foot { margin-top: auto; padding-top: 20px; display: grid; gap: 10px; }
+.cta { height: 56px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-weight: 700; font-size: 17px; transition: transform 120ms var(--ease), opacity 200ms; }
+.cta:active { transform: scale(0.97); }
+.cta:disabled { background: var(--raised); color: var(--dim); cursor: not-allowed; }
+.ghost { height: 48px; border-radius: 999px; color: var(--soft); font-weight: 600; font-size: 15px; }
+.hint { text-align: center; color: var(--muted); font-size: 13px; }
+
+/* welcome */
+.welcome .art { width: min(100%, 300px); aspect-ratio: 1; margin: 10px auto 18px; position: relative; }
+.welcome .art::before { content: ""; position: absolute; inset: 24%; border-radius: 50%; background: radial-gradient(circle, rgba(182,238,60,.22), transparent 70%); filter: blur(22px); }
+.welcome .art svg { position: relative; width: 100%; height: 100%; }
+.draw { stroke-dasharray: 704; stroke-dashoffset: 704; animation: draw 1600ms var(--ease) 200ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 211; } }
+.pop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 500ms var(--ease) forwards; }
+@keyframes pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
+.welcome h1 { font-size: 34px; }
+.trust { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 14px; }
+.trust li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; color: var(--soft); font-size: 15px; line-height: 1.35; }
+.trust li b { color: var(--text); font-weight: 600; }
+.trust .ic { width: 36px; height: 36px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; color: var(--lime); }
+.trust .ic svg { width: 18px; height: 18px; }
+
+/* safety notice */
+.notice { margin-top: 14px; padding: 16px; border-radius: 18px; background: rgba(240,165,65,.08); border: 1px solid rgba(240,165,65,.28); color: var(--soft); font-size: 14.5px; }
+.notice b { color: var(--amber); display: block; margin-bottom: 4px; font-size: 15px; }
+.notice a { color: var(--text); }
+
+/* plan reveal */
+.reveal .dial { width: min(100%, 320px); aspect-ratio: 1; margin: 4px auto 6px; position: relative; }
+.reveal .dial svg { width: 100%; height: 100%; }
+.reveal .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.reveal .center .big { font-size: 58px; font-weight: 800; letter-spacing: -0.06em; line-height: .95; }
+.reveal .center .lbl { color: var(--soft); font-size: 14px; margin-top: 8px; }
+.facts { display: grid; gap: 10px; margin-top: 8px; }
+.fact { border-radius: 18px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.fact > button { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 14px 16px; text-align: left; }
+.fact .v { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+.fact .v small { font-size: 14px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 4px; }
+.fact .t { color: var(--muted); font-size: 13.5px; }
+.fact .w { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--soft); padding: 6px 10px; border-radius: 999px; background: var(--raised); }
+.fact .w svg { width: 14px; height: 14px; transition: transform 250ms var(--ease); }
+.fact[open-state="1"] .w svg { transform: rotate(180deg); }
+.fact .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms var(--ease); }
+.fact[open-state="1"] .more { grid-template-rows: 1fr; }
+.fact .more > div { overflow: hidden; }
+.fact .more p { padding: 0 16px; color: var(--soft); font-size: 14.5px; line-height: 1.5; }
+.fact .more p:last-child { padding-bottom: 16px; padding-top: 8px; color: var(--muted); font-size: 12.5px; }
+.fact .more a { color: var(--soft); }
+.adapt { margin-top: 12px; color: var(--muted); font-size: 13.5px; display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+.adapt svg { width: 18px; height: 18px; color: var(--lime); margin-top: 1px; }
+.sources { margin-top: 18px; }
+.sources summary { cursor: pointer; color: var(--soft); font-size: 14px; font-weight: 600; list-style: none; padding: 6px 0; }
+.sources ol { padding-left: 18px; margin-top: 6px; color: var(--muted); font-size: 12.5px; display: grid; gap: 6px; }
+.sources a { color: var(--soft); word-break: break-word; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--raised); border: 1px solid var(--line-strong); padding: 12px 16px; border-radius: 14px; font-size: 14px; transition: all 300ms var(--ease); max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .draw { stroke-dashoffset: 211; } .pop { opacity: 1; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="bar" id="bar" hidden>
+    <button class="back" id="back" aria-label="Vorige vraag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="prog" aria-live="polite"><span id="prog-t">Vraag 1 van 7</span>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="#28231D" stroke-width="4"/><circle class="arc" id="prog-arc" cx="14" cy="14" r="11" fill="none" stroke="#B6EE3C" stroke-width="4" stroke-linecap="round" transform="rotate(-90 14 14)" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg></div>
+  </div>
+
+  <!-- 0. Welkom -->
+  <section class="step welcome on" data-step="welkom">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <circle cx="150" cy="150" r="138" fill="none" stroke="rgba(255,236,214,.08)"/>
+        <circle cx="150" cy="150" r="112" fill="none" stroke="#28231D" stroke-width="14"/>
+        <circle class="draw" cx="150" cy="150" r="112" fill="none" stroke="#B6EE3C" stroke-width="14" stroke-linecap="round" transform="rotate(-90 150 150)"/>
+        <g id="welcome-dots"></g>
+      </svg>
+    </div>
+    <h1>Aankomen met een plan dat bij jou past.</h1>
+    <p class="why">Een paar vragen over jou, je dag en je training. Daarna krijg je een plan dat je stap voor stap kunt volgen.</p>
+    <ul class="trust">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></span><span><b>Gebaseerd op onderzoek.</b> Elk getal heeft een bron die je kunt nalezen.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Past zich aan jou aan.</b> Na twee weken stelt de app je plan bij op je echte gewicht.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Alleen op je telefoon.</b> Geen account, je gegevens gaan nergens heen.</span></li>
+    </ul>
+    <div class="foot"><button class="cta" data-next>Maak mijn plan</button><p class="hint">Duurt ongeveer 2 minuten</p></div>
+  </section>
+
+  <!-- 1. Doel -->
+  <section class="step" data-step="doel">
+    <h1>Wat wil je bereiken?</h1>
+    <p class="why">Hiermee bepalen we hoe snel je aankomt en hoeveel eiwit je nodig hebt.</p>
+    <div class="body" data-single="goal">
+      <button class="opt" data-v="spier"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9h2v6H6zM16 9h2v6h-2zM8 12h8M3 10.5v3M21 10.5v3"/></svg></span><span><b>Spiermassa opbouwen</b><small>Ik train (of ga trainen) en wil sterker worden</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt" data-v="gezond"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>Gezond aankomen</b><small>Ik vind mezelf te licht en wil rustig zwaarder worden</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 2. Over jou -->
+  <section class="step" data-step="jij">
+    <h1>Over jou</h1>
+    <p class="why">Met deze vier gegevens schatten we hoeveel energie je lichaam in rust gebruikt.</p>
+    <div class="body">
+      <div class="row2" data-single="sex" aria-label="Geslacht voor de formule">
+        <button class="opt small" data-v="m"><span><b>Man</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="v"><span><b>Vrouw</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <p class="why" style="margin:0 2px 4px;font-size:13px">Lichamelijk geslacht, want de formule rekent daar verschillend mee.</p>
+      <div class="num"><span class="k">Leeftijd</span><div class="stepper" data-k="age" data-step="1" data-min="18" data-max="80" data-unit="jaar"><button aria-label="Jonger">−</button><output></output><button aria-label="Ouder">+</button></div></div>
+      <div class="num"><span class="k">Lengte</span><div class="stepper" data-k="height" data-step="1" data-min="140" data-max="220" data-unit="cm"><button aria-label="Korter">−</button><output></output><button aria-label="Langer">+</button></div></div>
+      <div class="num"><span class="k">Gewicht</span><div class="stepper" data-k="weight" data-step="0.5" data-min="40" data-max="160" data-unit="kg"><button aria-label="Lichter">−</button><output></output><button aria-label="Zwaarder">+</button></div></div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 3. Je dag -->
+  <section class="step" data-step="dag">
+    <h1>Hoe ziet een gewone dag eruit?</h1>
+    <p class="why">Buiten je training om. Wie veel loopt of zwaar werk doet, verbruikt meer.</p>
+    <div class="body" data-single="work">
+      <button class="opt" data-v="zit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span><b>Vooral zitten</b><small>School, studie of kantoor</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt" data-v="sta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 8v6l-3 6M12 14l3 6M8 11h8"/></svg></span><span><b>Veel staan en lopen</b><small>Winkel, horeca, veel fietsen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt" data-v="zwaar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18h16M6 18V9l6-4 6 4v9M10 18v-5h4v5"/></svg></span><span><b>Zwaar lichamelijk werk</b><small>Bouw, bezorgen, magazijn</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 4. Training -->
+  <section class="step" data-step="training">
+    <h1>Hoe train je?</h1>
+    <p class="why">Spier groeit door krachttraining. Hoe langer je traint, hoe rustiger je het beste kunt aankomen.</p>
+    <div class="body">
+      <p class="label">Krachttraining per week</p>
+      <div class="row2" data-single="sessions">
+        <button class="opt small" data-v="0"><span><b>Niet</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="1"><span><b>1 tot 2 keer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="3"><span><b>3 tot 4 keer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="5"><span><b>5 keer of meer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <p class="label">Hoe lang train je al?</p>
+      <div class="body" style="margin:0" data-single="exp">
+        <button class="opt" data-v="start"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span><b>Korter dan 1 jaar</b><small>Of ik begin net</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="mid"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17l5-5 4 4 5-8"/></svg></span><span><b>1 tot 3 jaar</b><small>Ik train al een tijd vast</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="pro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></span><span><b>Langer dan 3 jaar</b><small>Ik ben ervaren</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 5. Ritme -->
+  <section class="step" data-step="ritme">
+    <h1>Wat is je ritme?</h1>
+    <p class="why">Eiwit werkt het best verdeeld over minstens vier momenten. We plannen ze tussen opstaan en slapen.</p>
+    <div class="body">
+      <div class="num"><span class="k">Ik sta op om</span><div class="stepper" data-k="wake" data-step="0.5" data-min="4" data-max="12" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
+      <div class="num"><span class="k">Ik ga slapen om</span><div class="stepper" data-k="sleep" data-step="0.5" data-min="20" data-max="26" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
+      <p class="label">Hoeveel eetmomenten per dag?</p>
+      <div class="row2" data-single="meals" style="grid-template-columns:repeat(3,1fr)">
+        <button class="opt small" data-v="4"><span><b>4</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="5"><span><b>5</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="6"><span><b>6</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 6. Eetwensen -->
+  <section class="step" data-step="wensen">
+    <h1>Wat eet je niet?</h1>
+    <p class="why">Zo krijg je alleen eetideeën die bij je passen. Kies alles wat geldt.</p>
+    <div class="body" data-multi="diet" data-none="geen">
+      <div class="row2">
+        <button class="opt small multi" data-v="vega"><span><b>Vegetarisch</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="vegan"><span><b>Veganistisch</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="lactose"><span><b>Geen lactose</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="gluten"><span><b>Geen gluten</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="noten"><span><b>Geen noten</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="vis"><span><b>Geen vis</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <button class="opt small multi" data-v="geen"><span><b>Ik eet alles</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 7. Veiligheid -->
+  <section class="step" data-step="check">
+    <h1>Nog even checken</h1>
+    <p class="why">Geldt een van deze dingen voor jou? Dan is een plan op maat van een professional beter dan een app.</p>
+    <div class="body" data-multi="safety" data-none="geen">
+      <button class="opt multi" data-v="zwanger"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6" r="2.5"/><path d="M12 9c-3 0-4 3-4 6h8c0-3-1-6-4-6zM10 15v5M14 15v5"/></svg></span><span><b>Zwanger of borstvoeding</b><small>Je energiebehoefte is dan anders</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt multi" data-v="eetstoornis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>Een eetstoornis, nu of vroeger</b><small>Kcal tellen kan dan meer kwaad dan goed doen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt multi" data-v="medisch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M12 10v6M9 13h6"/></svg></span><span><b>Een ziekte of medicijnen</b><small>Die invloed hebben op je gewicht of eetlust</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="geen"><span><b>Geen van deze</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <div class="notice" id="notice" hidden>
+        <b>Overleg eerst met je huisarts of een diëtist</b>
+        <span id="notice-t">Zij kunnen een plan maken dat rekening houdt met jouw situatie. Je kunt de app daarna gewoon gebruiken.</span>
+      </div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Maak mijn plan</button></div>
+  </section>
+
+  <!-- 8. Plan -->
+  <section class="step reveal" data-step="plan">
+    <h1 style="font-size:26px">Jouw plan</h1>
+    <div class="dial"><svg id="plan-dial" viewBox="0 0 340 340" role="img" aria-label="Je eetmomenten over de dag"></svg>
+      <div class="center"><div class="big" id="p-kcal">0</div><div class="lbl">kcal per dag</div></div></div>
+    <div class="facts" id="facts"></div>
+    <p class="adapt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
+      <span>Dit is je startpunt. Formules zijn een schatting en ieder lichaam is anders. Weeg je een paar keer per week; na twee weken stelt de app je plan bij op je echte gewicht.</span></p>
+    <details class="sources"><summary>Alle bronnen (6)</summary><ol id="src-list"></ol></details>
+    <div class="foot"><button class="cta" id="start">Start mijn eerste dag</button></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- bronnen ---------- */
+const SRC = {
+  mifflin: { t: 'Mifflin MD, St Jeor ST e.a. (1990). A new predictive equation for resting energy expenditure in healthy individuals. American Journal of Clinical Nutrition, 51(2), 241–247.', u: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
+  frank: { t: 'Frankenfield D, Roth-Yousey L, Compher C (2005). Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. Journal of the American Dietetic Association, 105(5), 775–789.', u: 'https://pubmed.ncbi.nlm.nih.gov/15883556/' },
+  fao: { t: 'FAO/WHO/UNU (2004). Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation, hoofdstuk 5.', u: 'https://www.fao.org/4/y5686e/y5686e07.htm' },
+  iraki: { t: 'Iraki J, Fitschen P, Espinar S, Helms E (2019). Nutrition recommendations for bodybuilders in the off-season: a narrative review. Sports, 7(7), 154.', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/' },
+  morton: { t: 'Morton RW e.a. (2018). A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength. British Journal of Sports Medicine, 52(6), 376–384.', u: 'https://pubmed.ncbi.nlm.nih.gov/28698222/' },
+  schoen: { t: 'Schoenfeld BJ, Aragon AA (2018). How much protein can the body use in a single meal for muscle-building? Journal of the International Society of Sports Nutrition, 15, 10.', u: 'https://pubmed.ncbi.nlm.nih.gov/29497353/' },
+};
+const SRC_ORDER = ['mifflin', 'frank', 'fao', 'iraki', 'morton', 'schoen'];
+const cite = k => `<a href="${SRC[k].u}" target="_blank" rel="noopener">[${SRC_ORDER.indexOf(k) + 1}]</a>`;
+
+/* ---------- antwoorden ---------- */
+const A = { goal: null, sex: null, age: 20, height: 180, weight: 68, work: null, sessions: null, exp: null, wake: 7.5, sleep: 23.5, meals: null, diet: [], safety: [] };
+
+/* ---------- berekening ---------- */
+function plan(a) {
+  // 1. Rustverbruik (Mifflin-St Jeor)
+  const bmr = 10 * a.weight + 6.25 * a.height - 5 * a.age + (a.sex === 'm' ? 5 : -161);
+  // 2. Activiteit (PAL), binnen de FAO-categorieën 1,40 tot 2,40
+  const base = { zit: 1.45, sta: 1.6, zwaar: 1.8 }[a.work];
+  const extra = { 0: 0, 1: 0.1, 3: 0.2, 5: 0.3 }[a.sessions];
+  const pal = Math.min(2.4, Math.max(1.4, base + extra));
+  const maintain = bmr * pal;
+  // 3. Overschot en tempo (Iraki 2019): beginners/gevorderden +10-20% en 0,25-0,5% per week, ervaren +5-10% en ~0,25%
+  const pro = a.exp === 'pro';
+  const surplusPct = a.goal === 'gezond' ? 0.10 : (pro ? 0.075 : 0.15);
+  const ratePct = a.goal === 'gezond' ? 0.0025 : (pro ? 0.0025 : 0.00375);
+  const kcal = Math.round(maintain * (1 + surplusPct) / 10) * 10;
+  // 4. Eiwit: 0,4 g/kg per moment, minimaal 4 momenten, tussen 1,6 en 2,2 g/kg (Schoenfeld & Aragon 2018, Morton 2018)
+  const perKg = Math.min(2.2, Math.max(1.6, 0.4 * a.meals));
+  const protein = Math.round(perKg * a.weight);
+  const perMeal = Math.round(protein / a.meals);
+  // 5. Eetmomenten gelijk verdeeld tussen 30 min na opstaan en 1,5 uur voor slapen
+  const first = a.wake + 0.5, last = a.sleep - 1.5;
+  const times = Array.from({ length: a.meals }, (_, i) => first + (last - first) * i / (a.meals - 1));
+  return { bmr, pal, maintain, kcal, surplusPct, rate: a.weight * ratePct, ratePct, protein, perKg, perMeal, times };
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString('nl-NL');
+const dec = (n, d = 1) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const hm = t => { t = ((t % 24) + 24) % 24; const h = Math.floor(t), m = Math.round((t - h) * 60); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; };
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+/* ---------- stappen ---------- */
+const steps = [...document.querySelectorAll('.step')];
+let cur = 0;
+const QUESTIONS = steps.length - 2; // zonder welkom en plan
+function show(i, dir = 1) {
+  steps[cur].classList.remove('on', 'back-anim');
+  cur = i;
+  const s = steps[cur];
+  s.classList.toggle('back-anim', dir < 0);
+  s.classList.add('on');
+  const isQ = cur > 0 && cur < steps.length - 1;
+  $('#bar').hidden = cur === 0;
+  $('#prog-t').textContent = isQ ? `Vraag ${cur} van ${QUESTIONS}` : 'Klaar';
+  const done = Math.min(1, (cur - 1 + (isQ ? 0 : 1)) / QUESTIONS);
+  $('#prog-arc').setAttribute('stroke-dashoffset', 69.1 * (1 - Math.max(0, done)));
+  if (s.dataset.step === 'plan') renderPlan();
+  window.scrollTo(0, 0);
+  check();
+}
+document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => show(cur + 1));
+$('#back').onclick = () => show(Math.max(0, cur - 1), -1);
+
+/* ---------- keuzes ---------- */
+document.querySelectorAll('[data-single]').forEach(g => g.querySelectorAll('.opt').forEach(b => {
+  b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => {
+    g.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const key = g.dataset.single; const v = b.dataset.v;
+    A[key] = ['sessions', 'meals'].includes(key) ? +v : v;
+    check();
+  };
+}));
+document.querySelectorAll('[data-multi]').forEach(g => {
+  const key = g.dataset.multi, none = g.dataset.none;
+  g.querySelectorAll('.opt').forEach(b => {
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      if (b.dataset.v === none) g.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      else g.querySelector(`[data-v="${none}"]`).setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', on);
+      A[key] = [...g.querySelectorAll('.opt[aria-pressed="true"]')].map(x => x.dataset.v);
+      if (key === 'safety') safetyNotice();
+      check();
+    };
+  });
+});
+function safetyNotice() {
+  const s = A.safety.filter(v => v !== 'geen');
+  $('#notice').hidden = s.length === 0;
+  $('#notice-t').innerHTML = s.includes('eetstoornis')
+    ? 'Kcal tellen kan een eetstoornis versterken. Praat erover met je huisarts. Anoniem chatten met lotgenoten en hulpverleners kan via <a href="https://www.proud2bme.nl" target="_blank" rel="noopener">proud2bme.nl</a>.'
+    : 'Zij kunnen een plan maken dat rekening houdt met jouw situatie. Je kunt de app daarna gewoon gebruiken.';
+  $('[data-step="check"] [data-next]').textContent = s.length ? 'Ik begrijp het, maak mijn plan' : 'Maak mijn plan';
+}
+
+/* ---------- steppers ---------- */
+document.querySelectorAll('.stepper').forEach(s => {
+  const k = s.dataset.k, st = +s.dataset.step, min = +s.dataset.min, max = +s.dataset.max, unit = s.dataset.unit;
+  const out = s.querySelector('output');
+  const draw = () => { out.innerHTML = unit === 'time' ? hm(A[k]) : `${k === 'weight' ? dec(A[k], A[k] % 1 ? 1 : 0) : A[k]}<small>${unit}</small>`; };
+  const [minus, , plus] = s.children;
+  let timer;
+  const bump = d => { A[k] = Math.min(max, Math.max(min, Math.round((A[k] + d) * 10) / 10)); draw(); check(); };
+  const hold = d => { bump(d); timer = setTimeout(function rep() { bump(d); timer = setTimeout(rep, 70); }, 380); };
+  [[minus, -st], [plus, st]].forEach(([b, d]) => {
+    b.addEventListener('pointerdown', e => { e.preventDefault(); hold(d); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => clearTimeout(timer)));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bump(d); } });
+  });
+  draw();
+});
+
+/* ---------- mag je door? ---------- */
+function check() {
+  const s = steps[cur].dataset.step;
+  const ok = {
+    doel: !!A.goal, jij: !!A.sex, dag: !!A.work, training: A.sessions !== null && !!A.exp,
+    ritme: !!A.meals && A.sleep - A.wake >= 10, wensen: A.diet.length > 0, check: A.safety.length > 0,
+  }[s];
+  const btn = steps[cur].querySelector('[data-next]');
+  if (btn) btn.disabled = ok === false;
+}
+
+/* ---------- welkom-animatie ---------- */
+(function welcomeDots() {
+  const g = $('#welcome-dots');
+  [8, 12.5, 16, 19.5].forEach((t, i) => {
+    const a = (t / 24) * Math.PI * 2 - Math.PI / 2;
+    const c = svgEl('circle', { cx: 150 + 138 * Math.cos(a), cy: 150 + 138 * Math.sin(a), r: 6.5, fill: '#F5EEE4', class: 'pop', style: `animation-delay:${900 + i * 160}ms` });
+    g.appendChild(c);
+  });
+})();
+
+/* ---------- plan tonen ---------- */
+function renderPlan() {
+  const p = plan(A);
+  // dagklok met eetmomenten
+  const d = $('#plan-dial'); d.innerHTML = '';
+  const C = 170, R = 150, RI = 112;
+  const pt = (t, r) => { const a = (t / 24) * Math.PI * 2 - Math.PI / 2; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+  d.appendChild(svgEl('circle', { cx: C, cy: C, r: R, fill: 'none', stroke: 'rgba(255,236,214,.08)' }));
+  for (let h = 0; h < 24; h += 6) { const [x, y] = pt(h, R - 18); const t = svgEl('text', { x, y, fill: '#5F574D', 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }); t.textContent = h; d.appendChild(t); }
+  // wakker-boog
+  const [sx, sy] = pt(A.wake, R), [ex, ey] = pt(A.sleep, R);
+  const span = A.sleep - A.wake;
+  d.appendChild(svgEl('path', { d: `M ${sx} ${sy} A ${R} ${R} 0 ${span > 12 ? 1 : 0} 1 ${ex} ${ey}`, fill: 'none', stroke: 'rgba(255,236,214,.3)', 'stroke-width': 2 }));
+  d.appendChild(svgEl('circle', { cx: C, cy: C, r: RI, fill: 'none', stroke: '#28231D', 'stroke-width': 12 }));
+  const circ = 2 * Math.PI * RI;
+  const ring = svgEl('circle', { cx: C, cy: C, r: RI, fill: 'none', stroke: '#B6EE3C', 'stroke-width': 12, 'stroke-linecap': 'round', transform: `rotate(-90 ${C} ${C})`, 'stroke-dasharray': circ, 'stroke-dashoffset': circ, style: 'transition: stroke-dashoffset 1200ms cubic-bezier(0.16,1,0.3,1); filter: drop-shadow(0 0 10px rgba(182,238,60,.35))' });
+  d.appendChild(ring);
+  requestAnimationFrame(() => requestAnimationFrame(() => ring.setAttribute('stroke-dashoffset', 0)));
+  p.times.forEach((t, i) => {
+    const [x, y] = pt(t, R);
+    const c = svgEl('circle', { cx: x, cy: y, r: 7, fill: '#F5EEE4', stroke: '#14110E', 'stroke-width': 3, class: 'pop', style: `animation-delay:${500 + i * 120}ms` });
+    const ti = svgEl('title', {}); ti.textContent = `Eetmoment om ${hm(t)}`; c.appendChild(ti); d.appendChild(c);
+  });
+  // teller laten oplopen
+  const target = p.kcal, t0 = performance.now();
+  (function count(now) { const k = Math.min(1, (now - t0) / 1100); $('#p-kcal').textContent = fmt(target * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(count); })(t0);
+
+  const surplus = Math.round(p.kcal - p.maintain);
+  const facts = [
+    { v: `${fmt(p.kcal)}<small>kcal per dag</small>`, t: `Je verbruik is ongeveer ${fmt(p.maintain)} kcal, plus ${fmt(surplus)} om aan te komen`,
+      why: `Eerst schatten we wat je lichaam in rust verbruikt met de Mifflin-St Jeor-formule: ${fmt(p.bmr)} kcal. Uit een groot overzichtsonderzoek bleek dit de betrouwbaarste formule ${cite('frank')}. Dat doen we keer je activiteit (${dec(p.pal, 2)}, binnen de categorieën van de FAO ${cite('fao')}). Om aan te komen eet je ${Math.round(p.surplusPct * 100)}% meer dan je verbruikt ${cite('iraki')}.`,
+      src: ['mifflin', 'frank', 'fao', 'iraki'] },
+    { v: `${p.protein}<small>gram eiwit per dag</small>`, t: `${dec(p.perKg)} gram per kilo, zo'n ${p.perMeal} gram per eetmoment`,
+      why: `Een groot onderzoek met 49 studies vond dat spier vooral groeit tot ongeveer 1,6 gram eiwit per kilo per dag ${cite('morton')}. Het advies is 1,6 tot 2,2 gram ${cite('iraki')}, verdeeld over minstens vier momenten van ongeveer 0,4 gram per kilo ${cite('schoen')}.`,
+      src: ['morton', 'iraki', 'schoen'] },
+    { v: `${dec(p.rate, 2)}<small>kg per week erbij</small>`, t: `Dat is ${dec(p.ratePct * 100, 2).replace(/0$/, '')}% van je gewicht per week`,
+      why: `Rustig aankomen geeft meer spier en minder vet. Voor wie nog niet lang traint is het advies 0,25 tot 0,5% van je gewicht per week; voor ervaren sporters ongeveer 0,25% ${cite('iraki')}.`,
+      src: ['iraki'] },
+    { v: `${A.meals}<small>eetmomenten</small>`, t: p.times.map(hm).join(', '),
+      why: `Eiwit verspreid over de dag werkt beter dan alles in één keer ${cite('schoen')}. We plannen je momenten tussen een half uur na opstaan en anderhalf uur voor het slapen.`,
+      src: ['schoen'] },
+  ];
+  $('#facts').innerHTML = facts.map((f, i) => `
+    <div class="fact" open-state="0">
+      <button aria-expanded="false" aria-controls="more-${i}"><span><span class="v">${f.v}</span><br><span class="t">${f.t}</span></span><span class="w">Waarom?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span></button>
+      <div class="more" id="more-${i}"><div><p>${f.why}</p><p>Bron: ${f.src.map(k => SRC[k].t.split('(')[0].trim() + ' (' + SRC[k].t.match(/\((\d{4})\)/)[1] + ')').join('; ')}</p></div></div>
+    </div>`).join('');
+  $('#facts').querySelectorAll('.fact > button').forEach(b => b.onclick = () => {
+    const f = b.parentElement, open = f.getAttribute('open-state') === '1';
+    f.setAttribute('open-state', open ? '0' : '1'); b.setAttribute('aria-expanded', !open);
+  });
+  $('#src-list').innerHTML = SRC_ORDER.map(k => `<li>${SRC[k].t} <a href="${SRC[k].u}" target="_blank" rel="noopener">Lees het onderzoek</a></li>`).join('');
+}
+$('#start').onclick = () => { const t = $('#toast'); t.textContent = 'In de echte app ga je nu naar Vandaag, met je eigen plan.'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); };
+</script>
+</body>
+</html>
