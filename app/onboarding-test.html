@@ -79,13 +79,16 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .stepper button:active { transform: scale(0.92); }
 .stepper output { min-width: 96px; text-align: center; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .stepper output small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 3px; }
-.stepper .field { min-width: 104px; height: 44px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding: 0 8px; border-radius: 12px; background: var(--canvas); border: 1.5px solid var(--line-strong); cursor: text; transition: border-color 200ms var(--ease), background 200ms var(--ease); align-items: center; }
-.stepper .field:focus-within { border-color: var(--lime); background: #1F1F14; }
-.stepper .field input { width: 3.6ch; background: none; border: 0; outline: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-align: right; padding: 0; -moz-appearance: textfield; }
-.stepper .field small { font-size: 13px; color: var(--muted); font-weight: 500; }
-.stepper .field:hover { border-color: rgba(255,236,214,.28); }
+.stepper .field, .own-box .field { min-width: 104px; height: 44px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding: 0 8px; border-radius: 12px; background: var(--canvas); border: 1.5px solid var(--line-strong); cursor: text; transition: border-color 200ms var(--ease), background 200ms var(--ease); align-items: center; }
+.stepper .field:focus-within, .own-box .field:focus-within { border-color: var(--lime); background: #1F1F14; }
+.stepper .field input, .own-box .field input { width: 3.6ch; background: none; border: 0; outline: none; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-align: right; padding: 0; -moz-appearance: textfield; }
+.stepper .field small, .own-box .field small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.stepper .field:hover, .own-box .field:hover { border-color: rgba(255,236,214,.28); }
 .type-hint { color: var(--dim); font-size: 12.5px; margin: 2px 2px 0; }
 .num.bad .field { border-color: var(--amber); }
+.num.own { padding: 6px 6px 6px 18px; margin-top: -2px; }
+.own-box .field input { width: 5ch; }
+.own-box .field input::placeholder { font-size: 14px; font-weight: 500; color: var(--dim); }
 .num .err { grid-column: 1 / -1; color: var(--amber); font-size: 12.5px; margin-top: -4px; }
 
 /* footer CTA */
@@ -176,7 +179,14 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
 .you ul > li.key .ic { background: rgba(182,238,60,.14); color: var(--lime); }
 .you ul > li .ic svg { width: 18px; height: 18px; }
 .you ul > li b { display: block; font-size: 15px; font-weight: 600; }
-.you ul > li span.d { display: block; color: var(--soft); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.you ul > li span.d { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+/* Het belangrijkste punt valt op door een eigen vlak en heldere tekst, niet door een extra kleur. */
+.you ul > li.key { margin: 0 -6px; padding: 12px 6px; border-radius: 14px; background: var(--raised); }
+.you ul > li.key b { font-size: 16.5px; font-weight: 700; }
+.you ul > li.key span.d { color: var(--soft); }
+.you ul > li.key strong { color: var(--text); font-weight: 700; }
+/* Bronnummers in de tekst: zelfde tint als de tekst, niet standaard blauw. */
+.reveal a { color: var(--soft); text-decoration-color: var(--dim); }
 .you .train { margin: 4px 16px 10px; padding: 12px 14px; border-radius: 14px; background: var(--raised); font-size: 14px; color: var(--soft); }
 .you .train b { color: var(--text); display: block; margin-bottom: 4px; font-size: 14.5px; }
 .you .train ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; }
@@ -301,7 +311,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
     <p class="why">Spier groeit door krachttraining. Hoe langer je traint, hoe rustiger je het beste kunt aankomen.</p>
     <div class="body">
       <p class="label">Krachttraining per week</p>
-      <div class="row2" data-single="sessions">
+      <div class="row2" data-single="sessions" data-own="0,14,keer">
         <button class="opt small" data-v="0"><span><b>Niet</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
         <button class="opt small" data-v="1"><span><b>1 tot 2 keer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
         <button class="opt small" data-v="3"><span><b>3 tot 4 keer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
@@ -312,6 +322,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
         <button class="opt" data-v="start"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span><b>Korter dan 1 jaar</b><small>Of ik begin net</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
         <button class="opt" data-v="mid"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17l5-5 4 4 5-8"/></svg></span><span><b>1 tot 3 jaar</b><small>Ik train al een tijd vast</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
         <button class="opt" data-v="pro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></span><span><b>Langer dan 3 jaar</b><small>Ik ben ervaren</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="terug"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></span><span><b>Ik begin opnieuw</b><small>Ik heb eerder getraind en ben gestopt</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
       </div>
     </div>
     <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
@@ -323,7 +334,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
     <p class="why">Het beste schema is het schema dat je volhoudt. Daarom maken we het passend bij jouw week en jouw plek.</p>
     <div class="body">
       <p class="label">Hoeveel dagen per week kun je trainen?</p>
-      <div class="row2" data-single="days" style="grid-template-columns:repeat(4,1fr)"><button class="opt small" data-v="2"><span><b>2</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="3"><span><b>3</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="4"><span><b>4</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="5"><span><b>5</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      <div class="row2" data-single="days" data-own="1,7,dagen" style="grid-template-columns:repeat(4,1fr)"><button class="opt small" data-v="2"><span><b>2</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="3"><span><b>3</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="4"><span><b>4</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="5"><span><b>5</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
       <p class="label">Waar train je?</p>
       <div class="body" style="margin:0" data-single="place">
         <button class="opt" data-v="gym"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9h2v6H6zM16 9h2v6h-2zM8 12h8M3 10.5v3M21 10.5v3"/></svg></span><span><b>In de sportschool</b><small>Met machines en gewichten</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
@@ -331,7 +342,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
         <button class="opt" data-v="thuis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 8v5l-3 7M12 13l3 7M7 11h10"/></svg></span><span><b>Thuis, zonder spullen</b><small>Alleen je eigen lichaam</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
       </div>
       <p class="label">Hoeveel tijd heb je per training?</p>
-      <div class="row2 row3" data-single="time" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="30"><span><b>30 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="45"><span><b>45 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="60"><span><b>60 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      <div class="row2 row3" data-single="time" data-own="10,180,min" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="30"><span><b>30 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="45"><span><b>45 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="60"><span><b>60 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
       <p class="label">Heb je pijn of een blessure als je beweegt?</p>
       <div class="row2" data-single="pain"><button class="opt small" data-v="nee"><span><b>Nee</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="ja"><span><b>Ja</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
       <div class="notice" id="pain-note" hidden><b>Laat het eerst checken</b>Een fysiotherapeut kan zeggen welke oefeningen veilig zijn. Je schema gebruikt rustige oefeningen; stop altijd als iets pijn doet.</div>
@@ -366,7 +377,7 @@ h1 { font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03
       </div>
       <p class="label">Doe je naast krachttraining nog een andere sport?</p>
       <p class="why" style="margin:-2px 2px 6px;font-size:13px">Zoals voetbal, hardlopen, fietsen of zwemmen.</p>
-      <div class="row2 row3" data-single="sport" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="0"><span><b>Nee</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="1"><span><b>1–2 keer per week</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="3"><span><b>3 keer of vaker</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      <div class="row2 row3" data-single="sport" data-own="0,14,keer" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="0"><span><b>Nee</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="1"><span><b>1–2 keer per week</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="3"><span><b>3 keer of vaker</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
       <div id="pref-wrap">
         <p class="label">Wat train je het liefst?</p>
         <div class="row2 row3" data-single="pref" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="machine"><span><b>Machines</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="vrij"><span><b>Vrije gewichten</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="any"><span><b>Maakt niet uit</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
@@ -458,6 +469,9 @@ const SRC = {
   watson: { t: 'Watson NF e.a. (2015). Recommended amount of sleep for a healthy adult: a joint consensus statement of the American Academy of Sleep Medicine and Sleep Research Society. Sleep, 38(6), 843–844.', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/' },
   lamon: { t: 'Lamon S e.a. (2021). The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment. Physiological Reports, 9(1), e14660.', u: 'https://pubmed.ncbi.nlm.nih.gov/33400856/' },
   dimeglio: { t: 'DiMeglio DP, Mattes RD (2000). Liquid versus solid carbohydrate: effects on food intake and body weight. International Journal of Obesity, 24, 794–800.', u: 'https://pubmed.ncbi.nlm.nih.gov/10878689/' },
+  iversen: { t: 'Iversen VM, Norum M, Schoenfeld BJ, Fimland MS (2021). No time to lift? Designing time-efficient training programs for strength and hypertrophy: a narrative review. Sports Medicine, 51, 2079–2095.', u: 'https://pubmed.ncbi.nlm.nih.gov/34125411/' },
+  halonen: { t: 'Halonen EJ e.a. (2024). Does taking a break matter: adaptations in muscle strength and size between continuous and periodic resistance training. Scandinavian Journal of Medicine & Science in Sports, 34(10), e14739.', u: 'https://pubmed.ncbi.nlm.nih.gov/39364857/' },
+  hevia: { t: 'Hevia-Larraín V e.a. (2021). High-protein plant-based diet versus a protein-matched omnivorous diet to support resistance training adaptations: a comparison between habitual vegans and omnivores. Sports Medicine, 51(6), 1317–1330.', u: 'https://doi.org/10.1007/s40279-021-01434-9' },
   schumann: { t: 'Schumann M e.a. (2022). Compatibility of concurrent aerobic and strength training for skeletal muscle size and function: an updated systematic review and meta-analysis. Sports Medicine, 52(3), 601–612.', u: 'https://pubmed.ncbi.nlm.nih.gov/34757594/' },
 };
 const SRC_ORDER = ['mifflin', 'frank', 'fao', 'iraki', 'morton', 'schoen', 'areta', 'stonge', 'who', 'acsm', 'freq', 'grgic'];
@@ -474,8 +488,9 @@ function plan(a) {
   const bmr = 10 * a.weight + 6.25 * a.height - 5 * a.age + (a.sex === 'm' ? 5 : -161);
   // 2. Activiteit (PAL), binnen de FAO-categorieën 1,40 tot 2,40
   const base = { zit: 1.45, sta: 1.6, zwaar: 1.8 }[a.work];
-  const extra = { 0: 0, 1: 0.1, 3: 0.2, 5: 0.3 }[a.sessions];
-  const sportExtra = { 0: 0, 1: 0.05, 3: 0.1 }[a.sport] || 0;   // andere sport naast krachttraining
+  // Werkt ook met een zelf ingevuld getal: 1-2 keer, 3-4 keer of 5+ keer per week.
+  const extra = a.sessions >= 5 ? 0.3 : a.sessions >= 3 ? 0.2 : a.sessions >= 1 ? 0.1 : 0;
+  const sportExtra = a.sport >= 3 ? 0.1 : a.sport >= 1 ? 0.05 : 0;   // andere sport naast krachttraining
   const pal = Math.min(2.4, Math.max(1.4, base + extra + sportExtra));
   const maintain = bmr * pal;
   // 3. Overschot en tempo (Iraki 2019): beginners/gevorderden +10-20% en 0,25-0,5% per week, ervaren +5-10% en ~0,25%
@@ -538,6 +553,26 @@ document.querySelectorAll('[data-single]').forEach(g => g.querySelectorAll('.opt
     check();
   };
 }));
+// Zelf een getal invullen (bijvoorbeeld 10 minuten), naast de vaste keuzes.
+document.querySelectorAll('[data-own]').forEach(g => {
+  const [min, max, unit] = g.dataset.own.split(','), key = g.dataset.single;
+  const row = document.createElement('div');
+  row.className = 'num own';
+  row.innerHTML = `<span class="k">Of typ zelf</span><div class="own-box"><label class="field"><input inputmode="numeric" enterkeyhint="done" placeholder="${min}–${max}" aria-label="Zelf invullen in ${unit}"><small>${unit}</small></label></div><p class="err" hidden></p>`;
+  g.after(row);
+  const input = row.querySelector('input'), err = row.querySelector('.err');
+  input.addEventListener('input', () => {
+    const v = parseInt(input.value, 10), ok = v >= +min && v <= +max;
+    g.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', ok && +b.dataset.v === v));
+    A[key] = ok ? v : null;
+    row.classList.toggle('bad', input.value !== '' && !ok);
+    err.hidden = input.value === '' || ok;
+    err.textContent = `Vul een getal in tussen ${min} en ${max} ${unit}.`;
+    check();
+  });
+  // Kies je toch een knop, dan maken we het invulvak leeg.
+  g.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { input.value = ''; row.classList.remove('bad'); err.hidden = true; }));
+});
 document.querySelectorAll('[data-multi]').forEach(g => {
   const key = g.dataset.multi, none = g.dataset.none;
   g.querySelectorAll('.opt').forEach(b => {
@@ -729,7 +764,7 @@ const EX = {
   romp:   { gym: ['Plank', 'Plank'], thuisgewicht: ['Plank', 'Plank'], thuis: ['Plank', 'Plank'] },
 };
 const BALANS = ['Op één been staan (30 sec per been)', 'Hiel-teen lopen in een rechte lijn', 'Snel opstaan uit een stoel, rustig gaan zitten'];
-const DAYS = { 2: ['ma', 'do'], 3: ['ma', 'wo', 'vr'], 4: ['ma', 'di', 'do', 'vr'], 5: ['ma', 'di', 'wo', 'vr', 'za'] };
+const DAYS = { 1: ['wo'], 2: ['ma', 'do'], 3: ['ma', 'wo', 'vr'], 4: ['ma', 'di', 'do', 'vr'], 5: ['ma', 'di', 'wo', 'vr', 'za'], 6: ['ma', 'di', 'wo', 'do', 'vr', 'za'], 7: ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'] };
 const WEEK = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
 
 function buildTraining(a) {
@@ -738,20 +773,23 @@ function buildTraining(a) {
   const easy = beginner || older || a.pain === 'ja';           // rustige, makkelijk te leren oefeningen
   // voorkeur telt mee (plezier = volhouden, ACSM 2026), maar veiligheid gaat voor
   const lvl = easy ? 0 : (a.place === 'gym' && a.pref === 'machine' ? 0 : 1);
-  const days = Math.max(2, a.days);
+  // 1 tot 7 dagen. Beginners hoogstens 3 krachtdagen (ACSM 2009); de rest van de week mag bewegen of sport zijn.
+  const days = beginner ? Math.min(3, a.days) : a.days;
   const split = days <= 3 ? 'heel' : 'bovenonder';
-  const perSession = { 30: 4, 45: 5, 60: 6 }[a.time];
+  // aantal oefeningen per training uit je tijd (minstens 3, zodat duwen, trekken en benen er altijd in zitten; 30 min: 4, 60+ min: 6)
+  const perSession = a.time < 25 ? 3 : a.time < 40 ? 4 : a.time < 55 ? 5 : 6;
   // herhalingen: elk gewicht werkt voor spiergroei als je genoeg moeite doet (ACSM 2026);
   // beginners, 40+ en mensen met klachten krijgen lichtere gewichten met meer herhalingen
   const reps = older ? '8–12' : (easy || middle) ? '10–15' : '6–12';
   // sets per oefening zo dat elke spiergroep richting ~10 sets per week gaat (ACSM 2026); beginners starten met 2 (ACSM 2009)
-  const hitsPerWeek = split === 'heel' ? days : 2;
-  const sets = beginner ? 2 : Math.min(4, Math.max(2, Math.round(10 / hitsPerWeek)));
+  const hitsPerWeek = split === 'heel' ? days : Math.floor(days / 2);
+  // minstens 4 sets per spiergroep per week (Iversen 2021), dus bij 1 dag meer sets per oefening
+  const sets = Math.min(4, Math.max(2, beginner ? Math.ceil(4 / hitsPerWeek) : Math.round(10 / hitsPerWeek)));
   const pick = k => EX[k][a.place][lvl];
   let sessions;
   if (split === 'heel') {
     const A1 = ['knie', 'duwH', 'trekV', 'heup', 'romp', 'been1'];
-    const B1 = ['heup', 'duwV', 'trekH', 'knie', 'romp', 'been1'];
+    const B1 = ['heup', 'trekH', 'duwV', 'knie', 'romp', 'been1'];
     sessions = DAYS[days].map((d, i) => ({ day: d, name: `Hele lichaam ${i % 2 ? 'B' : 'A'}`, ex: (i % 2 ? B1 : A1).slice(0, perSession).map(pick) }));
   } else {
     const UP = ['duwH', 'trekH', 'duwV', 'trekV', 'romp', 'duwH'];
@@ -761,7 +799,9 @@ function buildTraining(a) {
   }
   if (older) sessions.forEach(s => s.balance = true);
   const effort = older ? 'Stop ruim voor het uiterste: je moet nog 2 à 3 herhalingen kunnen.' : 'Stop als je er nog 1 à 3 had gekund. Tot het uiterste gaan is niet nodig.';
-  return { days, split, sets, reps, sessions, effort, older, beginner, easy, place: a.place, time: a.time };
+  // zwaarder voor kracht (ACSM 2026); niet voor beginners, 40+ of bij pijn, want die krijgen lichtere gewichten met meer herhalingen
+  const strong = a.why.includes('sterker') && !easy && !middle;
+  return { days, askedDays: a.days, split, sets, reps, sessions, effort, older, beginner, easy, strong, place: a.place, time: a.time };
 }
 
 function renderTraining(tr) {
@@ -786,6 +826,8 @@ function renderTraining(tr) {
     <ul class="rules">
       <li><b>Hoe zwaar?</b> ${tr.effort}</li>
       <li><b>Hoe verder?</b> Haal je bij alle sets het hoogste aantal herhalingen, maak het de volgende keer iets zwaarder.</li>
+      ${tr.time <= 30 ? `<li><b>Weinig tijd?</b> Doe twee oefeningen om en om, zonder lange pauze ertussen. Zo bespaar je ongeveer de helft van je tijd ${cite('iversen')}.</li>` : ''}
+      ${tr.strong ? `<li><b>Sterker worden</b> Doe voor kracht 2 à 3 sets op ongeveer 80% van wat je maximaal één keer kunt tillen ${cite('acsm26')}.</li>` : ''}
       ${tr.easy ? '<li><b>Techniek</b> Twijfel je hoe een oefening moet? Vraag een trainer om één keer mee te kijken.</li>' : ''}
     </ul>
     <button class="why-btn" aria-expanded="false"><span class="w">Waarom zo?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span></button>
@@ -799,13 +841,19 @@ function renderYou(p, tr) {
   const age = A.age;
   // 1. Training (sluit aan op het trainingsplan hieronder)
   if (A.goal === 'spier' && A.sessions === 0) {
-    items.push({ key: 1, ic: 'dumbbell', t: 'Begin met krachttraining', d: `Je spieren groeien pas als je ze gebruikt; alleen meer eten wordt vooral vet. Je trainingsplan staat hieronder: ${tr.days} keer per week, ${tr.time} minuten. Tot je traint houden we je overschot klein.` });
+    items.push({ key: 1, ic: 'dumbbell', t: 'Begin met krachttraining', d: `Je spieren groeien pas als je ze gebruikt; alleen meer eten wordt vooral vet. Je trainingsplan staat hieronder: <strong>${tr.days} keer per week, ${tr.time} minuten</strong>. Tot je traint houden we je overschot klein.` });
     why.push(`De grootste winst zit in beginnen: van niet trainen naar wel trainen ${cite('acsm26')}.`);
-  } else if (A.goal === 'spier' && A.sessions === 1 && tr.days === 2) {
+  } else if (tr.askedDays > tr.days) {
+    items.push({ key: 1, ic: 'dumbbell', t: `${tr.days} krachtdagen is genoeg`, d: `Je kunt ${tr.askedDays} dagen. Om te beginnen zijn <strong>${tr.days} dagen krachttraining</strong> genoeg; zo herstellen je spieren goed. Op de andere dagen kun je wandelen, fietsen of je sport doen.` });
+    why.push(`Voor beginners raadt de ACSM 2 à 3 trainingen per week voor het hele lichaam aan ${cite('acsm')}.`);
+  } else if (tr.days === 1) {
+    items.push({ key: 1, ic: 'dumbbell', t: '1 keer per week werkt ook', d: `Je doet <strong>${tr.sets} sets per oefening</strong>, zodat elke spiergroep genoeg werk krijgt. Lukt een tweede dag, dan groei je sneller.` });
+    why.push(`Voor spiergroei telt vooral het totaal aantal sets per week: minstens 4 per spiergroep ${cite('iversen')}. De WHO raadt wel 2 dagen per week aan ${cite('who')}.`);
+  } else if (A.goal === 'spier' && A.sessions >= 1 && A.sessions <= 2 && tr.days === 2) {
     items.push({ key: 1, ic: 'dumbbell', t: 'Elke spiergroep 2 keer per week', d: 'Je schema traint alles twee keer per week. Dat is het minimum dat de richtlijnen aanraden.' });
     why.push(`Een overzicht van 10 studies vond meer spiergroei bij 2 keer per week dan bij 1 keer ${cite('freq')}; een latere review vond minder verschil ${cite('grgic')}.`);
   } else if (A.goal === 'spier') {
-    items.push({ key: 1, ic: 'dumbbell', t: 'Training en eten sluiten aan', d: `Je traint ${tr.days} keer per week. Met ${p.protein} gram eiwit per dag krijgen je spieren genoeg bouwstoffen.` });
+    items.push({ key: 1, ic: 'dumbbell', t: 'Training en eten sluiten aan', d: `Je traint ${tr.days} keer per week. Met <strong>${p.protein} gram eiwit per dag</strong> krijgen je spieren genoeg bouwstoffen.` });
     why.push(`Het eiwit-advies komt uit onderzoek bij mensen die krachttraining doen ${cite('morton')}.`);
   } else {
     items.push({ key: 1, ic: 'heart', t: 'Rustig en gezond aankomen', d: `Je doel is een gezonder gewicht. Het rustige trainingsschema hieronder helpt om dat vooral als spier aan te komen.` });
@@ -834,6 +882,8 @@ function renderYou(p, tr) {
   if (A.meals < 4) items.push({ ic: 'plate', t: 'Eén keer meer eten dan nu', d: `Je eet nu meestal ${A.meals} keer per dag. Met minstens 4 keer haal je je eiwit makkelijker. Een tussendoortje zoals kwark of een shake is genoeg.` });
   // 6. Ervaring
   if (A.exp === 'pro') items.push({ ic: 'slow', t: 'Langzaam aankomen', d: 'Je traint al lang. Je spieren groeien nu langzamer, dus een kleiner overschot voorkomt dat je vooral vet aankomt. Heb je al een eigen schema dat werkt, houd dat gerust aan.' });
+  if (A.exp === 'terug') { items.push({ ic: 'slow', t: 'Je kracht komt snel terug', d: 'Je hebt eerder getraind. Wat je kwijt bent, haal je meestal sneller terug dan de eerste keer. Begin rustig en bouw elke week op.' }); why.push(`In een studie hadden mensen na 10 weken pauze binnen 5 weken hun oude kracht en spiermassa terug ${cite('halonen')}.`); }
+  if (A.diet.includes('vegan')) { items.push({ ic: 'plate', t: 'Plantaardig eiwit werkt ook', d: `Haal je ${p.protein} gram eiwit uit soja, tofu, tempé, peulvruchten of een plantaardige eiwitshake.` }); why.push(`Veganisten en vleeseters die allebei 1,6 gram eiwit per kilo kregen, kwamen evenveel spier en kracht aan ${cite('hevia')}.`); }
   // 7. Ondergewicht
   const bmi = A.weight / Math.pow(A.height / 100, 2);
   if (bmi < 18.5) items.push({ ic: 'heart', t: 'Laat je huisarts meekijken', d: `Je BMI is ${dec(bmi)}. Dat is ondergewicht. Aankomen is dan goed, maar laat een huisarts of diëtist even meekijken.` });
