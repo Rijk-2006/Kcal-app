@@ -302,6 +302,10 @@
       <div class="row" style="margin-bottom:4px"><span class="h">Gegeten</span><span class="muted" id="log-count"></span></div>
       <ul class="log" id="log"></ul>
     </div>
+    <div class="card">
+      <div class="row"><span class="h">Training</span><span class="muted" id="t-plan-today"></span></div>
+      <button class="btn block" data-go="training" style="margin-top:12px">Training bijhouden</button>
+    </div>
   </section>
 
   <!-- ===== ZOEKEN EN BARCODE ===== -->
@@ -392,6 +396,38 @@
     <div class="pv" id="plan-view"></div>
     <button class="btn block" data-go="profiel" style="margin-top:14px">Antwoorden bekijken of aanpassen</button>
     <button class="btn block" data-go="bronnen" style="margin-top:10px">Alle bronnen</button>
+  </section>
+
+  <!-- ===== TRAINING (logboek) ===== -->
+  <section class="screen" id="s-training" aria-label="Training">
+    <header class="top"><div><h1>Training</h1><p>Je sets per oefening</p></div></header>
+
+    <div class="card">
+      <form class="form" id="t-form" novalidate style="margin-top:0">
+        <label>Oefening<select id="t-ex"></select></label>
+        <p class="note" id="t-last"></p>
+        <div class="form2">
+          <label>Herhalingen<input id="t-reps" inputmode="numeric" enterkeyhint="next" placeholder="Bijvoorbeeld 10"></label>
+          <label>Gewicht in kg<input id="t-kg" inputmode="decimal" enterkeyhint="done" placeholder="0 = eigen gewicht"></label>
+        </div>
+        <p class="err" id="t-err" hidden></p>
+        <button class="btn primary block" type="submit">Set toevoegen</button>
+      </form>
+    </div>
+
+    <div class="card empty-state" id="t-empty">
+      <div class="h">Nog geen sets voor deze oefening</div>
+      <p class="muted">Voeg je eerste set toe: kies een oefening, vul je herhalingen en gewicht in en tik op Set toevoegen.</p>
+    </div>
+
+    <div class="card" id="t-card" hidden>
+      <div class="h">Vandaag</div>
+      <ul class="wlist" id="t-today"></ul>
+      <div class="row" style="margin-top:14px"><span class="muted">Zwaarste set per dag</span></div>
+      <svg class="chart" id="t-chart" viewBox="0 0 400 150" role="img" aria-label="Je zwaarste set per dag voor deze oefening"></svg>
+      <details class="why-d"><summary>Waarom?</summary><p class="note" id="t-why"></p></details>
+    </div>
+    <button class="btn block" data-go="vandaag">Terug naar Vandaag</button>
   </section>
 
   <!-- ===== BRONNEN ===== -->

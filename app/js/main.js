@@ -8,6 +8,7 @@ import { renderPlanView } from './planview.js';
 import { renderProgress } from './progress.js';
 import { rewards, MILESTONES } from './rewards.js';
 import { setupFood } from './food.js';
+import { setupLog, sessionToday } from './training.js';
 import { THEMES, applyTheme, loadTheme, saveTheme } from './theme.js';
 import { fmt, dec, hm, svgEl as el } from './util.js';
 
@@ -41,7 +42,7 @@ function plannedFrom(p) {
 // Alles in één keer bewaren. 'profile' is een korte samenvatting van je antwoorden.
 function saveAll() {
   const profile = { sex: answers.sex, age: answers.age, height: answers.height, weight: answers.weight, target: answers.target };
-  save({ date: day, profile, meals: state.meals, planned: state.planned, recent: state.recent, weights: state.weights, surplus, checked: state.checked, logged: state.logged, earned: state.earned, answers, plan: myPlan });
+  save({ date: day, profile, meals: state.meals, planned: state.planned, recent: state.recent, weights: state.weights, surplus, checked: state.checked, logged: state.logged, earned: state.earned, workouts: state.workouts, answers, plan: myPlan });
 }
 
 // Nieuwe antwoorden: plan uitrekenen en bewaren. Wat je vandaag al gegeten hebt, blijft staan.
@@ -59,6 +60,7 @@ function startApp() {
   state.goal = myPlan.kcal;
   state.protein = myPlan.protein;
   $('today-date').textContent = dateText(new Date());
+  $('t-plan-today').textContent = (s => s ? `Vandaag: ${s.name}` : 'Vandaag rust in je plan')(sessionToday(buildTraining(answers)));
   updateToday();
   go('vandaag');
 }
@@ -210,6 +212,7 @@ function go(name) {
   if (name === 'voortgang') showProgress();
   if (name === 'profiel') renderProfile();
   if (name === 'bronnen') renderSources();
+  if (name === 'training') setupLog({ tr: buildTraining(answers), today: today(), save: saveAll });
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 's-' + name));
   document.querySelectorAll('.nav [data-go]').forEach(b => {
     if (b.dataset.go === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -363,12 +366,13 @@ if (saved && saved.answers && saved.plan) {
   answers = saved.answers;
   myPlan = saved.plan;
   // Maaltijden alleen als ze van vandaag zijn; anders begint een nieuwe, lege dag.
-  // Oudere versies hadden nog geen 'recent', 'weights', 'surplus', 'checked', 'logged' of 'earned'.
+  // Oudere versies hadden nog geen 'recent', 'weights', 'surplus', 'checked', 'logged', 'earned' of 'workouts'.
   state.recent = saved.recent || [];
   state.weights = saved.weights || [];
   state.checked = saved.checked || null;
   state.logged = saved.logged || [];
   state.earned = saved.earned || {};
+  state.workouts = saved.workouts || [];
   surplus = saved.surplus ?? null;
   if (saved.date === today()) {
     state.meals = saved.meals || [];

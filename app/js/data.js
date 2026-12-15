@@ -10,4 +10,5 @@
 //   checked = de dag waarop je voor het laatst op een voorstel tot bijstellen reageerde
 //   logged  = de dagen waarop je iets invulde: ['2026-12-15', ...]
 //   earned  = je mijlpalen en wanneer je ze haalde: { eerste: '2026-12-15' }
-export const state = { goal: 0, protein: 0, meals: [], planned: [], recent: [], weights: [], checked: null, logged: [], earned: {} };
+//   workouts = je trainingslogboek, één regel per set: [{ d: '2026-12-15', ex: 'Beenpers', r: 10, kg: 60 }]
+export const state = { goal: 0, protein: 0, meals: [], planned: [], recent: [], weights: [], checked: null, logged: [], earned: {}, workouts: [] };

@@ -204,3 +204,28 @@ Daarna telt de app hoe vaak elke grote spiergroep (benen, borst, schouders, rug,
 **Oefening.** Voeg "Armen" toe als spiergroep: een nieuwe oefening `arm: 'Biceps curl'` in `MOVES` en in `EX` (plan.js), en `arm: ['Armen']` in `GROUPS`. Vergeet `GROUP_ORDER` niet. Wat gebeurt er nu met de tip bij push/pull/legs? Is dat eerlijk, als armen ook meewerken bij duwen en trekken?
 
 ---
+
+## Stappenplan 7. Trainingslogboek
+**Wat het doet.** Op Vandaag staat een kaart **Training**: hij zegt welke training er vandaag in je plan staat, of "Vandaag rust in je plan". Met **Training bijhouden** ga je naar het logboek:
+- Kies een **oefening**: alle oefeningen uit je plan, plus oefeningen die je al eerder bijhield.
+- Vul **herhalingen** (1 tot 100) en **gewicht in kg** (0 tot 500) in en tik op **Set toevoegen**. Train je met je eigen gewicht, vul dan 0 in of laat het leeg. Het gewicht blijft staan, want je volgende set is vaak even zwaar.
+- Boven de invulvakken staat **Vorige keer**: je sets van de laatste dag dat je deze oefening deed.
+- Onder **Vandaag** staan je sets van vandaag, elk met **Weghalen**.
+- De **grafiek** laat per dag je zwaarste set zien, de laatste 8 weken. Bij oefeningen zonder gewicht telt de set met de meeste herhalingen.
+
+**Waarom zo?** Logboek-apps die in veel reviews goed uit de verf komen (zoals Hevy en Strong) laten bij elke oefening zien wat je de vorige keer deed. Dat is het belangrijkste: dan weet je waar je begint. Alleen de opbouw heb ik zo gedaan, niet het design. Er staat geen nieuw getal of advies in deze stap, dus er is ook geen nieuwe bron.
+
+**Bestanden.** `app/js/training.js` (nieuw: `setupLog`, `sessionToday`, `setText`, de grafiek), `app/index.html` (kaart op Vandaag en het scherm `s-training`), `app/js/main.js` (bewaren en openen), `app/js/data.js`, test: `tests/logboek.spec.js`.
+
+**Bewaren.** Erbij gekomen: `workouts`, één regel per set: `{ d: '2026-12-15', ex: 'Beenpers', r: 10, kg: 60 }`. Oudere gegevens zonder `workouts` laden gewoon: dan is je logboek leeg.
+
+**JavaScript.**
+- `state.workouts.push({...})` zet een set achteraan de lijst; `splice(i, 1)` haalt er precies één weg.
+- `.map((w, i) => ({ ...w, i }))`: onthoud bij elke set op welke plek hij in de grote lijst staat, zodat Weghalen de goede set weghaalt.
+- `before.at(-1)`: het laatste element van een lijst.
+- `Math.max(byDay[w.d] ?? 0, w.kg)`: per dag het hoogste gewicht bijhouden.
+- `e.preventDefault()`: een formulier laadt de pagina normaal opnieuw; dit houdt dat tegen.
+
+**Oefening.** Laat bij **Vandaag** ook het totaal zien: "Totaal: 3 sets, 27 herhalingen". Gebruik `todays.length` en `reduce`. Schrijf er een test bij in `tests/logboek.spec.js`.
+
+---

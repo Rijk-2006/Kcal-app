@@ -62,8 +62,10 @@
 - Stappenplan af: 5, deels: zoeken en barcode via Open Food Facts (food.js, ZXing lokaal in app/vendor, foto i.p.v. live camera). NEVO NIET: de download vraagt akkoord met voorwaarden → open punt voor Rijk.
 - Stappenplan af: 6 (vraag "Heb je al een eigen schema?" in het beginscherm; ppl/ul/fb/zelf; tip alleen bij een spiergroep < 2x per week; `lowGroups` in plan.js).
 - Bewaard formaat erbij (in `answers`): `own` (nee/ppl/ul/fb/zelf of null) en `ownDays` [[patroon, ...] per dag].
-- Volgende: stappenplan stap 7 (trainingslogboek).
-- Tests: 73 geslaagd, 0 overgeslagen.
+- Stappenplan af: 7 (trainingslogboek: kaart Training op Vandaag → scherm `s-training`, training.js; vorige keer, sets van vandaag, grafiek zwaarste set per dag).
+- Bewaard formaat erbij: `workouts` [{d, ex, r, kg}] (kg 0 = eigen gewicht).
+- Volgende: stappenplan stap 8 (MET of overslaan).
+- Tests: 79 geslaagd, 0 overgeslagen.
 
 ## Lessen
 Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het oploste en hoe je het de volgende keer meteen goed doet. Alleen lessen die je echt hebt gecontroleerd. Lees ze altijd eerst. Begin met wat in PR #1 al geleerd is, zoals de Playwright-versie in de cloud en de datum die in UTC werd berekend.
