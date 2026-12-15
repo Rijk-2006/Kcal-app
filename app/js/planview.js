@@ -201,7 +201,7 @@ function renderPlan(q, A, uid) {
       why: `Rustig aankomen geeft meer spier en minder vet. Voor wie nog niet lang traint is het advies 0,25 tot 0,5% van je gewicht per week; voor ervaren sporters ongeveer 0,25% ${cite('iraki')}.`,
       src: ['iraki'] },
     { v: `${dec(A.target, A.target % 1 ? 1 : 0)}<small>kg rond ${inWeeks(weeksTo(A.weight, A.target, p.ratePct))}</small>`, t: `Je streefgewicht, bij ${dec(p.rate, 2)} kg per week`,
-      why: `<span class="proj" style="display:block;margin:0 0 10px"><svg class="proj2" viewBox="0 0 320 150"></svg><span class="proj-t proj2-t" style="display:block"></span></span>Dit is een schatting met een marge, geen belofte. Iedereen komt in een ander tempo aan, en de app stuurt elke week bij. De lichte band laat zien hoe het kan gaan tussen 0,25 en 0,5% per week ${cite('iraki')}.`,
+      why: `<span class="proj" style="display:block;margin:0 0 10px"><svg class="proj2" viewBox="0 0 320 150"></svg><span class="proj-t proj2-t" style="display:block"></span></span>Dit is een schatting met een marge, geen belofte. Iedereen komt in een ander tempo aan. De lichte band laat zien hoe het kan gaan tussen 0,25 en 0,5% per week ${cite('iraki')}.`,
       src: ['iraki'] },
   ];
   q('.facts').innerHTML = facts.map((f, i) => `

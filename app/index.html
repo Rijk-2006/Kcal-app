@@ -12,9 +12,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Opbouw">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/onboarding.css">
 </head>
@@ -42,7 +39,7 @@
     <p class="why">Een paar vragen over jou, je dag en je training. Daarna krijg je een plan dat je stap voor stap kunt volgen.</p>
     <ul class="trust">
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></span><span><b>Gebaseerd op onderzoek.</b> Elk getal heeft een bron die je kunt nalezen.</span></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Past zich aan jou aan.</b> Na twee weken stelt de app je plan bij op je echte gewicht.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Past bij jou.</b> Je plan komt uit jouw antwoorden: je lichaam, je dag en je training.</span></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Alleen op je telefoon.</b> Geen account, je gegevens gaan nergens heen.</span></li>
     </ul>
     <div class="foot"><button class="cta" data-next>Maak mijn plan</button><p class="hint">Duurt ongeveer 2 minuten</p><button class="ghost" id="ob-cancel" hidden>Terug naar de app</button></div>
@@ -253,7 +250,7 @@
       <h2>Zo werkt je plan</h2>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Een dag afwijken is niet erg.</b> Te veel of te weinig gegeten? De app oordeelt niet en rekent gewoon verder.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><b>Elke week bijsturen.</b> Formules zijn een schatting en ieder lichaam is anders. Weeg je een paar keer per week; de app kijkt naar je trend, niet naar één dag.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><b>Een schatting, geen zekerheid.</b> Formules zijn een schatting en ieder lichaam is anders. Kijk naar je trend over weken, niet naar één dag.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Je ziet altijd waarom.</b> Achter elk getal zit uitleg en een bron.</span></li>
       </ul>
     </div>
@@ -334,28 +331,10 @@
 
   <!-- ===== VOORTGANG ===== -->
   <section class="screen" id="s-voortgang" aria-label="Voortgang">
-    <header class="top"><div><h1>Voortgang</h1><p>Laatste 4 weken</p></div></header>
-
-    <div class="card">
-      <div class="row"><span class="muted">Gemiddelde deze week</span><span class="muted">Doel 75,0 kg</span></div>
-      <div class="wbig" style="margin-top:6px">68,4<small>kg</small></div>
-      <svg class="chart" id="chart" viewBox="0 0 400 150" preserveAspectRatio="none" role="img" aria-label="Gewicht per dag en weekgemiddelde"></svg>
-      <div class="stats">
-        <div><b>+0,6 kg</b><span>in 4 weken</span></div>
-        <div><b>+0,15</b><span>kg per week</span></div>
-        <div><b>± 26</b><span>weken te gaan</span></div>
-      </div>
-    </div>
-
-    <div class="card adjust">
-      <div class="h">Je plan is bijgesteld</div>
-      <p class="muted">Je kwam de laatste 2 weken langzamer aan dan gepland (0,15 in plaats van 0,40 kg per week). Je dagdoel gaat daarom 150 kcal omhoog.</p>
-      <div class="btn-row"><button class="btn primary">Akkoord</button><button class="btn">Zo laten</button></div>
-    </div>
-
-    <div class="card">
-      <div class="row"><span class="h">Dagdoel gehaald</span><span class="muted">12 dagen op rij</span></div>
-      <div class="heat" id="heat"></div>
+    <header class="top"><div><h1>Voortgang</h1><p>Je gewicht over de weken</p></div></header>
+    <div class="card empty-state">
+      <div class="h">Nog geen metingen</div>
+      <p class="muted">Gewicht bijhouden kan nog niet in deze versie van de app. Hier komen alleen echte metingen te staan, nooit voorbeelden.</p>
     </div>
   </section>
 

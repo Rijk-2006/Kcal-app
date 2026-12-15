@@ -4,13 +4,14 @@
 //
 // Verander je iets aan de app? Verhoog dan het versienummer hieronder,
 // anders blijft je telefoon de oude versie gebruiken.
-const VERSION = 'opbouw-v2';
+const VERSION = 'opbouw-v3';
 
 const FILES = [
   './',
   './index.html',
   './css/style.css',
   './css/onboarding.css',
+  './fonts/plus-jakarta-sans.woff2',
   './js/main.js',
   './js/data.js',
   './js/plan.js',

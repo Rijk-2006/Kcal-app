@@ -19,14 +19,8 @@ const nowH = () => { const d = new Date(); return d.getHours() + d.getMinutes() 
 
 // Maakt van een datum de tekst bovenaan het scherm Vandaag, bijvoorbeeld 'maandag 14 december'.
 function dateText(date) {
-  // OPDRACHT 5
-  // Nu staat er geen datum onder 'Vandaag'. Laat deze functie de datum als tekst teruggeven.
-  // Gebruik: date.toLocaleDateString('nl-NL', { ... })
-  // Tussen de { } zet je wat je wilt zien. Zoek op MDN naar 'toLocaleDateString' welke opties er zijn.
-  // Je hebt drie opties nodig: de dag van de week (voluit), het dagnummer en de maand (voluit).
-  // Wil je een hoofdletter aan het begin (Maandag)? Dat is een extra uitdaging, het hoeft niet.
-  // Klaar? Haal dan in tests/vandaag.spec.js het woord 'fixme' weg bij de test van OPDRACHT 5.
-  return '';
+  const s = date.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+  return s[0].toUpperCase() + s.slice(1);   // hoofdletter aan het begin
 }
 
 /* ---------- je plan en bewaren ---------- */
@@ -58,9 +52,7 @@ function setPlan(a) {
 function startApp() {
   state.goal = myPlan.kcal;
   state.protein = myPlan.protein;
-  const d = dateText(new Date());
-  $('today-date').textContent = d;
-  $('today-date').hidden = d === '';
+  $('today-date').textContent = dateText(new Date());
   updateToday();
   go('vandaag');
 }
@@ -113,13 +105,9 @@ function updateToday() {
   const left = Math.max(0, state.goal - eaten), p = Math.min(1, eaten / state.goal);
   drawDial(); requestAnimationFrame(() => requestAnimationFrame(() => ring.setAttribute('stroke-dashoffset', circ * (1 - p)))); prevP = p;
   $('left').textContent = fmt(left); $('eaten').textContent = fmt(eaten); $('goal1').textContent = fmt(state.goal);
+  // Alleen eiwit: koolhydraten en vet weet de app van bijna geen eten (zie UITLEG.md).
   const pg = state.protein;
-  const mac = [
-    { n: 'Eiwit', v: prot, g: pg, cls: 'eiwit' },
-    { n: 'Koolhydraten', v: Math.round(eaten * 0.5 / 4), g: Math.round(state.goal * 0.5 / 4) },
-    { n: 'Vet', v: Math.round(eaten * 0.28 / 9), g: Math.round(state.goal * 0.28 / 9) },
-  ];
-  $('macros').innerHTML = mac.map(m => `<div class="${m.cls || ''}"><div class="n">${m.n}</div><div class="v">${m.v}<span> / ${m.g} g</span></div><div class="bar"><i style="width:${Math.min(100, m.v / m.g * 100)}%"></i></div></div>`).join('');
+  $('macros').innerHTML = `<div class="eiwit"><div class="n">Eiwit</div><div class="v">${prot}<span> / ${pg} g</span></div><div class="bar"><i style="width:${Math.min(100, prot / pg * 100)}%"></i></div></div>`;
   const nxt = nextPlanned();
   if (nxt) { $('next-time').textContent = hm(nxt.t); $('next-name').textContent = nxt.name; $('next-hint').textContent = left ? `Mik op ± ${fmt(Math.min(left, nxt.kcal))} kcal en ${myPlan.perMeal} g eiwit` : 'Dagdoel gehaald'; }
   else { $('next-time').textContent = 'Klaar'; $('next-name').textContent = 'Geen eetmomenten meer vandaag'; $('next-hint').textContent = left ? `Nog ${fmt(left)} kcal over` : 'Dagdoel gehaald'; }
@@ -134,7 +122,6 @@ let last = null, tt;
 function addMeal(m, msg) {
   last = m;
   state.meals.push(m);
-  // OPDRACHT 2: zorg dat alles bewaard wordt nadat er eten is toegevoegd.
   saveAll();
   updateToday();
   toast(msg);
@@ -148,7 +135,7 @@ $('undo').onclick = () => {
   state.meals = state.meals.filter(m => m !== last);
   if (last.restore) { state.planned.push(last.restore); state.planned.sort((a, b) => a.t - b.t); }
   last = null;
-  // OPDRACHT 3: ook hier bewaren, anders komt weggehaald eten terug na verversen.
+  // Ook hier bewaren, anders komt weggehaald eten terug na verversen.
   saveAll();
   updateToday();
   toast('Weggehaald', false);
@@ -220,27 +207,6 @@ $('add-scan').onclick = () => {
   go('vandaag');
 };
 document.querySelectorAll('.seg[aria-label] button').forEach(b => b.onclick = () => b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)));
-
-/* ---------- voortgang ---------- */
-// Let op: dit scherm laat nog voorbeeldgegevens zien, geen echte metingen.
-(function chart() {
-  const svg = $('chart');
-  const noise = [0.3,-0.2,0.1,0.4,-0.3,0.0,0.2,-0.1,0.3,-0.4,0.1,0.2,-0.2,0.0,0.3,-0.1,0.2,-0.3,0.1,0.4,-0.2,0.0,0.2,-0.1,0.3,-0.2,0.1,0.0];
-  const days = noise.map((n, i) => 67.8 + i * (0.6 / 27) + n * 0.6);
-  const avg = days.map((_, i) => { const s = days.slice(Math.max(0, i - 6), i + 1); return s.reduce((a, b) => a + b, 0) / s.length; });
-  const W = 400, H = 150, min = 67.0, max = 69.2;
-  const x = i => 6 + i * ((W - 12) / 27), y = v => H - 10 - ((v - min) / (max - min)) * (H - 24);
-  svg.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--text)" stop-opacity=".16"/><stop offset="1" style="stop-color:var(--text)" stop-opacity="0"/></linearGradient></defs>`;
-  const line = avg.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(' ');
-  svg.appendChild(el('path', { d: `${line} L${x(27)} ${H} L${x(0)} ${H}Z`, fill: 'url(#g)' }));
-  days.forEach((v, i) => svg.appendChild(el('circle', { cx: x(i), cy: y(v), r: 2.2, fill: 'var(--dim)' })));
-  svg.appendChild(el('path', { d: line, fill: 'none', stroke: 'var(--text)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
-  svg.appendChild(el('circle', { cx: x(27), cy: y(avg[27]), r: 4.5, fill: 'var(--lime)' }));
-})();
-(function heat() {
-  const on = [1,1,0,0,1,1,1, 1,1,1,1,0,0,1, 0,1,1,1,1,1,1, 1,1,1,1,1,1,1, 1,1,1,1,1,0,0];
-  $('heat').innerHTML = on.map((v, i) => `<i class="${v && i < 33 ? 'on' : ''} ${i === 32 ? 'today' : ''}" style="${i > 32 ? 'opacity:.35' : ''}"></i>`).join('');
-})();
 
 /* ---------- profiel ---------- */
 // Van de korte waarden in je antwoorden ('zit', 'gym') naar gewone woorden.
@@ -321,8 +287,6 @@ $('wipe').onclick = () => { $('wipe').hidden = true; $('wipe-confirm').hidden = 
 $('wipe-no').onclick = () => { $('wipe-confirm').hidden = true; $('wipe').hidden = false; };
 $('wipe-yes').onclick = () => {
   clear();
-  // Staat er nog iets? Dan doet clear() nog niets (zie OPDRACHT 4 in storage.js).
-  if (load()) { toast('Wissen lukt nog niet: maak eerst OPDRACHT 4 af in js/storage.js.', false); return; }
   location.reload();   // opnieuw opstarten: zonder gegevens kom je bij het beginscherm
 };
 

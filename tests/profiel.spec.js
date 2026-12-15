@@ -62,9 +62,8 @@ test('Gegevens wissen vraagt eerst of je het zeker weet', async ({ page }) => {
   await expect(page.locator('#ob')).toBeHidden();   // niets gewist
 });
 
-// OPDRACHT 4 (in js/storage.js): de functie clear().
-// Deze test staat uit (fixme) tot je de opdracht af hebt. Haal dan 'fixme' weg: test.fixme( wordt test(
-test.fixme('na Gegevens wissen begin je opnieuw bij het beginscherm', async ({ page }) => {
+// Gegevens wissen (clear() in js/storage.js).
+test('na Gegevens wissen begin je opnieuw bij het beginscherm', async ({ page }) => {
   await metPlan(page);
   await naarProfiel(page);
   await page.getByRole('button', { name: 'Gegevens wissen' }).click();

@@ -51,8 +51,9 @@
 (Na elke stap bijwerken: wat af is en wat nog open staat.)
 
 - Branch: `claude/busy-newton-vf3aae`, gemaakt vanaf PR #1 (`claude/gifted-keller-cslvc3`, commit 400462b).
-- Af: stap 0 (dit bestand).
-- Volgende: stap 1 (het werk van PR #1 afmaken), daarna het stappenplan vanaf 1.
+- Af: stap 0 (dit bestand), stap 1 (OPDRACHT 4-6 ingevuld, koolhydraten en vet weg, Voortgang eerlijk leeg, beloftes weg, lettertype lokaal).
+- Volgende: stappenplan stap 1 (bronnenpagina).
+- Tests: 42 geslaagd, 0 overgeslagen.
 
 ## Lessen
 Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het oploste en hoe je het de volgende keer meteen goed doet. Alleen lessen die je echt hebt gecontroleerd. Lees ze altijd eerst. Begin met wat in PR #1 al geleerd is, zoals de Playwright-versie in de cloud en de datum die in UTC werd berekend.

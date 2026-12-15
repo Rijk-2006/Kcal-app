@@ -28,12 +28,7 @@ export function loadTheme() {
 }
 
 // Het gekozen thema bewaren, zodat het er na verversen nog is.
+// 'id' is al tekst, dus JSON.stringify is hier niet nodig.
 export function saveTheme(id) {
-  // OPDRACHT 6
-  // Nu kies je een kleur op het scherm Profiel, maar na verversen is hij weer Warm.
-  // Bewaar 'id' (bijvoorbeeld 'forest') in localStorage onder de sleutel THEME_KEY.
-  // Je hebt maar één ding nodig: localStorage.setItem(sleutel, tekst)
-  // 'id' is al tekst, dus JSON.stringify is hier niet nodig.
-  // Kijk naar loadTheme() hierboven: die leest het weer terug.
-  // Klaar? Haal dan in tests/thema.spec.js het woord 'fixme' weg bij de test van OPDRACHT 6.
+  localStorage.setItem(THEME_KEY, id);
 }

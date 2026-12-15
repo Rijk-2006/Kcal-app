@@ -1,3 +1,7 @@
+/* Het lettertype staat in de app zelf (fonts/), niet bij Google: zo gaat er niets naar Google.
+   Licentie: SIL Open Font License 1.1 (fonts/OFL.txt). */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
 /* Kleuren. Elk thema geeft andere waarden aan dezelfde namen (--canvas, --card, ...).
    Warm is het standaardthema. Je kiest een thema op het scherm Profiel;
    main.js zet dan data-theme="forest" (of "dusk" of "warm") op <html>. */
@@ -76,12 +80,14 @@ button { background: none; border: 0; cursor: pointer; }
 .glow { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--lime) 35%, transparent)); }
 .why-link { display: block; margin: 4px auto 0; padding: 8px 12px; font-size: 13px; color: var(--soft); text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
 
-.macro-line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 4px 18px; }
+.macro-line { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 8px 4px 18px; }
 .macro-line .n { color: var(--muted); font-size: 12.5px; }
 .macro-line .v { font-size: 15px; font-weight: 600; margin: 2px 0 6px; }
 .macro-line .v span { color: var(--dim); font-weight: 500; }
 .macro-line .bar { height: 4px; border-radius: 2px; background: var(--raised); overflow: hidden; }
 .macro-line .bar i { display: block; height: 100%; border-radius: 2px; background: var(--soft); transition: width 600ms var(--ease); }
+/* leeg scherm */
+.empty-state .muted { margin-top: 6px; font-size: 14px; }
 .macro-line .eiwit .bar i { background: var(--mint); }
 .macro-line .eiwit .n { color: var(--mint); }
 

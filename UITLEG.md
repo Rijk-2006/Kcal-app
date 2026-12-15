@@ -1,0 +1,62 @@
+# Uitleg bij de Kcal-app
+
+Per onderdeel: wat het doet, welke bestanden erbij horen, welke JavaScript erin zit en één oefening voor later.
+Bij elke oefening hoort een test. Doe de oefening, draai `npm test` en kijk of alles groen blijft.
+
+---
+
+## Stap 1. Het werk van PR #1 afgemaakt
+
+### 1a. Gegevens wissen
+**Wat het doet.** Profiel → Gegevens wissen → Ja, wis alles. Alles wat de app over jou bewaart, verdwijnt. Daarna begin je opnieuw bij het beginscherm. Je kleurenthema blijft staan: dat staat onder een eigen sleutel.
+
+**Bestanden.** `app/js/storage.js` (functie `clear()`), `app/js/main.js` (de knoppen), test: `tests/profiel.spec.js`.
+
+**JavaScript.**
+- `localStorage` is een klein kastje in de browser. Je bewaart er tekst in onder een naam (een *sleutel*).
+- `localStorage.setItem('kcal-app', tekst)` bewaart, `localStorage.getItem('kcal-app')` leest terug, `localStorage.removeItem('kcal-app')` gooit weg.
+- `location.reload()` laadt de pagina opnieuw. Zonder gegevens ziet de app je als nieuwe gebruiker.
+
+**Oefening.** Haal in `clear()` de regel `localStorage.removeItem(KEY);` weg en draai `npm test`. Welke test faalt, en waarom? Zet de regel daarna zelf terug zonder te spieken.
+
+### 1b. De datum van vandaag
+**Wat het doet.** Onder "Vandaag" staat bijvoorbeeld "Maandag 14 december".
+
+**Bestanden.** `app/js/main.js` (functie `dateText()`), test: `tests/vandaag.spec.js`.
+
+**JavaScript.**
+- `new Date()` is "nu".
+- `date.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })` maakt er Nederlandse tekst van: `maandag 14 december`.
+- `s[0].toUpperCase() + s.slice(1)`: de eerste letter groot, de rest blijft hetzelfde.
+
+**Oefening.** Laat ook het jaar zien ("Maandag 14 december 2026"). Tip: zoek op MDN welke optie bij `toLocaleDateString` het jaar geeft. Pas daarna de test aan, zodat hij het jaar ook verwacht.
+
+### 1c. Je kleur bewaren
+**Wat het doet.** Kies je in Profiel de kleur Forest of Dusk, dan blijft die staan als je de app opnieuw opent.
+
+**Bestanden.** `app/js/theme.js` (functie `saveTheme()`), test: `tests/thema.spec.js`.
+
+**JavaScript.** `localStorage.setItem(THEME_KEY, id)`. `id` is al tekst (`'forest'`), dus `JSON.stringify` is hier niet nodig. Voor objecten en lijsten wel: localStorage kan alleen tekst bewaren.
+
+**Oefening.** Open de app, kies Dusk, en kijk in de ontwikkelaarstools van je browser (tabblad Application of Opslag → Local Storage) wat er onder `kcal-thema` staat. Verander het daar met de hand in `forest` en ververs de pagina.
+
+### 1d. Koolhydraten en vet weggehaald
+**Wat er was.** Op Vandaag stonden koolhydraten en vet. De doelen (50% en 28% van je kcal) hadden geen bron, en "gegeten" werd uit je kcal geschat in plaats van gemeten.
+
+**Wat de bron zegt.** Iraki e.a. (2019), tabel 1: vet 0,5 tot 1,5 gram per kilo per dag, koolhydraten "de rest van je kcal", minstens 3 tot 5 gram per kilo. Dat is een brede marge, geen dagdoel. En de app weet van bijna geen eten hoeveel koolhydraten en vet erin zit.
+
+**Keuze.** Daarom laat Vandaag nu alleen kcal en eiwit zien. Die twee hebben een bron en die meet de app echt.
+
+**Oefening.** Zoek in `app/js/main.js` de functie `updateToday()`. Vind de regel die het eiwit "gegeten" optelt. Welke JavaScript-functie telt alle maaltijden bij elkaar op? (Antwoord: `reduce`.) Schrijf in je eigen woorden op wat `reduce((s, m) => s + m.p, 0)` doet.
+
+### 1e. Eerlijke Voortgang en beloftes
+**Wat er was.** Voortgang liet een verzonnen gewicht (68,4 kg), een nepgrafiek en "12 dagen op rij" zien. Het beginscherm beloofde: "Na twee weken stelt de app je plan bij."
+
+**Nu.** Voortgang zegt eerlijk "Nog geen metingen". Beloftes over bijstellen zijn weg tot dat echt werkt (stap 3 van het stappenplan).
+
+### 1f. Het lettertype staat in de app zelf
+**Wat er was.** Het lettertype kwam van Google Fonts. Bij elke keer openen ging je IP-adres naar Google. Dat botst met "je gegevens gaan nergens heen".
+
+**Nu.** Het lettertype staat in `app/fonts/` (licentie: SIL Open Font License, `app/fonts/OFL.txt`, die zelf hosten toestaat). Een test (`tests/telefoon.spec.js`) controleert dat de app met geen enkele andere website praat.
+
+**Oefening.** Open `app/css/style.css` en zoek `@font-face`. Wat gebeurt er als je de naam van het bestand fout typt? (Kijk naar de letters op het scherm, en draai daarna de tests.)

@@ -22,9 +22,8 @@ test('een thema kiezen verandert de kleuren van de hele app', async ({ page }) =
   expect(ring).toBe('rgb(185, 198, 222)');
 });
 
-// OPDRACHT 6 (in js/theme.js): de functie saveTheme().
-// Deze test staat uit (fixme) tot je de opdracht af hebt. Haal dan 'fixme' weg: test.fixme( wordt test(
-test.fixme('je gekozen thema blijft na verversen', async ({ page }) => {
+// Je thema bewaren (saveTheme() in js/theme.js).
+test('je gekozen thema blijft na verversen', async ({ page }) => {
   await metPlan(page);
   await page.getByRole('navigation').getByRole('button', { name: 'Profiel' }).click();
   await page.getByRole('button', { name: 'Dusk' }).click();

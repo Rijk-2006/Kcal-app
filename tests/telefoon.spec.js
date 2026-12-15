@@ -26,3 +26,12 @@ test('de app opent ook zonder internet', async ({ page, context }) => {
   await context.setOffline(false);
 });
 });
+
+// Privacy: de app haalt niets van andere sites (geen Google Fonts of andere diensten).
+test('de app praat met geen enkele andere website', async ({ page }) => {
+  const anders = [];
+  page.on('request', r => { if (!r.url().startsWith('http://127.0.0.1:5181')) anders.push(r.url()); });
+  await metPlan(page);
+  await page.waitForLoadState('networkidle');
+  expect(anders).toEqual([]);
+});
