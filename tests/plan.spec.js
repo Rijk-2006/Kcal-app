@@ -32,21 +32,3 @@ test('"Waarom dit dagdoel?" op Vandaag brengt je naar je plan', async ({ page })
   await page.getByRole('button', { name: 'Waarom dit dagdoel?' }).click();
   await expect(page.locator('#s-plan')).toBeVisible();
 });
-
-test('een foto toevoegen laat de kcal-teller zakken', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-14T10:00:00'));
-  await metPlan(page);
-  await expect(page.locator('#left')).toHaveText('3.240');
-
-  // Open het menu met de grote + knop, kies Foto maken, en gebruik het voorbeeldbord.
-  await page.getByRole('button', { name: 'Eten toevoegen' }).first().click();
-  await page.locator('[data-scan="foto"]').click();
-  await page.getByRole('button', { name: 'Voorbeeld' }).click();
-
-  // Om 10:00 is lunch (rond 12:45) het volgende eetmoment.
-  await page.getByRole('button', { name: 'Toevoegen aan lunch' }).click();
-
-  // 3240 - 663 = 2577 kcal over.
-  await expect(page.locator('#left')).toHaveText('2.577');
-  await expect(page.locator('#log')).toContainText('Lunch');
-});

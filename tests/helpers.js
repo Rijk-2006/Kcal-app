@@ -66,4 +66,14 @@ async function naarPlan(page, training = '3', opties = {}) {
   await expect(page.locator('#ob [data-step=plan]')).not.toContainText(/undefined|NaN/);
 }
 
-module.exports = { STANDAARD, metPlan, naarPlan };
+// Voert zelf eten in via de + knop. eiwit mag leeg blijven.
+async function voegToe(page, naam, kcal, eiwit = '') {
+  await page.getByRole('button', { name: 'Eten toevoegen' }).first().click();
+  await page.getByRole('button', { name: 'Zelf invoeren' }).click();
+  await page.getByLabel('Wat at je?').fill(naam);
+  await page.getByLabel('Kcal', { exact: true }).fill(String(kcal));
+  if (eiwit !== '') await page.getByLabel('Eiwit in gram').fill(String(eiwit));
+  await page.getByRole('button', { name: 'Bewaar' }).click();
+}
+
+module.exports = { STANDAARD, metPlan, naarPlan, voegToe };

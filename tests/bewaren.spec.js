@@ -1,6 +1,6 @@
 // Tests voor bewaren: blijft alles staan als je de pagina ververst?
 const { test, expect } = require('@playwright/test');
-const { metPlan } = require('./helpers');
+const { metPlan, voegToe } = require('./helpers');
 
 test('je plan blijft staan na verversen', async ({ page }) => {
   await metPlan(page, { weight: 69, target: 75 });
@@ -14,7 +14,7 @@ test('je plan blijft staan na verversen', async ({ page }) => {
 
 test('toegevoegd eten blijft staan na verversen', async ({ page }) => {
   await metPlan(page);
-  await page.getByRole('button', { name: /Banaan/ }).click();
+  await voegToe(page, 'Banaan', 90, 1);
   await expect(page.locator('#left')).toHaveText('3.150');   // 3240 - 90
 
   await page.reload();
@@ -24,7 +24,7 @@ test('toegevoegd eten blijft staan na verversen', async ({ page }) => {
 
 test('weggehaald eten komt niet terug na verversen', async ({ page }) => {
   await metPlan(page);
-  await page.getByRole('button', { name: /Banaan/ }).click();
+  await voegToe(page, 'Banaan', 90, 1);
   await page.getByRole('button', { name: 'Ongedaan maken' }).click();
   await expect(page.locator('#left')).toHaveText('3.240');
 
@@ -35,7 +35,7 @@ test('weggehaald eten komt niet terug na verversen', async ({ page }) => {
 
 test('eten van gisteren staat er vandaag niet meer', async ({ page }) => {
   await metPlan(page);
-  await page.getByRole('button', { name: /Banaan/ }).click();
+  await voegToe(page, 'Banaan', 90, 1);
   // Doe alsof het bewaarde eten van gisteren is.
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('kcal-app')); d.date = '2000-01-01'; localStorage.setItem('kcal-app', JSON.stringify(d)); });
 

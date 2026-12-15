@@ -75,3 +75,26 @@ Bij elke oefening hoort een test. Doe de oefening, draai `npm test` en kijk of a
 - `map(s => `<li>...</li>`)` maakt van elke bron een stukje HTML, `join('')` plakt ze aan elkaar.
 
 **Oefening.** Voeg in `SRC_GROUPS` een groep toe (bijvoorbeeld `test: 'Proef'`) en geef één bron `g: 'test'`. Wat zie je op de bronnenpagina? Draai de test: waarom blijft hij groen? Zet het daarna terug.
+
+---
+
+## Stappenplan 2. Zelf eten invoeren, aanpassen en weghalen
+**Wat het doet.**
+- Tik op + → Zelf invoeren. Vul in wat je at, de kcal en (als je het weet) het eiwit. De tijd staat al op nu.
+- Tik op iets in de lijst "Gegeten" om het aan te passen of weg te halen. Een vergissing? Tik op "Ongedaan maken".
+- Onder "Snel toevoegen" staat wat je eerder zelf invoerde (hooguit 6, nieuwste eerst). Dat blijft ook de volgende dag staan.
+
+**Wat er weg is.** De nep-fotoscan (die altijd kip, rijst en broccoli "zag") en de knoppen Barcode en Zoeken, die niets deden. Ook de vaste knoppen bij Snel toevoegen (havermout 520 kcal enzovoort): die getallen hadden geen bron. Zoeken en barcode komen terug in stap 5.
+
+**Bestanden.** `app/index.html` (het formulier `#food`), `app/js/main.js` (`openFood`, `checkFood`, `addMeal`, `remember`, `renderChips`), `app/js/data.js` (`recent`), `app/css/style.css` (`.form`), test: `tests/eten.spec.js`.
+
+**Bewaren.** Er is één ding bij gekomen: `recent`. Oudere gegevens zonder `recent` laden gewoon (`saved.recent || []`). Ook oude maaltijden van de fotoscan laden nog en kun je weghalen. Daar is een test voor.
+
+**JavaScript.**
+- Een `<form>` met `onsubmit`. `e.preventDefault()` voorkomt dat de pagina herlaadt als je op Bewaar tikt.
+- `addEventListener('input', checkFood)`: bij elke letter die je typt, kijkt de app of je mag bewaren.
+- `filter` om iets weg te halen: `state.meals.filter(x => x !== m)` maakt een nieuwe lijst zonder `m`.
+- Een functie bewaren in een variabele (`undoFn`): zo weet "Ongedaan maken" wat het moet terugdraaien.
+- `parseFloat(v.replace(',', '.'))`: "12,5" wordt het getal 12.5.
+
+**Oefening.** Nu mag je hooguit 5000 kcal per keer invullen. Zoek in `checkFood()` waar dat staat en maak er 3000 van. Schrijf in `tests/eten.spec.js` een test die 4000 invult en controleert dat Bewaar uit staat.

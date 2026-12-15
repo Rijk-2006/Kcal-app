@@ -105,13 +105,14 @@ button { background: none; border: 0; cursor: pointer; }
 .chip:active { transform: scale(0.96); }
 
 .log { list-style: none; padding: 0; }
-.log li { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); align-items: center; }
+.log li { border-top: 1px solid var(--line); }
+.log .item { width: 100%; display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; padding: 11px 0; align-items: center; text-align: left; }
 .log li:first-child { border-top: 0; }
 .log .t { color: var(--muted); font-size: 13px; }
 .log .w b { display: block; font-weight: 500; font-size: 14.5px; }
 .log .w span { color: var(--muted); font-size: 12.5px; }
 .log .k { font-weight: 600; font-size: 14px; }
-.log li.empty { display: block; color: var(--muted); font-size: 14px; }
+.log li.empty { padding: 11px 0; color: var(--muted); font-size: 14px; }
 .src { display: inline-block; margin-left: 6px; font-size: 11px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 5px; padding: 0 5px; vertical-align: 1px; }
 
 /* ---------- Scan ---------- */
@@ -190,6 +191,20 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .themes .sw i { width: 14px; height: 14px; border-radius: 50%; background: var(--lime); }
 .confirm { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--raised); font-size: 14px; color: var(--soft); }
 .confirm b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+/* ---------- Formulier (zelf eten invoeren) ---------- */
+/* Invulvakken zien er tikbaar uit: eigen vlak, rand, ruim genoeg voor een duim. */
+.form { display: grid; gap: 12px; margin-top: 12px; }
+.form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 500; }
+.form input { width: 100%; padding: 12px 14px; border-radius: var(--r-ctrl); background: var(--raised); border: 1px solid var(--line-strong); font-size: 16px; color: var(--text); }
+.form input:focus { outline: 2px solid var(--lime); outline-offset: 1px; }
+.form input::placeholder { color: var(--dim); }
+.form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form .note { margin-top: -4px; }
+.form .btn-row { margin-top: 0; }
+.err { color: var(--amber); font-size: 13px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.sheet { max-height: 92vh; overflow-y: auto; }
 
 /* ---------- Bronnen ---------- */
 .src-all { list-style: none; padding: 0; margin-top: 6px; }

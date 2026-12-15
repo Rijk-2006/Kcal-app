@@ -1,6 +1,6 @@
 // main.js
 // Hier komt alles samen: opstarten, de schermen tekenen en reageren op knoppen.
-import { state, quick, found } from './data.js';
+import { state } from './data.js';
 import { plan as makePlan, buildTraining, mealNames, SRC, SRC_GROUPS } from './plan.js';
 import { load, save, clear } from './storage.js';
 import { startOnboarding } from './onboarding.js';
@@ -37,7 +37,7 @@ function plannedFrom(p) {
 // Alles in één keer bewaren. 'profile' is een korte samenvatting van je antwoorden.
 function saveAll() {
   const profile = { sex: answers.sex, age: answers.age, height: answers.height, weight: answers.weight, target: answers.target };
-  save({ date: day, profile, meals: state.meals, planned: state.planned, answers, plan: myPlan });
+  save({ date: day, profile, meals: state.meals, planned: state.planned, recent: state.recent, answers, plan: myPlan });
 }
 
 // Nieuwe antwoorden: plan uitrekenen en bewaren. Wat je vandaag al gegeten hebt, blijft staan.
@@ -112,34 +112,83 @@ function updateToday() {
   if (nxt) { $('next-time').textContent = hm(nxt.t); $('next-name').textContent = nxt.name; $('next-hint').textContent = left ? `Mik op ± ${fmt(Math.min(left, nxt.kcal))} kcal en ${myPlan.perMeal} g eiwit` : 'Dagdoel gehaald'; }
   else { $('next-time').textContent = 'Klaar'; $('next-name').textContent = 'Geen eetmomenten meer vandaag'; $('next-hint').textContent = left ? `Nog ${fmt(left)} kcal over` : 'Dagdoel gehaald'; }
   $('log').innerHTML = state.meals.length
-    ? [...state.meals].sort((a, b) => a.t - b.t).map(m => `<li><span class="t">${hm(m.t)}</span><span class="w"><b>${m.name}<i class="src">${m.src}</i></b><span>${m.what}</span></span><span class="k">${fmt(m.kcal)}</span></li>`).join('')
-    : '<li class="empty">Nog niets gegeten vandaag. Tik op + of op een knop hierboven.</li>';
+    ? [...state.meals].sort((a, b) => a.t - b.t).map(m => `<li><button class="item" data-i="${state.meals.indexOf(m)}" aria-label="${m.what}, ${fmt(m.kcal)} kcal: aanpassen"><span class="t">${hm(m.t)}</span><span class="w"><b>${m.what}</b><span>${m.name}${m.p ? ` · ${dec(m.p, 0)} g eiwit` : ''}</span></span><span class="k">${fmt(m.kcal)}</span></button></li>`).join('')
+    : '<li class="empty">Nog niets gegeten vandaag. Tik op + om eten in te voeren.</li>';
+  $('log').querySelectorAll('.item').forEach(b => b.onclick = () => openFood(+b.dataset.i));
+  renderChips();
   $('log-count').textContent = state.meals.length === 1 ? '1 moment' : state.meals.length + ' momenten';
 }
 
-/* ---------- quick add + toast ---------- */
-let last = null, tt;
-function addMeal(m, msg) {
-  last = m;
-  state.meals.push(m);
-  saveAll();
-  updateToday();
-  toast(msg);
+/* ---------- eten toevoegen, aanpassen, weghalen ---------- */
+// Het eetmoment waar dit eten bij hoort: het dichtstbijzijnde moment uit je plan.
+const momentAt = t => state.planned.reduce((best, m) => Math.abs(m.t - t) < Math.abs(best.t - t) ? m : best, state.planned[0])?.name || 'Eten';
+
+let undoFn = null, tt;
+// Een melding onderin. undo = een functie die de actie terugdraait (of null: geen knop).
+function toast(msg, undo = null) { undoFn = undo; $('toast-text').textContent = msg; $('undo').hidden = !undo; $('toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('show'), 3500); }
+$('undo').onclick = () => { if (!undoFn) return; undoFn(); undoFn = null; saveAll(); updateToday(); toast('Teruggezet'); };
+
+// Onthoud wat je at voor "Snel toevoegen": nieuwste eerst, geen dubbele, hooguit 6.
+function remember(m) {
+  state.recent = [{ what: m.what, kcal: m.kcal, p: m.p }, ...state.recent.filter(r => r.what.toLowerCase() !== m.what.toLowerCase())].slice(0, 6);
 }
-$('chips').innerHTML = '';
-quick.forEach(q => { const b = document.createElement('button'); b.className = 'chip'; b.innerHTML = `${q.name}<span>${q.kcal}</span>`; b.onclick = () => addMeal({ t: nowH(), name: 'Snel toegevoegd', what: q.name, kcal: q.kcal, p: q.p, src: 'Snel' }, `+${q.kcal} kcal toegevoegd`); $('chips').appendChild(b); });
-// Een melding onderin. canUndo = false: dan zonder de knop "Ongedaan maken".
-function toast(msg, canUndo = true) { $('toast-text').textContent = msg; $('undo').hidden = !canUndo; $('toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('show'), 3500); }
-$('undo').onclick = () => {
-  if (!last) return;
-  state.meals = state.meals.filter(m => m !== last);
-  if (last.restore) { state.planned.push(last.restore); state.planned.sort((a, b) => a.t - b.t); }
-  last = null;
-  // Ook hier bewaren, anders komt weggehaald eten terug na verversen.
-  saveAll();
-  updateToday();
-  toast('Weggehaald', false);
+
+function addMeal(m) {
+  state.meals.push(m);
+  remember(m);
+  saveAll(); updateToday();
+  toast(`+${fmt(m.kcal)} kcal toegevoegd`, () => { state.meals = state.meals.filter(x => x !== m); });
+}
+
+// Snel toevoegen: knoppen met wat je eerder zelf invoerde. Nog niets ingevoerd? Dan geen knoppen.
+function renderChips() {
+  $('chips').innerHTML = state.recent.map((r, i) => `<button class="chip" data-r="${i}">${r.what}<span>${fmt(r.kcal)}</span></button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { const r = state.recent[+b.dataset.r], t = nowH(); addMeal({ t, name: momentAt(t), what: r.what, kcal: r.kcal, p: r.p }); });
+}
+
+// Het formulier. i = nummer van een bestaande maaltijd (aanpassen), of null (nieuw).
+let editing = null;
+const num = v => v.trim() === '' ? 0 : parseFloat(v.replace(',', '.'));
+function openFood(i = null) {
+  editing = i;
+  const m = i === null ? { what: '', kcal: '', p: '', t: nowH() } : state.meals[i];
+  $('food-h').textContent = i === null ? 'Zelf invoeren' : 'Aanpassen';
+  $('f-what').value = m.what; $('f-kcal').value = m.kcal; $('f-p').value = m.p || '';
+  $('f-time').value = hm(m.t);
+  $('f-edit').hidden = i === null;
+  checkFood();
+  sheet(false); $('food').classList.add('show'); $('scrim').classList.add('show');
+}
+function closeFood() { $('food').classList.remove('show'); $('scrim').classList.remove('show'); }
+// Mag je bewaren? Naam ingevuld, kcal een getal van 0 tot 5000, eiwit leeg of 0 tot 300.
+function checkFood() {
+  const kcal = num($('f-kcal').value), p = num($('f-p').value);
+  let err = '';
+  if ($('f-kcal').value.trim() !== '' && !(kcal >= 0 && kcal <= 5000)) err = 'Vul bij kcal een getal in tussen 0 en 5000.';
+  else if (!(p >= 0 && p <= 300)) err = 'Vul bij eiwit een getal in tussen 0 en 300, of laat het leeg.';
+  $('f-err').textContent = err; $('f-err').hidden = !err;
+  $('f-save').disabled = !!err || $('f-what').value.trim() === '' || $('f-kcal').value.trim() === '';
+}
+['f-what', 'f-kcal', 'f-p'].forEach(id => $(id).addEventListener('input', checkFood));
+$('food-form').onsubmit = e => {
+  e.preventDefault();
+  checkFood(); if ($('f-save').disabled) return;
+  const [h, mi] = ($('f-time').value || hm(nowH())).split(':').map(Number), t = h + mi / 60;
+  const m = { t, name: momentAt(t), what: $('f-what').value.trim(), kcal: Math.round(num($('f-kcal').value)), p: Math.round(num($('f-p').value) * 10) / 10 };
+  closeFood();
+  if (editing === null) return addMeal(m);
+  const old = state.meals[editing];
+  state.meals[editing] = m; remember(m);
+  saveAll(); updateToday();
+  toast('Aangepast', () => { state.meals[state.meals.indexOf(m)] = old; });
 };
+$('f-del').onclick = () => {
+  const m = state.meals[editing];
+  state.meals = state.meals.filter(x => x !== m);
+  closeFood(); saveAll(); updateToday();
+  toast('Weggehaald', () => { state.meals.push(m); });
+};
+$('f-cancel').onclick = closeFood;
 
 /* ---------- navigation ---------- */
 function go(name) {
@@ -154,60 +203,9 @@ function go(name) {
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
 const sheet = open => { $('sheet').classList.toggle('show', open); $('scrim').classList.toggle('show', open); };
-$('fab').onclick = () => sheet(true); $('scrim').onclick = () => sheet(false);
-document.querySelectorAll('[data-scan]').forEach(b => b.onclick = () => { sheet(false); resetScan(); go('scan'); });
-
-/* ---------- scan ---------- */
-let scanItems = [];
-function resetScan() {
-  $('result').hidden = true; $('photo-btns').hidden = false;
-  $('photo').innerHTML = `<div class="empty"><b>Maak een foto van je bord</b><span class="muted">De app herkent wat erop ligt en schat de portie.</span></div>`;
-  const nxt = nextPlanned();
-  $('add-scan').textContent = nxt ? `Toevoegen aan ${nxt.name.toLowerCase()}` : 'Toevoegen';
-}
-$('take').onclick = () => $('cam').click();
-$('cam').onchange = e => { const f = e.target.files[0]; if (f) analyse(URL.createObjectURL(f)); };
-$('demo').onclick = () => analyse(null);
-// Een getekend voorbeeldbord. De kleuren zijn die van het eten zelf (rijst, broccoli), dus die blijven in elk thema hetzelfde.
-function plateSVG() {
-  return `<svg class="plate" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
-    <ellipse cx="200" cy="180" rx="150" ry="120" fill="#ECE4D8"/><ellipse cx="200" cy="180" rx="118" ry="92" fill="#F6F0E7"/>
-    <ellipse cx="150" cy="170" rx="58" ry="40" fill="#F4EEE2" stroke="#E2D9CA"/><g fill="#FFFDF8">${Array.from({length:40},(_,i)=>`<ellipse cx="${112+ (i*37)%76}" cy="${148+(i*23)%44}" rx="5" ry="2.4" transform="rotate(${i*29} ${112+(i*37)%76} ${148+(i*23)%44})"/>`).join('')}</g>
-    <path d="M210 140 q40 -18 72 6 q14 22 -8 44 q-34 18 -64 -2 q-16 -24 0 -48z" fill="#C98B4A"/><path d="M222 152 l46 10 M220 168 l52 6 M226 182 l40 2" stroke="#9A6430" stroke-width="5" stroke-linecap="round"/>
-    <g fill="#4E8A3A">${[0,1,2,3,4].map(i=>`<circle cx="${170+i*16}" cy="${232+(i%2)*8}" r="13"/>`).join('')}</g>
-    <ellipse cx="262" cy="222" rx="22" ry="14" fill="#B7782F"/>
-  </svg>`;
-}
-function analyse(src) {
-  $('photo-btns').hidden = true;
-  $('photo').innerHTML = (src ? `<img src="${src}" alt="Jouw foto">` : plateSVG()) + `<div class="scanline"></div>`;
-  setTimeout(() => {
-    $('photo').querySelector('.scanline').remove();
-    const pos = [[62, 37], [24, 47], [36, 73], [68, 66]];
-    found.forEach((f, i) => { const t = document.createElement('div'); t.className = 'tag'; t.style.left = pos[i][0] + '%'; t.style.top = pos[i][1] + '%'; t.textContent = f.name.split(',')[0]; $('photo').appendChild(t); });
-    scanItems = found.map(f => ({ ...f }));
-    renderItems(); $('result').hidden = false;
-  }, 1400);
-}
-function renderItems() {
-  $('items').innerHTML = scanItems.map((f, i) => `<li>
-    <div class="row"><b>${f.name}<span class="conf ${f.conf}">${f.conf === 'hi' ? 'Zeker' : 'Check dit'}</span></b><span>${fmt(f.g * f.per100 / 100)} kcal</span></div>
-    <div class="portion"><input type="range" min="0" max="400" step="10" value="${f.g}" data-i="${i}" aria-label="Portie ${f.name}" style="--fill:${f.g / 4}%"><span class="g">${f.g} g</span></div></li>`).join('');
-  $('items').querySelectorAll('input').forEach(r => r.oninput = e => { scanItems[e.target.dataset.i].g = +e.target.value; renderItems(); $('items').querySelector(`[data-i="${e.target.dataset.i}"]`).focus(); });
-  const tot = scanItems.reduce((s, f) => s + f.g * f.per100 / 100, 0);
-  $('scan-total').textContent = fmt(tot) + ' kcal';
-}
-$('add-scan').onclick = () => {
-  const kcal = Math.round(scanItems.reduce((s, f) => s + f.g * f.per100 / 100, 0));
-  const p = Math.round(scanItems.reduce((s, f) => s + f.g * f.p100 / 100, 0));
-  // Het eetmoment dat nu komt, is hiermee gegeten: haal het uit de planning (Ongedaan maken zet het terug).
-  const restore = nextPlanned();
-  if (restore) state.planned = state.planned.filter(m => m !== restore);
-  const name = restore ? restore.name : 'Foto';
-  addMeal({ t: nowH(), name, what: 'Kip, rijst, broccoli, pindasaus', kcal, p, src: 'Foto', restore }, `${name} toegevoegd: ${fmt(kcal)} kcal`);
-  go('vandaag');
-};
-document.querySelectorAll('.seg[aria-label] button').forEach(b => b.onclick = () => b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)));
+$('fab').onclick = () => sheet(true);
+$('scrim').onclick = () => { sheet(false); closeFood(); };
+$('add-own').onclick = () => openFood();
 
 /* ---------- bronnen ---------- */
 // Alle bronnen uit SRC (plan.js), per groep. Object.entries geeft [sleutel, waarde]-paren.
@@ -287,7 +285,7 @@ function renderThemes() {
 
 $('replan').onclick = () => startOnboarding({
   answers, replan: true,
-  onDone: a => { setPlan(a); startApp(); toast('Je nieuwe plan staat klaar', false); },
+  onDone: a => { setPlan(a); startApp(); toast('Je nieuwe plan staat klaar'); },
   onCancel: () => go('profiel'),
 });
 
@@ -307,6 +305,7 @@ if (saved && saved.answers && saved.plan) {
   answers = saved.answers;
   myPlan = saved.plan;
   // Maaltijden alleen als ze van vandaag zijn; anders begint een nieuwe, lege dag.
+  state.recent = saved.recent || [];   // oudere versies hadden nog geen 'recent'
   if (saved.date === today()) {
     state.meals = saved.meals || [];
     state.planned = saved.planned || plannedFrom(myPlan);

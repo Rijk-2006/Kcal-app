@@ -1,6 +1,6 @@
 // Tests voor het scherm Vandaag: een lege dag, je eetmomenten uit je plan en de echte tijd.
 const { test, expect } = require('@playwright/test');
-const { metPlan } = require('./helpers');
+const { metPlan, voegToe } = require('./helpers');
 
 test('je dag begint leeg: geen voorbeeldmaaltijden', async ({ page }) => {
   await metPlan(page);
@@ -20,10 +20,10 @@ test('het volgende eetmoment komt uit je plan en de echte tijd', async ({ page }
   await expect(page.locator('#next-hint')).toHaveText('Mik op ± 810 kcal en 27 g eiwit');
 });
 
-test('snel toevoegen gebruikt de tijd van nu', async ({ page }) => {
+test('nieuw eten krijgt de tijd van nu', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-14T15:30:00'));
   await metPlan(page);
-  await page.getByRole('button', { name: /Banaan/ }).click();
+  await voegToe(page, 'Banaan', 90, 1);
   await expect(page.locator('#log li').first()).toContainText('15:30');
   await expect(page.locator('#log-count')).toHaveText('1 moment');
 });

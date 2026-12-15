@@ -295,40 +295,6 @@
     </div>
   </section>
 
-  <!-- ===== SCAN ===== -->
-  <section class="screen" id="s-scan" aria-label="Eten scannen">
-    <div class="scan-top">
-      <button class="icon-btn" data-go="vandaag" aria-label="Terug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h1 style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Eten toevoegen</h1>
-    </div>
-    <div class="seg" role="group" aria-label="Manier van toevoegen">
-      <button aria-pressed="true">Foto</button>
-      <button aria-pressed="false">Barcode</button>
-      <button aria-pressed="false">Zoeken</button>
-    </div>
-
-    <div class="photo" id="photo">
-      <div class="empty" id="photo-empty">
-        <b>Maak een foto van je bord</b>
-        <span class="muted">De app herkent wat erop ligt en schat de portie.</span>
-      </div>
-    </div>
-    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
-    <div class="btn-row" id="photo-btns">
-      <button class="btn primary" id="take">Foto maken</button>
-      <button class="btn" id="demo">Voorbeeld</button>
-    </div>
-
-    <div id="result" hidden>
-      <div class="card" style="margin-top:12px">
-        <div class="total-line"><span class="h">Op je bord</span><b id="scan-total">663</b></div>
-        <ul class="items" id="items"></ul>
-        <p class="note">Een foto geeft een schatting. Schuif de portie bij als het niet klopt; dat maakt het meeste verschil.</p>
-      </div>
-      <button class="btn primary block" id="add-scan">Toevoegen</button>
-    </div>
-  </section>
-
   <!-- ===== VOORTGANG ===== -->
   <section class="screen" id="s-voortgang" aria-label="Voortgang">
     <header class="top"><div><h1>Voortgang</h1><p>Je gewicht over de weken</p></div></header>
@@ -406,10 +372,26 @@
   <div class="grab"></div>
   <div class="h">Wat heb je gegeten?</div>
   <div class="opts">
-    <button class="opt main" data-scan="foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Foto maken</b><span>De app schat de kcal</span></div></button>
-    <button class="opt" data-scan="barcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></svg><b>Barcode</b><span>Precies, voor verpakt eten</span></button>
-    <button class="opt" data-scan="zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Zoeken</b><span>Nederlandse productenlijst</span></button>
+    <button class="opt main" id="add-own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><div><b>Zelf invoeren</b><span>Naam, kcal en eiwit, bijvoorbeeld van het etiket</span></div></button>
   </div>
+</div>
+
+<!-- Zelf eten invoeren of aanpassen. js/main.js vult en leest dit formulier. -->
+<div class="sheet" id="food" role="dialog" aria-labelledby="food-h">
+  <div class="grab"></div>
+  <div class="h" id="food-h">Zelf invoeren</div>
+  <form class="form" id="food-form" novalidate>
+    <label>Wat at je?<input id="f-what" autocomplete="off" enterkeyhint="next" placeholder="Bijvoorbeeld: boterham met kaas"></label>
+    <div class="form2">
+      <label>Kcal<input id="f-kcal" inputmode="numeric" enterkeyhint="next" placeholder="0"></label>
+      <label>Eiwit in gram<input id="f-p" inputmode="decimal" enterkeyhint="next" placeholder="0"></label>
+    </div>
+    <label>Hoe laat?<input id="f-time" type="time"></label>
+    <p class="err" id="f-err" hidden></p>
+    <p class="note">Weet je het eiwit niet? Laat het leeg. Kcal en eiwit staan op het etiket, per portie of per 100 gram.</p>
+    <button class="btn primary block" id="f-save" type="submit">Bewaar</button>
+    <div class="btn-row" id="f-edit" hidden><button class="btn" type="button" id="f-del">Weghalen</button><button class="btn" type="button" id="f-cancel">Annuleren</button></div>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status"><span id="toast-text"></span><button id="undo">Ongedaan maken</button></div>
