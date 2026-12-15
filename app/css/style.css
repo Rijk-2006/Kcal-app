@@ -191,6 +191,14 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .confirm { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--raised); font-size: 14px; color: var(--soft); }
 .confirm b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
 
+/* ---------- Bronnen ---------- */
+.src-all { list-style: none; padding: 0; margin-top: 6px; }
+.src-all li { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 3px; }
+.src-all li:first-child { border-top: 0; }
+.src-all .use { font-size: 14px; color: var(--text); }
+.src-all .ref { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.src-all a { font-size: 13px; color: var(--soft); text-underline-offset: 3px; }
+
 /* ---------- Nav + sheet ---------- */
 .nav {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20;

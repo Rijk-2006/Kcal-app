@@ -1,7 +1,7 @@
 // main.js
 // Hier komt alles samen: opstarten, de schermen tekenen en reageren op knoppen.
 import { state, quick, found } from './data.js';
-import { plan as makePlan, buildTraining, mealNames } from './plan.js';
+import { plan as makePlan, buildTraining, mealNames, SRC, SRC_GROUPS } from './plan.js';
 import { load, save, clear } from './storage.js';
 import { startOnboarding } from './onboarding.js';
 import { renderPlanView } from './planview.js';
@@ -145,6 +145,7 @@ $('undo').onclick = () => {
 function go(name) {
   if (name === 'plan') renderPlanView($('plan-view'), answers);
   if (name === 'profiel') renderProfile();
+  if (name === 'bronnen') renderSources();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 's-' + name));
   document.querySelectorAll('.nav [data-go]').forEach(b => {
     if (b.dataset.go === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -207,6 +208,14 @@ $('add-scan').onclick = () => {
   go('vandaag');
 };
 document.querySelectorAll('.seg[aria-label] button').forEach(b => b.onclick = () => b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)));
+
+/* ---------- bronnen ---------- */
+// Alle bronnen uit SRC (plan.js), per groep. Object.entries geeft [sleutel, waarde]-paren.
+function renderSources() {
+  $('sources').innerHTML = Object.entries(SRC_GROUPS).map(([g, title]) => `
+    <div class="card"><div class="h">${title}</div><ol class="src-all">${Object.values(SRC).filter(s => s.g === g)
+      .map(s => `<li><span class="use">${s.w}</span><span class="ref">${s.t}</span><a href="${s.u}" target="_blank" rel="noopener">Lees de bron</a></li>`).join('')}</ol></div>`).join('');
+}
 
 /* ---------- profiel ---------- */
 // Van de korte waarden in je antwoorden ('zit', 'gym') naar gewone woorden.

@@ -60,3 +60,18 @@ Bij elke oefening hoort een test. Doe de oefening, draai `npm test` en kijk of a
 **Nu.** Het lettertype staat in `app/fonts/` (licentie: SIL Open Font License, `app/fonts/OFL.txt`, die zelf hosten toestaat). Een test (`tests/telefoon.spec.js`) controleert dat de app met geen enkele andere website praat.
 
 **Oefening.** Open `app/css/style.css` en zoek `@font-face`. Wat gebeurt er als je de naam van het bestand fout typt? (Kijk naar de letters op het scherm, en draai daarna de tests.)
+
+---
+
+## Stappenplan 1. Bronnenpagina
+**Wat het doet.** Profiel → Alle bronnen (of Plan → Alle bronnen) laat elke bron van de app zien, per onderwerp: waarvoor de app hem gebruikt, de volledige verwijzing en een link.
+
+**Bestanden.** `app/js/plan.js` (`SRC` met per bron `g` = groep en `w` = waarvoor, en `SRC_GROUPS`), `app/js/main.js` (`renderSources()`), `app/index.html` (scherm `s-bronnen`), test: `tests/bronnen.spec.js`.
+
+**JavaScript.**
+- `Object.entries(SRC_GROUPS)` maakt van een object een lijst van paren: `[['eten', 'Eten en energie'], ...]`.
+- `Object.values(SRC)` geeft alleen de waarden (de bronnen zelf).
+- `filter(s => s.g === g)` houdt alleen de bronnen van één groep over.
+- `map(s => `<li>...</li>`)` maakt van elke bron een stukje HTML, `join('')` plakt ze aan elkaar.
+
+**Oefening.** Voeg in `SRC_GROUPS` een groep toe (bijvoorbeeld `test: 'Proef'`) en geef één bron `g: 'test'`. Wat zie je op de bronnenpagina? Draai de test: waarom blijft hij groen? Zet het daarna terug.
