@@ -5,6 +5,7 @@ import { plan as makePlan, buildTraining, mealNames, SRC, SRC_GROUPS } from './p
 import { load, save, clear } from './storage.js';
 import { startOnboarding } from './onboarding.js';
 import { renderPlanView } from './planview.js';
+import { renderProgress } from './progress.js';
 import { THEMES, applyTheme, loadTheme, saveTheme } from './theme.js';
 import { fmt, dec, hm, svgEl as el } from './util.js';
 
@@ -27,6 +28,7 @@ function dateText(date) {
 let answers = null;   // je antwoorden van het beginscherm
 let myPlan = null;    // je plan, uitgerekend uit je antwoorden (zie plan.js)
 let day = today();    // de dag waar de maaltijden bij horen
+let surplus = null;   // een bijgesteld overschot (na Akkoord op Voortgang), anders null
 
 // De eetmomenten van een dag, uit je plan: tijd, naam en ongeveer evenveel kcal per moment.
 function plannedFrom(p) {
@@ -37,12 +39,14 @@ function plannedFrom(p) {
 // Alles in één keer bewaren. 'profile' is een korte samenvatting van je antwoorden.
 function saveAll() {
   const profile = { sex: answers.sex, age: answers.age, height: answers.height, weight: answers.weight, target: answers.target };
-  save({ date: day, profile, meals: state.meals, planned: state.planned, recent: state.recent, answers, plan: myPlan });
+  save({ date: day, profile, meals: state.meals, planned: state.planned, recent: state.recent, weights: state.weights, surplus, checked: state.checked, answers, plan: myPlan });
 }
 
 // Nieuwe antwoorden: plan uitrekenen en bewaren. Wat je vandaag al gegeten hebt, blijft staan.
+// Een nieuw plan (beginscherm) begint weer met het gewone overschot.
 function setPlan(a) {
   answers = a;
+  surplus = null; state.checked = null;
   myPlan = makePlan(a);
   day = today();
   state.planned = plannedFrom(myPlan);
@@ -192,7 +196,8 @@ $('f-cancel').onclick = closeFood;
 
 /* ---------- navigation ---------- */
 function go(name) {
-  if (name === 'plan') renderPlanView($('plan-view'), answers);
+  if (name === 'plan') renderPlanView($('plan-view'), answers, surplus);
+  if (name === 'voortgang') showProgress();
   if (name === 'profiel') renderProfile();
   if (name === 'bronnen') renderSources();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 's-' + name));
@@ -206,6 +211,30 @@ const sheet = open => { $('sheet').classList.toggle('show', open); $('scrim').cl
 $('fab').onclick = () => sheet(true);
 $('scrim').onclick = () => { sheet(false); closeFood(); };
 $('add-own').onclick = () => openFood();
+
+/* ---------- voortgang ---------- */
+function showProgress() {
+  renderProgress({ state, answers, plan: myPlan, today: today(), makePlan,
+    // s = nieuw overschot (Akkoord), null = terug naar normaal is hier niet nodig, undefined = alleen opnieuw tekenen
+    onChange: s => {
+      if (typeof s === 'number') { surplus = s; myPlan = makePlan(answers, s); state.goal = myPlan.kcal; state.planned = plannedFrom(myPlan); toast(`Je nieuwe dagdoel: ${fmt(myPlan.kcal)} kcal`); }
+      saveAll(); updateToday(); showProgress();
+    } });
+}
+// Gewicht van vandaag bewaren. Een tweede keer op dezelfde dag vervangt de eerste.
+const kgIn = () => parseFloat($('w-kg').value.replace(',', '.'));
+$('w-kg').addEventListener('input', () => {
+  const v = kgIn(), ok = v >= 30 && v <= 250, empty = $('w-kg').value.trim() === '';
+  $('w-err').hidden = ok || empty; $('w-err').textContent = 'Vul een gewicht in tussen 30 en 250 kg.';
+  $('w-save').disabled = !ok;
+});
+$('w-form').onsubmit = e => {
+  e.preventDefault(); if ($('w-save').disabled) return;
+  const d = today();
+  state.weights = [...state.weights.filter(w => w.d !== d), { d, kg: Math.round(kgIn() * 10) / 10 }];
+  $('w-kg').value = ''; $('w-save').disabled = true; $('w-kg').blur();
+  saveAll(); showProgress(); toast('Gewicht bewaard');
+};
 
 /* ---------- bronnen ---------- */
 // Alle bronnen uit SRC (plan.js), per groep. Object.entries geeft [sleutel, waarde]-paren.
@@ -305,7 +334,11 @@ if (saved && saved.answers && saved.plan) {
   answers = saved.answers;
   myPlan = saved.plan;
   // Maaltijden alleen als ze van vandaag zijn; anders begint een nieuwe, lege dag.
-  state.recent = saved.recent || [];   // oudere versies hadden nog geen 'recent'
+  // Oudere versies hadden nog geen 'recent', 'weights', 'surplus' of 'checked'.
+  state.recent = saved.recent || [];
+  state.weights = saved.weights || [];
+  state.checked = saved.checked || null;
+  surplus = saved.surplus ?? null;
   if (saved.date === today()) {
     state.meals = saved.meals || [];
     state.planned = saved.planned || plannedFrom(myPlan);

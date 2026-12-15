@@ -176,6 +176,14 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .heat i.on { background: var(--soft); opacity: 0.85; }
 .heat i.today { outline: 1.5px solid var(--lime); outline-offset: 1px; }
 
+/* metingen en uitleg */
+.wlist { list-style: none; padding: 0; margin-top: 6px; }
+.wlist li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.wlist li:first-child { border-top: 0; }
+.wlist span { color: var(--muted); }
+.why-d summary { cursor: pointer; color: var(--soft); font-size: 13px; margin-top: 10px; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
+.why-d a { color: var(--soft); }
+
 /* ---------- Profiel ---------- */
 /* Een lijstje "naam: waarde" (dl = definition list). */
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 0; margin-top: 8px; font-size: 14px; }

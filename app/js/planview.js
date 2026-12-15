@@ -149,9 +149,9 @@ function renderYou(q, A, p, tr) {
 }
 
 /* ---------- plan tonen ---------- */
-function renderPlan(q, A, uid) {
+function renderPlan(q, A, uid, adjSurplus) {
   CITED = [];
-  const p = plan(A);
+  const p = plan(A, adjSurplus);
   // dagklok met eetmomenten
   const d = q('.plan-dial'); d.innerHTML = '';
   const C = 170, R = 150, RI = 112;
@@ -201,7 +201,7 @@ function renderPlan(q, A, uid) {
       why: `Rustig aankomen geeft meer spier en minder vet. Voor wie nog niet lang traint is het advies 0,25 tot 0,5% van je gewicht per week; voor ervaren sporters ongeveer 0,25% ${cite('iraki')}.`,
       src: ['iraki'] },
     { v: `${dec(A.target, A.target % 1 ? 1 : 0)}<small>kg rond ${inWeeks(weeksTo(A.weight, A.target, p.ratePct))}</small>`, t: `Je streefgewicht, bij ${dec(p.rate, 2)} kg per week`,
-      why: `<span class="proj" style="display:block;margin:0 0 10px"><svg class="proj2" viewBox="0 0 320 150"></svg><span class="proj-t proj2-t" style="display:block"></span></span>Dit is een schatting met een marge, geen belofte. Iedereen komt in een ander tempo aan. De lichte band laat zien hoe het kan gaan tussen 0,25 en 0,5% per week ${cite('iraki')}.`,
+      why: `<span class="proj" style="display:block;margin:0 0 10px"><svg class="proj2" viewBox="0 0 320 150"></svg><span class="proj-t proj2-t" style="display:block"></span></span>Dit is een schatting met een marge, geen belofte. Iedereen komt in een ander tempo aan. Daarom vergelijkt de app na twee weken je weekgemiddelden en stelt hij zo nodig je dagdoel bij. De lichte band laat zien hoe het kan gaan tussen 0,25 en 0,5% per week ${cite('iraki')}.`,
       src: ['iraki'] },
   ];
   q('.facts').innerHTML = facts.map((f, i) => `
@@ -232,8 +232,9 @@ function renderPlan(q, A, uid) {
 // Zet je plan in 'root' (een leeg vak met class="pv"). A = je antwoorden uit het beginscherm.
 // De opbouw (HTML) staat in index.html in <template id="tpl-plan">.
 let views = 0;
-export function renderPlanView(root, A) {
+// surplus = een bijgesteld overschot (Voortgang), of leeg.
+export function renderPlanView(root, A, surplus = null) {
   if (!root.firstElementChild) root.appendChild(document.getElementById('tpl-plan').content.cloneNode(true));
   CITED = [];
-  renderPlan(s => root.querySelector(s), A, 'pv' + (++views));
+  renderPlan(s => root.querySelector(s), A, 'pv' + (++views), surplus);
 }

@@ -4,7 +4,7 @@
 //
 // Verander je iets aan de app? Verhoog dan het versienummer hieronder,
 // anders blijft je telefoon de oude versie gebruiken.
-const VERSION = 'opbouw-v5';
+const VERSION = 'opbouw-v6';
 
 const FILES = [
   './',
@@ -15,6 +15,7 @@ const FILES = [
   './js/main.js',
   './js/data.js',
   './js/plan.js',
+  './js/progress.js',
   './js/planview.js',
   './js/onboarding.js',
   './js/theme.js',

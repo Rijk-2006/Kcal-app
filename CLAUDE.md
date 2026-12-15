@@ -54,12 +54,16 @@
 - Af: stap 0 (dit bestand), stap 1 (OPDRACHT 4-6 ingevuld, koolhydraten en vet weg, Voortgang eerlijk leeg, beloftes weg, lettertype lokaal).
 - Stappenplan af: 1 (bronnenpagina: Profiel of Plan → Alle bronnen; elke bron in SRC heeft g = groep en w = waarvoor).
 - Stappenplan af: 2 (zelf eten invoeren/aanpassen/weghalen; fotoscan weg; Snel toevoegen = `recent`, je eigen eerdere invoer).
-- Bewaard formaat: `{ date, profile, meals, planned, recent, answers, plan }` onder sleutel `kcal-app`; thema onder `kcal-thema`.
-- Volgende: stappenplan stap 3 (gewicht en grafiek, bijstellen).
-- Tests: 50 geslaagd, 0 overgeslagen.
+- Bewaard formaat: `{ date, profile, meals, planned, recent, weights, surplus, checked, answers, plan }` onder sleutel `kcal-app`; thema onder `kcal-thema`.
+- Stappenplan af: 3 (gewicht op Voortgang, grafiek, na 14 dagen voorstel tot bijstellen; regels in `surplusRange`/`rateBand` in plan.js, scherm in progress.js).
+- Bewaard formaat erbij: `weights` [{d, kg}], `surplus` (bijgesteld overschot of null), `checked` (datum laatste reactie op voorstel).
+- Volgende: stappenplan stap 4 (beloningen).
+- Tests: 56 geslaagd, 0 overgeslagen.
 
 ## Lessen
 Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het oploste en hoe je het de volgende keer meteen goed doet. Alleen lessen die je echt hebt gecontroleerd. Lees ze altijd eerst. Begin met wat in PR #1 al geleerd is, zoals de Playwright-versie in de cloud en de datum die in UTC werd berekend.
 
 1. **Playwright in de cloud.** Wat misging: `npx playwright test` faalt in een cloudsessie met "Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1259/...". Waarom: de repo vraagt `@playwright/test` 1.66, de cloud heeft alleen de browser van Playwright 1.63 (`/opt/pw-browsers/chromium`). Oplossing: `npm ci`, en draai de tests met een eigen config buiten de repo die de repo-config overneemt en `use.launchOptions.executablePath = '/opt/pw-browsers/chromium'` zet (plus `testDir` en `webServer.cwd` als absolute paden). Volgende keer: meteen zo doen, niet `playwright install` draaien en `playwright.config.js` in de repo niet aanpassen.
 2. **De datum van vandaag.** Wat misging: `new Date().toISOString().slice(0, 10)` geeft de datum in UTC. In Nederland is het om 00:30 op 15 december dan nog "14 december" (in de zomer zelfs tot 02:00). Een nieuwe dag begon dus te laat. Oplossing: de datum bouwen uit `getFullYear()`, `getMonth() + 1` en `getDate()` (zie `today()` in `app/js/main.js`). Volgende keer: nooit `toISOString` gebruiken voor een datum die de gebruiker ziet of waarop een dag wisselt.
+3. **Verborgen tekst telt mee in `toContainText`.** Wat misging: een test zei "Nog geen metingen" staat er nog, terwijl dat vak verborgen was. Waarom: `toContainText` kijkt naar alle tekst, ook van elementen met `hidden`. Oplossing: op het vak zelf `toBeHidden()` / `toBeVisible()` controleren. Volgende keer: voor iets dat aan of uit gaat altijd zichtbaarheid testen, niet tekst.
+4. **`getByLabel` zoekt op een stukje tekst.** Wat misging: `getByLabel('Kcal')` vond ook een knop met aria-label "Pasta, 600 kcal: aanpassen". Oplossing: `getByLabel('Kcal', { exact: true })`. Volgende keer: korte labels in tests altijd met `exact: true`.

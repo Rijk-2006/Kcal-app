@@ -10,7 +10,7 @@ export const SRC = {
   mifflin: { t: 'Mifflin MD, St Jeor ST e.a. (1990). A new predictive equation for resting energy expenditure in healthy individuals. American Journal of Clinical Nutrition, 51(2), 241–247.', u: 'https://pubmed.ncbi.nlm.nih.gov/2305711/', g: 'eten', w: 'Formule voor je rustverbruik (kcal in rust).' },
   frank: { t: 'Frankenfield D, Roth-Yousey L, Compher C (2005). Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. Journal of the American Dietetic Association, 105(5), 775–789.', u: 'https://pubmed.ncbi.nlm.nih.gov/15883556/', g: 'eten', w: 'Waarom we de Mifflin-St Jeor-formule kiezen: de betrouwbaarste in een groot overzicht.' },
   fao: { t: 'FAO/WHO/UNU (2004). Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation, hoofdstuk 5.', u: 'https://www.fao.org/4/y5686e/y5686e07.htm', g: 'eten', w: 'Je activiteitsniveau (PAL): hoeveel je verbruik stijgt door je dag en je sport.' },
-  iraki: { t: 'Iraki J, Fitschen P, Espinar S, Helms E (2019). Nutrition recommendations for bodybuilders in the off-season: a narrative review. Sports, 7(7), 154.', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/', g: 'eten', w: 'Hoeveel extra je eet om aan te komen, hoe snel je aankomt, en het eiwitadvies.' },
+  iraki: { t: 'Iraki J, Fitschen P, Espinar S, Helms E (2019). Nutrition recommendations for bodybuilders in the off-season: a narrative review. Sports, 7(7), 154.', u: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/', g: 'eten', w: 'Hoeveel extra je eet om aan te komen, hoe snel je aankomt, het eiwitadvies, en wanneer de app je dagdoel bijstelt.' },
   morton: { t: 'Morton RW e.a. (2018). A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength. British Journal of Sports Medicine, 52(6), 376–384.', u: 'https://pubmed.ncbi.nlm.nih.gov/28698222/', g: 'eiwit', w: 'Hoeveel eiwit per dag spiergroei helpt (rond 1,6 g per kilo).' },
   schoen: { t: 'Schoenfeld BJ, Aragon AA (2018). How much protein can the body use in a single meal for muscle-building? Journal of the International Society of Sports Nutrition, 15, 10.', u: 'https://pubmed.ncbi.nlm.nih.gov/29497353/', g: 'eiwit', w: 'Eiwit verdelen over minstens 4 eetmomenten van ongeveer 0,4 g per kilo.' },
   areta: { t: 'Areta JL e.a. (2013). Timing and distribution of protein ingestion during prolonged recovery from resistance exercise alters myofibrillar protein synthesis. Journal of Physiology, 591(9), 2319–2331.', u: 'https://pubmed.ncbi.nlm.nih.gov/23459753/', g: 'eiwit', w: 'Eten verspreid over de dag (ongeveer elke 3 uur) helpt spieropbouw.' },
@@ -36,7 +36,8 @@ export const SRC_GROUPS = { eten: 'Eten en energie', eiwit: 'Eiwit en eetmomente
 export const SRC_ORDER = ['mifflin', 'frank', 'fao', 'iraki', 'morton', 'schoen', 'areta', 'stonge', 'who', 'acsm', 'freq', 'grgic'];
 
 /* ---------- berekening ---------- */
-export function plan(a) {
+// surplus = een bijgesteld overschot (zie progress.js). Leeg: het overschot uit de regels hieronder.
+export function plan(a, surplus = null) {
   // 1. Rustverbruik (Mifflin-St Jeor)
   const bmr = 10 * a.weight + 6.25 * a.height - 5 * a.age + (a.sex === 'm' ? 5 : -161);
   // 2. Activiteit (PAL), binnen de FAO-categorieën 1,40 tot 2,40
@@ -50,7 +51,7 @@ export function plan(a) {
   const pro = a.exp === 'pro';
   // Train je (nog) niet, dan houden we het overschot klein: zonder training wordt extra eten vooral vet.
   const untrained = a.goal === 'spier' && a.sessions === 0;
-  const surplusPct = a.goal === 'gezond' || untrained ? 0.10 : (pro ? 0.075 : 0.15);
+  const surplusPct = surplus ?? (a.goal === 'gezond' || untrained ? 0.10 : (pro ? 0.075 : 0.15));
   const ratePct = a.goal === 'gezond' || untrained || pro ? 0.0025 : 0.00375;
   const kcal = Math.round(maintain * (1 + surplusPct) / 10) * 10;
   // 4. Eiwit: 0,4 g/kg per moment, minimaal 4 momenten, tussen 1,6 en 2,2 g/kg (Schoenfeld & Aragon 2018, Morton 2018)
@@ -63,6 +64,14 @@ export function plan(a) {
   const times = Array.from({ length: meals }, (_, i) => first + (last - first) * i / (meals - 1));
   return { untrained, meals, bmr, pal, maintain, kcal, surplusPct, rate: a.weight * ratePct, ratePct, protein, perKg, perMeal, times };
 }
+
+/* ---------- bijstellen na twee weken (Iraki 2019, tabel 1) ----------
+   Overschot: beginners en gevorderden 10-20% boven je verbruik, ervaren sporters 5-10%.
+   Tempo: beginners en gevorderden 0,25-0,5% van je gewicht per week; ervaren sporters ~0,25%.
+   Voor ervaren sporters noemt Iraki geen marge. Wij zien 'niet aankomen' (0% of minder) als te langzaam
+   en 'sneller dan de bovenkant voor beginners' (0,5%) als te snel. */
+export const surplusRange = a => a.exp === 'pro' ? [0.05, 0.10] : [0.10, 0.20];
+export const rateBand = a => a.exp === 'pro' ? [0, 0.5] : [0.25, 0.5];   // in % van je gewicht per week
 
 /* ---------- de plan-motor: training ----------
    Alle keuzes komen uit dezelfde antwoorden (A), zodat eten, training en advies op elkaar aansluiten.

@@ -39,7 +39,7 @@
     <p class="why">Een paar vragen over jou, je dag en je training. Daarna krijg je een plan dat je stap voor stap kunt volgen.</p>
     <ul class="trust">
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></span><span><b>Gebaseerd op onderzoek.</b> Elk getal heeft een bron die je kunt nalezen.</span></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Past bij jou.</b> Je plan komt uit jouw antwoorden: je lichaam, je dag en je training.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Past zich aan jou aan.</b> Na twee weken wegen vergelijkt de app je weekgemiddelden en stelt hij zo nodig je dagdoel voor.</span></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Alleen op je telefoon.</b> Geen account, je gegevens gaan nergens heen.</span></li>
     </ul>
     <div class="foot"><button class="cta" data-next>Maak mijn plan</button><p class="hint">Duurt ongeveer 2 minuten</p><button class="ghost" id="ob-cancel" hidden>Terug naar de app</button></div>
@@ -250,7 +250,7 @@
       <h2>Zo werkt je plan</h2>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Een dag afwijken is niet erg.</b> Te veel of te weinig gegeten? De app oordeelt niet en rekent gewoon verder.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><b>Een schatting, geen zekerheid.</b> Formules zijn een schatting en ieder lichaam is anders. Kijk naar je trend over weken, niet naar één dag.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><b>Bijsturen op je echte gewicht.</b> Formules zijn een schatting en ieder lichaam is anders. Weeg je op Voortgang; na twee weken kijkt de app naar je weekgemiddelde, niet naar één dag.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Je ziet altijd waarom.</b> Achter elk getal zit uitleg en een bron.</span></li>
       </ul>
     </div>
@@ -296,11 +296,40 @@
   </section>
 
   <!-- ===== VOORTGANG ===== -->
+  <!-- js/progress.js vult dit scherm. -->
   <section class="screen" id="s-voortgang" aria-label="Voortgang">
     <header class="top"><div><h1>Voortgang</h1><p>Je gewicht over de weken</p></div></header>
-    <div class="card empty-state">
+
+    <div class="card">
+      <form class="form" id="w-form" novalidate style="margin-top:0">
+        <label>Gewicht vandaag in kg<input id="w-kg" inputmode="decimal" enterkeyhint="done" placeholder="Bijvoorbeeld 68,4"></label>
+        <p class="err" id="w-err" hidden></p>
+        <button class="btn primary block" id="w-save" type="submit" disabled>Bewaar gewicht</button>
+      </form>
+    </div>
+
+    <div class="card empty-state" id="w-empty">
       <div class="h">Nog geen metingen</div>
-      <p class="muted">Gewicht bijhouden kan nog niet in deze versie van de app. Hier komen alleen echte metingen te staan, nooit voorbeelden.</p>
+      <p class="muted">Vul hierboven je gewicht in. Na twee weken vergelijkt de app je weekgemiddelden en stelt hij zo nodig je dagdoel bij.</p>
+    </div>
+
+    <div class="card adjust" id="w-adjust" hidden>
+      <div class="h">Voorstel: je plan bijstellen</div>
+      <p class="muted" id="w-adjust-t"></p>
+      <div class="btn-row"><button class="btn primary" id="w-yes">Akkoord</button><button class="btn" id="w-no">Zo laten</button></div>
+    </div>
+
+    <div class="card" id="w-stats" hidden>
+      <div class="row"><span class="muted">Gemiddelde laatste 7 dagen</span></div>
+      <div class="wbig" id="w-avg" style="margin-top:6px"></div>
+      <svg class="chart" id="w-chart" viewBox="0 0 400 150" role="img" aria-label="Je gewicht per weging en het gemiddelde van 7 dagen"></svg>
+      <p class="note" id="w-status"></p>
+      <details class="why-d"><summary>Waarom?</summary><p class="note" id="w-why"></p></details>
+    </div>
+
+    <div class="card" id="w-list-card" hidden>
+      <div class="h">Metingen</div>
+      <ul class="wlist" id="w-list"></ul>
     </div>
   </section>
 

@@ -98,3 +98,30 @@ Bij elke oefening hoort een test. Doe de oefening, draai `npm test` en kijk of a
 - `parseFloat(v.replace(',', '.'))`: "12,5" wordt het getal 12.5.
 
 **Oefening.** Nu mag je hooguit 5000 kcal per keer invullen. Zoek in `checkFood()` waar dat staat en maak er 3000 van. Schrijf in `tests/eten.spec.js` een test die 4000 invult en controleert dat Bewaar uit staat.
+
+---
+
+## Stappenplan 3. Gewicht, grafiek en je plan bijstellen
+**Wat het doet.**
+- Op Voortgang vul je je gewicht in. Een tweede keer op dezelfde dag vervangt de eerste. Een verkeerde meting kun je weghalen.
+- De grafiek toont een stip per weging en een lijn voor het gemiddelde van de 7 dagen ervoor (hooguit 8 weken terug).
+- Na twee weken wegen (minstens 2 keer per week) vergelijkt de app het gemiddelde van de laatste 7 dagen met de 7 dagen daarvoor.
+- Kom je langzamer of sneller aan dan het advies, dan krijg je een voorstel met de knoppen Akkoord en Zo laten. Na je antwoord duurt het weer twee weken tot een nieuw voorstel.
+
+**De regel (Iraki e.a. 2019, tabel 1).**
+- Tempo: 0,25 tot 0,5% van je gewicht per week. Ervaren sporters: ongeveer 0,25%.
+- Overschot: 10 tot 20% boven je verbruik. Ervaren sporters: 5 tot 10%.
+- Te langzaam: de app stelt de bovenkant van het overschot voor (20%, ervaren 10%). Te snel: de onderkant (10%, ervaren 5%). Zo blijft de app altijd binnen het advies.
+- Eigen keuze, niet uit de bron: voor ervaren sporters noemt Iraki geen marge. De app ziet daar "niet aankomen" als te langzaam en "meer dan 0,5% per week" als te snel. Dit staat als open vraag in de PR.
+
+**Bestanden.** `app/js/progress.js` (nieuw: `weekly`, `proposal`, `renderProgress`, de grafiek), `app/js/plan.js` (`surplusRange`, `rateBand`, en `plan(a, surplus)`), `app/js/main.js` (bewaren), test: `tests/gewicht.spec.js`.
+
+**Bewaren.** Erbij gekomen: `weights`, `surplus` en `checked`. Oudere gegevens zonder die onderdelen laden gewoon.
+
+**JavaScript.**
+- `Math.max(...lijst)`: de drie puntjes (*spread*) zetten de lijst uit elkaar, zodat `Math.max` alle getallen krijgt.
+- `export` en `import`: `progress.js` gebruikt `surplusRange` uit `plan.js`.
+- `Date.UTC(jaar, maand - 1, dag) / 864e5` maakt van een datum een dagnummer. Zo kun je dagen aftrekken. (864e5 = 86.400.000 milliseconden = één dag.)
+- Een functie meegeven (`onChange`): `progress.js` weet niet hoe de app bewaart; `main.js` geeft een functie mee die dat doet.
+
+**Oefening.** In `weekly()` moet je minstens 2 keer per week wegen. Maak daar 3 van. Welke test in `tests/gewicht.spec.js` blijft groen en waarom? (Tip: hoe vaak weegt de test per week?)

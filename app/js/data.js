@@ -6,4 +6,6 @@
 //   meals   = wat je vandaag gegeten hebt (t = tijd in uren, what = wat, kcal, p = gram eiwit)
 //   planned = je eetmomenten van vandaag (uit je plan)
 //   recent  = eten dat je eerder zelf invoerde, voor "Snel toevoegen" (blijft ook morgen staan)
-export const state = { goal: 0, protein: 0, meals: [], planned: [], recent: [] };
+//   weights = je metingen: [{ d: '2026-12-15', kg: 68.4 }]
+//   checked = de dag waarop je voor het laatst op een voorstel tot bijstellen reageerde
+export const state = { goal: 0, protein: 0, meals: [], planned: [], recent: [], weights: [], checked: null };
