@@ -72,7 +72,9 @@ test('wat je eerder at, staat de volgende dag klaar onder Snel toevoegen', async
 test('geen nep-fotoscan en geen knoppen die niets doen', async ({ page }) => {
   await metPlan(page);
   await page.getByRole('button', { name: 'Eten toevoegen' }).first().click();
-  await expect(page.locator('#sheet')).not.toContainText('Foto');
+  await expect(page.locator('#sheet').getByRole('button', { name: /Foto maken|De app schat/ })).toHaveCount(0);
+  // Elke knop in het menu doet iets: hij opent een formulier of een scherm.
+  for (const naam of ['Zelf invoeren', 'Zoeken', 'Barcode']) await expect(page.locator('#sheet').getByRole('button', { name: naam })).toHaveCount(1);
   await expect(page.locator('#s-scan')).toHaveCount(0);
 });
 

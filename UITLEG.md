@@ -147,3 +147,32 @@ Bij elke oefening hoort een test. Doe de oefening, draai `npm test` en kijk of a
 - `?.` en `??`: `ws[0]?.kg ?? Infinity` betekent "het gewicht van de eerste meting, of (als die er niet is) oneindig".
 
 **Oefening.** Voeg een mijlpaal toe: "14 dagen bijgehouden". Je hebt twee regels nodig in `rewards.js` (één in `MILESTONES`, één in `reached`). Pas daarna in `tests/beloningen.spec.js` het aantal behaalde mijlpalen aan in de test met 7 dagen. Moet dat getal veranderen? Waarom wel of niet?
+
+---
+
+## Stappenplan 5. Eten zoeken en barcodes (Open Food Facts)
+**Wat het doet.**
+- + → **Zoeken**: typ een product ("volle kwark") en tik Zoek. Kies een product, vul in hoeveel gram je at (de portie van het etiket staat er al), en tik Toevoegen.
+- + → **Barcode**: maak een foto van de barcode, of typ het nummer onder de streepjes. De app zoekt het product op.
+- Niets gevonden, geen kcal bekend of geen internet? De app zegt het eerlijk en biedt "Zelf invoeren" aan.
+
+**Wat er nog niet in zit: NEVO.** NEVO (RIVM) is gratis en heeft een open licentie (CC BY 4.0). Maar op de downloadpagina staat: "Voordat u de gegevens downloadt, gaat u akkoord met de copyright en disclaimer." Volgens de afspraak in CLAUDE.md doe ik dat niet zelf: dat is jouw beslissing. Zie de open punten in de PR.
+
+**Licenties en regels.**
+- Open Food Facts: database onder de Open Database License (ODbL). Bij gebruik noem je de bron; dat staat op het scherm en op de bronnenpagina. Lezen kan zonder account. Ze vragen apps zich te melden met een naam (`X-User-Agent: Opbouw/1.0`) en hooguit 10 zoekopdrachten per minuut per gebruiker. Daarom zoekt de app pas als je op Zoek tikt, niet bij elke letter.
+- ZXing (barcodes lezen): staat in de app zelf (`app/vendor/zxing.min.js`), licentie Apache-2.0 (`app/vendor/ZXING-LICENSE.txt`). Geen CDN.
+
+**Waarom een foto en geen live camera?** De ingebouwde barcodelezer van browsers (BarcodeDetector) werkt in Safari op de iPhone alleen met een verborgen instelling (gecontroleerd in de compatibiliteitsgegevens van MDN). Een foto maken werkt in elke Safari. ZXing leest de barcode dan van die foto.
+
+**Privacy.** Alleen je zoekwoord of het barcodenummer gaat naar Open Food Facts. Het beginscherm en Profiel zeggen dat nu eerlijk.
+
+**Bestanden.** `app/js/food.js` (nieuw: `searchOFF`, `byCode`, `readBarcode`, `setupFood`), `app/index.html` (scherm `s-zoek`), `app/vendor/`, test: `tests/zoeken.spec.js`.
+
+**JavaScript.**
+- `fetch(url)` haalt iets van internet. Het antwoord komt later, daarom `await`.
+- `async function` en `try { ... } catch { ... }`: lukt het niet (geen internet), dan gaat de app naar `catch` en laat een melding zien in plaats van vast te lopen.
+- `encodeURIComponent(q)`: maakt van "volle kwark" een stukje adres zonder spaties (`volle%20kwark`).
+- Een `<input type="file" accept="image/*" capture="environment">` opent op je telefoon de camera.
+- In de tests doet `page.route(...)` alsof hij Open Food Facts is. Zo hangen de tests niet af van internet.
+
+**Oefening.** In `food.js` staat `page_size=20`. Maak er 5 van en zoek in de app op "kwark". Hoeveel resultaten zie je nu? Zet het daarna terug.

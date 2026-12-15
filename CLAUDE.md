@@ -59,8 +59,9 @@
 - Bewaard formaat erbij: `weights` [{d, kg}], `surplus` (bijgesteld overschot of null), `checked` (datum laatste reactie op voorstel).
 - Stappenplan af: 4 (mijlpalen en reeks op Voortgang, rewards.js; geen straf; bron Mazeas 2022 in SRC).
 - Bewaard formaat erbij: `logged` [datums], `earned` {id: datum}.
-- Volgende: stappenplan stap 5 (NEVO en Open Food Facts).
-- Tests: 62 geslaagd, 0 overgeslagen.
+- Stappenplan af: 5, deels: zoeken en barcode via Open Food Facts (food.js, ZXing lokaal in app/vendor, foto i.p.v. live camera). NEVO NIET: de download vraagt akkoord met voorwaarden → open punt voor Rijk.
+- Volgende: stappenplan stap 6 (eigen trainingsschema).
+- Tests: 68 geslaagd, 0 overgeslagen.
 
 ## Lessen
 Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het oploste en hoe je het de volgende keer meteen goed doet. Alleen lessen die je echt hebt gecontroleerd. Lees ze altijd eerst. Begin met wat in PR #1 al geleerd is, zoals de Playwright-versie in de cloud en de datum die in UTC werd berekend.
@@ -69,3 +70,5 @@ Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het o
 2. **De datum van vandaag.** Wat misging: `new Date().toISOString().slice(0, 10)` geeft de datum in UTC. In Nederland is het om 00:30 op 15 december dan nog "14 december" (in de zomer zelfs tot 02:00). Een nieuwe dag begon dus te laat. Oplossing: de datum bouwen uit `getFullYear()`, `getMonth() + 1` en `getDate()` (zie `today()` in `app/js/main.js`). Volgende keer: nooit `toISOString` gebruiken voor een datum die de gebruiker ziet of waarop een dag wisselt.
 3. **Verborgen tekst telt mee in `toContainText`.** Wat misging: een test zei "Nog geen metingen" staat er nog, terwijl dat vak verborgen was. Waarom: `toContainText` kijkt naar alle tekst, ook van elementen met `hidden`. Oplossing: op het vak zelf `toBeHidden()` / `toBeVisible()` controleren. Volgende keer: voor iets dat aan of uit gaat altijd zichtbaarheid testen, niet tekst.
 4. **`getByLabel` zoekt op een stukje tekst.** Wat misging: `getByLabel('Kcal')` vond ook een knop met aria-label "Pasta, 600 kcal: aanpassen". Oplossing: `getByLabel('Kcal', { exact: true })`. Volgende keer: korte labels in tests altijd met `exact: true`.
+5. **Open Food Facts zoeken geeft soms 503.** Wat misging: een echte zoekopdracht faalde met HTTP 503, ook zonder extra header; een barcode opzoeken werkte wel. Waarom: de zoekserver van Open Food Facts is soms te druk (ze hebben ook een limiet van 10 zoekopdrachten per minuut). Oplossing: de app vangt het op met een eerlijke melding; tests gebruiken `page.route` in plaats van het echte Open Food Facts. Volgende keer: echte API's nooit in de vaste tests, wel één keer met de hand proberen (een paar pogingen).
+6. **ZXing 0.21 kan geen EAN-13 maken.** Wat misging: `MultiFormatWriter` gaf "No encoder available for format 7". Oplossing: in de test de EAN-13-barcode zelf tekenen met de standaard codetabellen. Volgende keer: eerst kijken welke onderdelen een library echt exporteert (`Object.keys(ZXing)`).

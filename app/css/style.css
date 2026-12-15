@@ -221,6 +221,11 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .btn:disabled { opacity: 0.45; cursor: default; }
 .sheet { max-height: 92vh; overflow-y: auto; }
 
+.results .item { grid-template-columns: 1fr; gap: 2px; }
+.results .item span { color: var(--muted); font-size: 12.5px; }
+#z-bar .form { margin-top: 14px; }
+#z-msg .link { padding: 0; }
+
 /* ---------- Bronnen ---------- */
 .src-all { list-style: none; padding: 0; margin-top: 6px; }
 .src-all li { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 3px; }

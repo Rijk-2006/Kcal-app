@@ -7,6 +7,7 @@ import { startOnboarding } from './onboarding.js';
 import { renderPlanView } from './planview.js';
 import { renderProgress } from './progress.js';
 import { rewards, MILESTONES } from './rewards.js';
+import { setupFood } from './food.js';
 import { THEMES, applyTheme, loadTheme, saveTheme } from './theme.js';
 import { fmt, dec, hm, svgEl as el } from './util.js';
 
@@ -220,6 +221,11 @@ const sheet = open => { $('sheet').classList.toggle('show', open); $('scrim').cl
 $('fab').onclick = () => sheet(true);
 $('scrim').onclick = () => { sheet(false); closeFood(); };
 $('add-own').onclick = () => openFood();
+// Zoeken en barcode (food.js). openSearch komt uit setupFood.
+const foodApp = { addMeal, openFood, go, nowH, momentAt };
+setupFood(foodApp);
+$('add-search').onclick = () => { sheet(false); foodApp.openSearch('zoeken'); };
+$('add-barcode').onclick = () => { sheet(false); foodApp.openSearch('barcode'); };
 
 /* ---------- voortgang ---------- */
 // Mijlpalen en reeks op Voortgang.

@@ -40,7 +40,7 @@
     <ul class="trust">
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></span><span><b>Gebaseerd op onderzoek.</b> Elk getal heeft een bron die je kunt nalezen.</span></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Past zich aan jou aan.</b> Na twee weken wegen vergelijkt de app je weekgemiddelden en stelt hij zo nodig je dagdoel voor.</span></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Alleen op je telefoon.</b> Geen account, je gegevens gaan nergens heen.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Je gegevens blijven op je telefoon.</b> Geen account. Zoek je eten of gebruik je een barcode, dan gaat alleen dat zoekwoord of nummer naar Open Food Facts.</span></li>
     </ul>
     <div class="foot"><button class="cta" data-next>Maak mijn plan</button><p class="hint">Duurt ongeveer 2 minuten</p><button class="ghost" id="ob-cancel" hidden>Terug naar de app</button></div>
   </section>
@@ -295,6 +295,40 @@
     </div>
   </section>
 
+  <!-- ===== ZOEKEN EN BARCODE ===== -->
+  <!-- js/food.js laat dit scherm werken. -->
+  <section class="screen" id="s-zoek" aria-label="Eten zoeken">
+    <div class="scan-top">
+      <button class="icon-btn" data-go="vandaag" aria-label="Terug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 id="z-title" style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Eten zoeken</h1>
+    </div>
+    <form class="form" id="z-form" novalidate>
+      <label>Zoek een product<input id="z-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Bijvoorbeeld: volle kwark"></label>
+      <button class="btn primary block" type="submit">Zoek</button>
+    </form>
+    <div id="z-bar" hidden>
+      <button class="btn primary block" id="z-cam" type="button">Maak een foto van de barcode</button>
+      <input type="file" id="z-photo" accept="image/*" capture="environment" hidden>
+      <form class="form" id="z-code-form" novalidate>
+        <label>Barcodenummer<input id="z-code" inputmode="numeric" enterkeyhint="search" autocomplete="off" placeholder="De cijfers onder de streepjes"></label>
+        <button class="btn block" type="submit">Zoek nummer</button>
+      </form>
+    </div>
+    <p class="note" id="z-msg" role="status"></p>
+    <ul class="log results" id="z-results"></ul>
+    <div class="card" id="z-pick" hidden style="margin-top:12px">
+      <div class="h" id="z-pick-name"></div>
+      <p class="muted" id="z-pick-per"></p>
+      <div class="form">
+        <label>Hoeveel gram?<input id="z-g" inputmode="decimal" enterkeyhint="done"></label>
+        <p class="h" id="z-sum"></p>
+        <button class="btn primary block" id="z-add" type="button">Toevoegen</button>
+      </div>
+      <p class="note">Gegevens van Open Food Facts, ingevuld door gebruikers (licentie ODbL). Klopt iets niet met het etiket? Pas het daarna aan in je lijst.</p>
+    </div>
+    <p class="note">Zoeken en barcodes gaan via internet naar Open Food Facts. Alleen je zoekwoord of het barcodenummer, niets anders. Zonder internet kun je eten zelf invoeren.</p>
+  </section>
+
   <!-- ===== VOORTGANG ===== -->
   <!-- js/progress.js vult dit scherm. -->
   <section class="screen" id="s-voortgang" aria-label="Voortgang">
@@ -387,7 +421,7 @@
 
     <div class="card">
       <div class="h">Je gegevens</div>
-      <p class="note" style="margin-top:4px">Alles staat alleen op deze telefoon. Er gaat niets naar internet.</p>
+      <p class="note" style="margin-top:4px">Alles staat alleen op deze telefoon. Alleen als je eten zoekt of een barcode gebruikt, gaat dat zoekwoord of nummer naar Open Food Facts.</p>
       <button class="btn block" id="wipe" style="margin-top:12px">Gegevens wissen</button>
       <div class="confirm" id="wipe-confirm" hidden>
         <b>Weet je het zeker?</b>
@@ -412,7 +446,10 @@
   <div class="h">Wat heb je gegeten?</div>
   <div class="opts">
     <button class="opt main" id="add-own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><div><b>Zelf invoeren</b><span>Naam, kcal en eiwit, bijvoorbeeld van het etiket</span></div></button>
+    <button class="opt" id="add-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Zoeken</b><span>Producten uit Open Food Facts</span></button>
+    <button class="opt" id="add-barcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></svg><b>Barcode</b><span>Foto of nummer van de verpakking</span></button>
   </div>
+  <p class="note">Zoeken en barcodes gaan via internet naar Open Food Facts. Alleen je zoekwoord of het barcodenummer, niets anders.</p>
 </div>
 
 <!-- Zelf eten invoeren of aanpassen. js/main.js vult en leest dit formulier. -->
