@@ -4,7 +4,7 @@
 //
 // Verander je iets aan de app? Verhoog dan het versienummer hieronder,
 // anders blijft je telefoon de oude versie gebruiken.
-const VERSION = 'opbouw-v10';
+const VERSION = 'opbouw-v11';
 
 const FILES = [
   './',

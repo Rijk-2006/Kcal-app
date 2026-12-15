@@ -248,3 +248,24 @@ Er is ook een betere manier, en die zit al in de app: na twee weken vergelijkt h
 **Oefening.** Reken het zelf uit voor jouw eigen gewicht, jouw aantal trainingen en jouw tijd per training. Doe het één keer met 3,5 MET en één keer met 6,0 MET. Hoeveel kcal per dag scheelt het met wat jouw plan nu optelt (0,1, 0,2 of 0,3 × je rustverbruik)? Je rustverbruik staat bij "Waarom?" onder je dagdoel.
 
 ---
+
+## Stappenplan 9. Meegroeien
+**Wat het doet.** In het trainingslogboek:
+- **Zwaarder gaan.** Haalde je de vorige keer bij **alle** sets het hoogste aantal herhalingen uit je plan (bijvoorbeeld 15 bij "10–15"), dan staat er "Tijd om zwaarder te gaan". Train je met je eigen gewicht, dan stelt de app een moeilijkere variant voor, of iets zwaars zoals een rugzak. Haalde je het bij één set niet, dan zie je niets.
+- **Vaak overgeslagen.** De app kijkt naar de dagen waarop je trainde. Stond een oefening die dag in je plan en deed je hem niet, dan telt dat als overgeslagen. Was dat 2 van de laatste 3 keer, dan komt die oefening **onderaan** de lijst en zegt de app dat. De app haalt hem niet weg: je plan blijft van jou. Wil je echt iets anders, dan kies je je eigen oefeningen bij "Plan opnieuw maken".
+
+**Waarom zo?** De regel "haal je bij alle sets het hoogste aantal herhalingen, maak het dan zwaarder" stond al in je plan bij "Hoe verder?". De app gebruikt hem nu ook echt. Hoeveel zwaarder zegt de app niet: in de ACSM-richtlijn van 2009 staat een percentage, maar die tekst kon ik niet zelf nalezen. Daarom staat er alleen "iets zwaarder".
+
+**Een beperking.** Train je op een andere dag dan in je plan (dinsdag in plaats van maandag), dan weet de app niet welke training je deed. Die dag telt dan niet mee voor "vaak overgeslagen".
+
+**Bestanden.** `app/js/training.js` (`skipped()` en het voorstel in `show()`), `app/index.html` (`t-skip`, `t-up`), test: `tests/meegroeien.spec.js`.
+
+**JavaScript.**
+- `prev.every(w => w.r >= top)`: is dit waar voor **alle** sets? Eén set te weinig en het antwoord is `false`.
+- `prev.some(w => w.kg > 0)`: is dit waar voor **minstens één** set?
+- `seen[ex] ??= 0`: als `seen[ex]` nog niet bestaat, maak het dan 0.
+- `parseInt('10–15'.split('–')[1], 10)`: knip de tekst bij het streepje en maak van "15" het getal 15.
+
+**Oefening.** Nu komt een oefening onderaan bij 2 van de laatste 3 keer. Maak er 3 van de laatste 4 keer van. Welke twee getallen in `skipped()` moet je aanpassen? Draai daarna `tests/meegroeien.spec.js`. Slaagt de test nog? Waarom wel of niet?
+
+---

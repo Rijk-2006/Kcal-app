@@ -13,15 +13,39 @@ export const setText = s => `${s.r} × ${s.kg ? dec(s.kg, s.kg % 1 ? 1 : 0) + ' 
 // De training die volgens je plan vandaag is (of undefined op een rustdag).
 export const sessionToday = (tr, date = new Date()) => tr.sessions.find(s => s.day === WEEK[(date.getDay() + 6) % 7]);
 
+// Stappenplan 9: oefeningen die je vaak overslaat. We kijken naar de dagen waarop je trainde.
+// Stond een oefening die dag in je plan en deed je hem niet, dan telt dat als overgeslagen.
+// Van de laatste 3 keer dat hij in je plan stond 2 keer of vaker overgeslagen: dan komt hij onderaan.
+export function skipped(tr, workouts) {
+  const seen = {}, miss = {};
+  const days = [...new Set(workouts.map(w => w.d))].sort().reverse();   // nieuwste dag eerst
+  for (const d of days) {
+    const [y, m, dd] = d.split('-').map(Number);
+    const s = sessionToday(tr, new Date(y, m - 1, dd));
+    if (!s) continue;                    // op die dag stond niets in je plan
+    for (const ex of s.ex) {
+      if ((seen[ex] ??= 0) >= 3) continue;
+      seen[ex]++;
+      if (!workouts.some(w => w.d === d && w.ex === ex)) miss[ex] = (miss[ex] ?? 0) + 1;
+    }
+  }
+  return Object.keys(miss).filter(ex => miss[ex] >= 2);
+}
+
 // ctx = { tr (je trainingsplan), today ('2026-12-15'), save() }
 export function setupLog(ctx) {
   const sel = $('t-ex');
   // Alle oefeningen uit je plan, plus oefeningen die je eerder bijhield (als je plan intussen veranderde).
-  const fromPlan = ctx.tr.sessions.flatMap(s => s.ex);
-  const all = [...new Set([...fromPlan, ...state.workouts.map(w => w.ex)])];
+  // Volgorde: eerst de training van vandaag, dan de rest. Wat je vaak overslaat, staat onderaan.
+  const fromPlan = ctx.tr.sessions.flatMap(s => s.ex), todayEx = sessionToday(ctx.tr)?.ex ?? [];
+  const skip = skipped(ctx.tr, state.workouts);
+  const list = [...new Set([...todayEx, ...fromPlan, ...state.workouts.map(w => w.ex)])];
+  const all = [...list.filter(e => !skip.includes(e)), ...list.filter(e => skip.includes(e))];
   const keep = sel.value;
   sel.innerHTML = all.map(e => `<option>${e}</option>`).join('');
-  sel.value = all.includes(keep) ? keep : (sessionToday(ctx.tr)?.ex[0] ?? all[0]);
+  sel.value = all.includes(keep) ? keep : all[0];
+  $('t-skip').hidden = !skip.length;
+  $('t-skip').textContent = `Je slaat ${skip.join(' en ')} vaak over, dus die staat onderaan. Past een oefening niet bij je? Kies je eigen oefeningen via Profiel → Plan opnieuw maken → Zelf samenstellen.`;
   sel.onchange = () => show(ctx);
 
   $('t-form').onsubmit = e => {
@@ -47,7 +71,15 @@ function show(ctx) {
 
   // Vorige keer: de laatste dag vóór vandaag met deze oefening.
   const before = mine.filter(w => w.d < t), last = before.at(-1)?.d;
-  $('t-last').textContent = last ? `Vorige keer (${short(last)}): ${before.filter(w => w.d === last).map(setText).join(', ')}` : '';
+  const prev = before.filter(w => w.d === last);
+  $('t-last').textContent = last ? `Vorige keer (${short(last)}): ${prev.map(setText).join(', ')}` : '';
+
+  // Meegroeien: haalde je vorige keer bij alle sets het hoogste aantal herhalingen uit je plan, dan mag het zwaarder.
+  const top = parseInt(ctx.tr.reps.split('–')[1], 10);
+  const up = prev.length > 0 && prev.every(w => w.r >= top);
+  $('t-up').hidden = !up;
+  $('t-up').innerHTML = !up ? '' : `<b>Tijd om zwaarder te gaan.</b> Vorige keer haalde je bij alle sets ${top} herhalingen, het hoogste aantal uit je plan. ` +
+    (prev.some(w => w.kg > 0) ? 'Maak het vandaag iets zwaarder.' : 'Kies vandaag een moeilijkere variant, of neem iets zwaars mee, zoals een rugzak.');
 
   // Vandaag, met een knop Weghalen per set.
   const todays = state.workouts.map((w, i) => ({ ...w, i })).filter(w => w.ex === ex && w.d === t);
