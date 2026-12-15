@@ -1,37 +1,46 @@
 // Tests voor bewaren: blijft alles staan als je de pagina ververst?
-// Deze tests falen totdat OPDRACHT 1, 2 en 3 af zijn. Dat is de bedoeling:
-// rood = nog niet af, groen = het werkt.
 const { test, expect } = require('@playwright/test');
+const { metPlan, voegToe } = require('./helpers');
 
-test('je profiel blijft staan na verversen', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('navigation').getByRole('button', { name: 'Plan' }).click();
-  await page.locator('#sex').getByRole('button', { name: 'Vrouw' }).click();
-  await expect(page.locator('#calc .total')).toContainText('2.840 kcal');
+test('je plan blijft staan na verversen', async ({ page }) => {
+  await metPlan(page, { weight: 69, target: 75 });
+  await expect(page.locator('#goal1')).toHaveText('3.260');
 
   await page.reload();
 
-  await page.getByRole('navigation').getByRole('button', { name: 'Plan' }).click();
-  await expect(page.locator('#calc .total')).toContainText('2.840 kcal');
+  await expect(page.locator('#ob')).toBeHidden();
+  await expect(page.locator('#goal1')).toHaveText('3.260');
 });
 
 test('toegevoegd eten blijft staan na verversen', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: /Banaan/ }).click();
-  await expect(page.locator('#left')).toHaveText('870');   // 960 - 90
+  await metPlan(page);
+  await voegToe(page, 'Banaan', 90, 1);
+  await expect(page.locator('#left')).toHaveText('3.150');   // 3240 - 90
 
   await page.reload();
 
-  await expect(page.locator('#left')).toHaveText('870');
+  await expect(page.locator('#left')).toHaveText('3.150');
 });
 
 test('weggehaald eten komt niet terug na verversen', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: /Banaan/ }).click();
+  await metPlan(page);
+  await voegToe(page, 'Banaan', 90, 1);
   await page.getByRole('button', { name: 'Ongedaan maken' }).click();
-  await expect(page.locator('#left')).toHaveText('960');
+  await expect(page.locator('#left')).toHaveText('3.240');
 
   await page.reload();
 
-  await expect(page.locator('#left')).toHaveText('960');
+  await expect(page.locator('#left')).toHaveText('3.240');
+});
+
+test('eten van gisteren staat er vandaag niet meer', async ({ page }) => {
+  await metPlan(page);
+  await voegToe(page, 'Banaan', 90, 1);
+  // Doe alsof het bewaarde eten van gisteren is.
+  await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('kcal-app')); d.date = '2000-01-01'; localStorage.setItem('kcal-app', JSON.stringify(d)); });
+
+  await page.reload();
+
+  await expect(page.locator('#left')).toHaveText('3.240');
+  await expect(page.locator('#log')).toContainText('Nog niets gegeten');
 });

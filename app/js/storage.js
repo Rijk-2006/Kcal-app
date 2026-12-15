@@ -21,11 +21,11 @@ export function load() {
 
 // Gegevens bewaren.
 export function save(data) {
-localStorage.setItem(KEY, JSON.stringify(data));
-  // OPDRACHT 1
-  // Bewaar 'data' in localStorage onder de sleutel KEY.
-  // Je hebt twee dingen nodig:
-  //   - localStorage.setItem(sleutel, tekst)
-  //   - JSON.stringify(...)
-  // Kijk hoe load() hierboven werkt: save doet precies het omgekeerde.
+  localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+// Alles wissen (voor de knop "Gegevens wissen" op het scherm Profiel).
+// Daarna geeft load() weer null terug, en ziet de app je als nieuwe gebruiker.
+export function clear() {
+  localStorage.removeItem(KEY);
 }

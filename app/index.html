@@ -12,135 +12,470 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Opbouw">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/onboarding.css">
 </head>
-<body>
+<body class="loading">
+  <!-- ===== BEGINSCHERM (de eerste keer, of bij "Plan opnieuw maken") ===== -->
+  <!-- De knoppen en vragen worden aangestuurd door js/onboarding.js -->
+<main class="shell ob" id="ob" hidden>
+  <div class="bar" id="bar" hidden>
+    <button class="back" id="back" aria-label="Vorige vraag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="prog" aria-live="polite"><span id="prog-t">Vraag 1 van 7</span>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" style="stroke:var(--raised)" stroke-width="4"/><circle class="arc" id="prog-arc" cx="14" cy="14" r="11" fill="none" style="stroke:var(--lime)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 14 14)" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg></div>
+  </div>
+
+  <!-- 0. Welkom -->
+  <section class="step welcome on" data-step="welkom">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <circle cx="150" cy="150" r="138" fill="none" style="stroke:color-mix(in srgb, var(--text) 8%, transparent)"/>
+        <circle cx="150" cy="150" r="112" fill="none" style="stroke:var(--raised)" stroke-width="14"/>
+        <circle class="draw" cx="150" cy="150" r="112" fill="none" style="stroke:var(--lime)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 150 150)"/>
+        <g id="welcome-dots"></g>
+      </svg>
+    </div>
+    <h1>Aankomen met een plan dat bij jou past.</h1>
+    <p class="why">Een paar vragen over jou, je dag en je training. Daarna krijg je een plan dat je stap voor stap kunt volgen.</p>
+    <ul class="trust">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></span><span><b>Gebaseerd op onderzoek.</b> Elk getal heeft een bron die je kunt nalezen.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Past zich aan jou aan.</b> Na twee weken wegen vergelijkt de app je weekgemiddelden en stelt hij zo nodig je dagdoel voor.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Je gegevens blijven op je telefoon.</b> Geen account. Zoek je eten of gebruik je een barcode, dan gaat alleen dat zoekwoord of nummer naar Open Food Facts.</span></li>
+    </ul>
+    <div class="foot"><button class="cta" data-next>Maak mijn plan</button><p class="hint">Duurt ongeveer 2 minuten</p><button class="ghost" id="ob-cancel" hidden>Terug naar de app</button></div>
+  </section>
+
+  <!-- 1. Doel -->
+  <section class="step" data-step="doel">
+    <h1>Wat wil je bereiken?</h1>
+    <p class="why">Hiermee bepalen we hoe snel je aankomt en hoeveel eiwit je nodig hebt.</p>
+    <div class="body" data-single="goal">
+      <button class="opt" data-v="spier"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9h2v6H6zM16 9h2v6h-2zM8 12h8M3 10.5v3M21 10.5v3"/></svg></span><span><b>Spiermassa opbouwen</b><small>Ik train (of ga trainen) en wil sterker worden</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt" data-v="gezond"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>Gezond aankomen</b><small>Ik vind mezelf te licht en wil rustig zwaarder worden</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 1b. Reden -->
+  <section class="step" data-step="reden">
+    <h1>Waarom wil je aankomen?</h1>
+    <p class="why">Je eigen reden helpt je doorzetten. De app laat hem zien op de dagen dat het tegenzit. Kies wat voor jou geldt.</p>
+    <div class="body" data-multi="why">
+      <button class="opt small multi" data-v="sterker"><span><b>Sterker worden</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="sport"><span><b>Beter in mijn sport</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="uiterlijk"><span><b>Meer gespierd zijn</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="energie"><span><b>Fitter en energieker voelen</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="gezond"><span><b>Gezonder gewicht</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 2. Over jou -->
+  <section class="step" data-step="jij">
+    <h1>Over jou</h1>
+    <p class="why">Met deze vier gegevens schatten we hoeveel energie je lichaam in rust gebruikt.</p>
+    <div class="body">
+      <div class="row2" data-single="sex" aria-label="Geslacht voor de formule">
+        <button class="opt small" data-v="m"><span><b>Man</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="v"><span><b>Vrouw</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <p class="why" style="margin:0 2px 4px;font-size:13px">Lichamelijk geslacht, want de formule rekent daar verschillend mee.</p>
+      <div class="num"><span class="k">Leeftijd</span><div class="stepper" data-k="age" data-step="1" data-min="18" data-max="80" data-unit="jaar"><button aria-label="Jonger">−</button><output></output><button aria-label="Ouder">+</button></div></div>
+      <div class="num"><span class="k">Lengte</span><div class="stepper" data-k="height" data-step="1" data-min="140" data-max="220" data-unit="cm"><button aria-label="Korter">−</button><output></output><button aria-label="Langer">+</button></div></div>
+      <div class="num"><span class="k">Gewicht</span><div class="stepper" data-k="weight" data-step="0.1" data-min="40" data-max="160" data-unit="kg"><button aria-label="Lichter">−</button><output></output><button aria-label="Zwaarder">+</button></div></div>
+      <p class="type-hint">Tik op een getal om het zelf in te typen.</p>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 2b. Streefgewicht -->
+  <section class="step" data-step="streef">
+    <h1>Wat is je streefgewicht?</h1>
+    <p class="why">Een richtpunt, geen harde belofte. We laten zien wanneer je er ongeveer bent als je het plan volgt.</p>
+    <div class="body">
+      <div class="num"><span class="k">Streefgewicht</span><div class="stepper" data-k="target" data-step="0.1" data-min="40" data-max="200" data-unit="kg"><button aria-label="Lager">−</button><output></output><button aria-label="Hoger">+</button></div></div>
+      <div class="proj"><svg id="proj" viewBox="0 0 320 150" role="img" aria-label="Vooruitblik naar je streefgewicht"></svg><p class="proj-t" id="proj-t"></p></div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 3. Je dag -->
+  <section class="step" data-step="dag">
+    <h1>Hoe ziet een gewone dag eruit?</h1>
+    <p class="why">Buiten je training om. Wie veel loopt of zwaar werk doet, verbruikt meer.</p>
+    <div class="body" data-single="work">
+      <button class="opt" data-v="zit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span><b>Vooral zitten</b><small>School, studie of kantoor</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt" data-v="sta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 8v6l-3 6M12 14l3 6M8 11h8"/></svg></span><span><b>Veel staan en lopen</b><small>Winkel, horeca, veel fietsen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt" data-v="zwaar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18h16M6 18V9l6-4 6 4v9M10 18v-5h4v5"/></svg></span><span><b>Zwaar lichamelijk werk</b><small>Bouw, bezorgen, magazijn</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 4. Training -->
+  <section class="step" data-step="training">
+    <h1>Hoe train je?</h1>
+    <p class="why">Spier groeit door krachttraining. Hoe langer je traint, hoe rustiger je het beste kunt aankomen.</p>
+    <div class="body">
+      <p class="label">Krachttraining per week</p>
+      <div class="row2" data-single="sessions" data-own="0,14,keer">
+        <button class="opt small" data-v="0"><span><b>Niet</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="1"><span><b>1 tot 2 keer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="3"><span><b>3 tot 4 keer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="5"><span><b>5 keer of meer</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <p class="label">Hoe lang train je al?</p>
+      <div class="body" style="margin:0" data-single="exp">
+        <button class="opt" data-v="start"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span><b>Korter dan 1 jaar</b><small>Of ik begin net</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="mid"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17l5-5 4 4 5-8"/></svg></span><span><b>1 tot 3 jaar</b><small>Ik train al een tijd vast</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="pro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></span><span><b>Langer dan 3 jaar</b><small>Ik ben ervaren</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="terug"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></span><span><b>Ik begin opnieuw</b><small>Ik heb eerder getraind en ben gestopt</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 4b. Jouw training -->
+  <section class="step" data-step="trainplan">
+    <h1>Jouw training</h1>
+    <p class="why">Het beste schema is het schema dat je volhoudt. Daarom maken we het passend bij jouw week en jouw plek.</p>
+    <div class="body">
+      <p class="label">Hoeveel dagen per week kun je trainen?</p>
+      <div class="row2" data-single="days" data-own="1,7,dagen" style="grid-template-columns:repeat(4,1fr)"><button class="opt small" data-v="2"><span><b>2</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="3"><span><b>3</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="4"><span><b>4</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="5"><span><b>5</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      <p class="label">Waar train je?</p>
+      <div class="body" style="margin:0" data-single="place">
+        <button class="opt" data-v="gym"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9h2v6H6zM16 9h2v6h-2zM8 12h8M3 10.5v3M21 10.5v3"/></svg></span><span><b>In de sportschool</b><small>Met machines en gewichten</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="thuisgewicht"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-6 8 6M6 10v9h12v-9M9 15h6"/></svg></span><span><b>Thuis, met halters of elastieken</b><small>Een paar spullen in huis</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="thuis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 8v5l-3 7M12 13l3 7M7 11h10"/></svg></span><span><b>Thuis, zonder spullen</b><small>Alleen je eigen lichaam</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <p class="label">Hoeveel tijd heb je per training?</p>
+      <div class="row2 row3" data-single="time" data-own="10,180,min" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="30"><span><b>30 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="45"><span><b>45 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="60"><span><b>60 min</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      <p class="label">Heb je pijn of een blessure als je beweegt?</p>
+      <div class="row2" data-single="pain"><button class="opt small" data-v="nee"><span><b>Nee</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="ja"><span><b>Ja</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      <div class="notice" id="pain-note" hidden><b>Laat het eerst checken</b>Een fysiotherapeut kan zeggen welke oefeningen veilig zijn. Je schema gebruikt rustige oefeningen; stop altijd als iets pijn doet.</div>
+      <p class="label">Heb je al een eigen schema?</p>
+      <div class="body" style="margin:0" data-single="own">
+        <button class="opt" data-v="nee"><span><b>Nee, maak er een voor mij</b><small>De app kiest oefeningen die bij je passen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="ppl"><span><b>Push / pull / legs</b><small>Duwen, trekken en benen op aparte dagen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="ul"><span><b>Upper / lower</b><small>Om en om boven- en onderlichaam</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="fb"><span><b>Full body</b><small>Elke training je hele lichaam</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt" data-v="zelf"><span><b>Zelf samenstellen</b><small>Kies per dag je oefeningen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <div id="own-days" hidden></div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 5. Ritme -->
+  <section class="step" data-step="ritme">
+    <h1>Wat is je ritme?</h1>
+    <p class="why">We verdelen je eten over de tijd dat je wakker bent. De tijden zijn een richtlijn, geen vast rooster.</p>
+    <div class="body">
+      <div class="num"><span class="k">Ik sta op om</span><div class="stepper" data-k="wake" data-step="0.25" data-min="4" data-max="12" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
+      <div class="num"><span class="k">Ik ga slapen om</span><div class="stepper" data-k="sleep" data-step="0.25" data-min="20" data-max="26" data-unit="time"><button aria-label="Eerder">−</button><output></output><button aria-label="Later">+</button></div></div>
+      <p class="label">Hoe vaak eet je op een gewone dag?</p>
+      <p class="why" style="margin:-2px 2px 6px;font-size:13px">Tel ook tussendoortjes en shakes mee. Een schatting is goed.</p>
+      <div class="num"><span class="k">Keer per dag</span><div class="stepper" data-k="meals" data-step="1" data-min="1" data-max="10" data-unit="keer"><button aria-label="Minder">−</button><output></output><button aria-label="Meer">+</button></div></div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 5b. Leefstijl -->
+  <section class="step" data-step="leefstijl">
+    <h1>Nog een paar dingen over jou</h1>
+    <p class="why">Deze antwoorden veranderen je plan echt: hoeveel je eet, hoe je het eet en welke oefeningen je krijgt.</p>
+    <div class="body">
+      <p class="label">Hoe makkelijk is het voor jou om veel te eten?</p>
+      <div class="body" style="margin:0" data-single="appetite">
+        <button class="opt small" data-v="makkelijk"><span><b>Makkelijk</b><small>Ik heb bijna altijd trek</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="gaatwel"><span><b>Gaat wel</b><small>Soms moet ik moeite doen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small" data-v="lastig"><span><b>Lastig</b><small>Ik zit snel vol of vergeet te eten</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <p class="label">Doe je naast krachttraining nog een andere sport?</p>
+      <p class="why" style="margin:-2px 2px 6px;font-size:13px">Zoals voetbal, hardlopen, fietsen of zwemmen.</p>
+      <div class="row2 row3" data-single="sport" data-own="0,14,keer" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="0"><span><b>Nee</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="1"><span><b>1–2 keer per week</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="3"><span><b>3 keer of vaker</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      <div id="pref-wrap">
+        <p class="label">Wat train je het liefst?</p>
+        <div class="row2 row3" data-single="pref" style="grid-template-columns:repeat(3,1fr)"><button class="opt small" data-v="machine"><span><b>Machines</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="vrij"><span><b>Vrije gewichten</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button><button class="opt small" data-v="any"><span><b>Maakt niet uit</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button></div>
+      </div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 6. Eetwensen -->
+  <section class="step" data-step="wensen">
+    <h1>Wat eet je niet?</h1>
+    <p class="why">Zo krijg je alleen eetideeën die bij je passen. Kies alles wat geldt.</p>
+    <div class="body" data-multi="diet" data-none="geen">
+      <div class="row2">
+        <button class="opt small multi" data-v="vega"><span><b>Vegetarisch</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="vegan"><span><b>Veganistisch</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="lactose"><span><b>Geen lactose</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="gluten"><span><b>Geen gluten</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="noten"><span><b>Geen noten</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+        <button class="opt small multi" data-v="vis"><span><b>Geen vis</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      </div>
+      <button class="opt small multi" data-v="geen"><span><b>Ik eet alles</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Volgende</button></div>
+  </section>
+
+  <!-- 7. Veiligheid -->
+  <section class="step" data-step="check">
+    <h1>Nog even checken</h1>
+    <p class="why">Geldt een van deze dingen voor jou? Dan is een plan op maat van een professional beter dan een app.</p>
+    <div class="body" data-multi="safety" data-none="geen">
+      <button class="opt multi" data-v="zwanger"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6" r="2.5"/><path d="M12 9c-3 0-4 3-4 6h8c0-3-1-6-4-6zM10 15v5M14 15v5"/></svg></span><span><b>Zwanger of borstvoeding</b><small>Je energiebehoefte is dan anders</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt multi" data-v="eetstoornis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>Een eetstoornis, nu of vroeger</b><small>Kcal tellen kan dan meer kwaad dan goed doen</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt multi" data-v="medisch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M12 10v6M9 13h6"/></svg></span><span><b>Een ziekte of medicijnen</b><small>Die invloed hebben op je gewicht of eetlust</small></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <button class="opt small multi" data-v="geen"><span><b>Geen van deze</b></span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5l3 3 6-7"/></svg></span></button>
+      <div class="notice" id="notice" hidden>
+        <b>Overleg eerst met je huisarts of een diëtist</b>
+        <span id="notice-t">Zij kunnen een plan maken dat rekening houdt met jouw situatie. Je kunt de app daarna gewoon gebruiken.</span>
+      </div>
+    </div>
+    <div class="foot"><button class="cta" data-next disabled>Maak mijn plan</button></div>
+  </section>
+
+  <!-- 8. Plan -->
+  <section class="step reveal" data-step="plan">
+    <h1 style="font-size:26px">Jouw plan</h1>
+    <div class="pv" id="ob-plan"></div>
+    <div class="foot"><button class="cta" id="start">Start mijn eerste dag</button></div>
+  </section>
+</main>
+
+<!-- De opbouw van "Jouw plan". js/planview.js vult hem in, op het beginscherm en op het tabblad Plan. -->
+<template id="tpl-plan">
+  <div class="dial"><svg class="plan-dial" viewBox="0 0 340 340" role="img" aria-label="Je eetmomenten over de dag"></svg>
+    <div class="center"><div class="big p-kcal">0</div><div class="lbl">kcal per dag</div></div></div>
+  <p class="reason"></p>
+  <div class="top3"></div>
+  <div class="cards">
+    <div class="fact you" open-state="0"></div>
+    <div class="fact tp" open-state="0"></div>
+    <div class="facts"></div>
+    <div class="fact day" open-state="0"></div>
+    <div class="promise">
+      <h2>Zo werkt je plan</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span><b>Een dag afwijken is niet erg.</b> Te veel of te weinig gegeten? De app oordeelt niet en rekent gewoon verder.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span><b>Bijsturen op je echte gewicht.</b> Formules zijn een schatting en ieder lichaam is anders. Weeg je op Voortgang; na twee weken kijkt de app naar je weekgemiddelde, niet naar één dag.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Je ziet altijd waarom.</b> Achter elk getal zit uitleg en een bron.</span></li>
+      </ul>
+    </div>
+    </div>
+  <details class="sources"><summary class="src-sum">Bronnen</summary><ol class="src-list"></ol></details>
+</template>
+
 <div class="phone" id="phone">
 
   <!-- ===== VANDAAG ===== -->
   <section class="screen active" id="s-vandaag" aria-label="Vandaag">
     <header class="top">
-      <div><h1>Vandaag</h1><p>Maandag 14 december</p></div>
-      <button class="avatar" aria-label="Profiel">R</button>
+      <div><h1>Vandaag</h1><p id="today-date"></p></div>
+      <button class="avatar" data-go="profiel" aria-label="Profiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button>
     </header>
 
     <div class="hero">
       <div class="dial-wrap">
         <svg id="dial" viewBox="0 0 340 340" role="img" aria-label="Je dag: eetmomenten en hoeveel je nog moet eten"></svg>
         <div class="dial-center">
-          <div class="big" id="left">960</div>
+          <div class="big" id="left">0</div>
           <div class="lbl">kcal nog te eten</div>
-          <div class="of"><span id="eaten">2.140</span> van <span id="goal1">3.100</span></div>
+          <div class="of"><span id="eaten">0</span> van <span id="goal1">0</span></div>
         </div>
       </div>
+      <button class="why-link" data-go="plan">Waarom dit dagdoel?</button>
     </div>
 
     <div class="macro-line" id="macros"></div>
 
     <div class="card">
       <div class="next">
-        <div class="time" id="next-time">18:30</div>
-        <div class="what"><b id="next-name">Avondeten</b><span id="next-hint">Mik op ± 900 kcal en 40 g eiwit</span></div>
+        <div class="time" id="next-time"></div>
+        <div class="what"><b id="next-name"></b><span id="next-hint"></span></div>
       </div>
       <div class="chips" id="chips"></div>
     </div>
 
     <div class="card">
-      <div class="row" style="margin-bottom:4px"><span class="h">Gegeten</span><span class="muted" id="log-count">4 momenten</span></div>
+      <div class="row" style="margin-bottom:4px"><span class="h">Gegeten</span><span class="muted" id="log-count"></span></div>
       <ul class="log" id="log"></ul>
+    </div>
+    <div class="card">
+      <div class="row"><span class="h">Training</span><span class="muted" id="t-plan-today"></span></div>
+      <button class="btn block" data-go="training" style="margin-top:12px">Training bijhouden</button>
     </div>
   </section>
 
-  <!-- ===== SCAN ===== -->
-  <section class="screen" id="s-scan" aria-label="Eten scannen">
+  <!-- ===== ZOEKEN EN BARCODE ===== -->
+  <!-- js/food.js laat dit scherm werken. -->
+  <section class="screen" id="s-zoek" aria-label="Eten zoeken">
     <div class="scan-top">
       <button class="icon-btn" data-go="vandaag" aria-label="Terug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h1 style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Eten toevoegen</h1>
+      <h1 id="z-title" style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Eten zoeken</h1>
     </div>
-    <div class="seg" role="group" aria-label="Manier van toevoegen">
-      <button aria-pressed="true">Foto</button>
-      <button aria-pressed="false">Barcode</button>
-      <button aria-pressed="false">Zoeken</button>
+    <form class="form" id="z-form" novalidate>
+      <label>Zoek een product<input id="z-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Bijvoorbeeld: volle kwark"></label>
+      <button class="btn primary block" type="submit">Zoek</button>
+    </form>
+    <div id="z-bar" hidden>
+      <button class="btn primary block" id="z-cam" type="button">Maak een foto van de barcode</button>
+      <input type="file" id="z-photo" accept="image/*" capture="environment" hidden>
+      <form class="form" id="z-code-form" novalidate>
+        <label>Barcodenummer<input id="z-code" inputmode="numeric" enterkeyhint="search" autocomplete="off" placeholder="De cijfers onder de streepjes"></label>
+        <button class="btn block" type="submit">Zoek nummer</button>
+      </form>
     </div>
-
-    <div class="photo" id="photo">
-      <div class="empty" id="photo-empty">
-        <b>Maak een foto van je bord</b>
-        <span class="muted">De app herkent wat erop ligt en schat de portie.</span>
+    <p class="note" id="z-msg" role="status"></p>
+    <ul class="log results" id="z-results"></ul>
+    <div class="card" id="z-pick" hidden style="margin-top:12px">
+      <div class="h" id="z-pick-name"></div>
+      <p class="muted" id="z-pick-per"></p>
+      <div class="form">
+        <label>Hoeveel gram?<input id="z-g" inputmode="decimal" enterkeyhint="done"></label>
+        <p class="h" id="z-sum"></p>
+        <button class="btn primary block" id="z-add" type="button">Toevoegen</button>
       </div>
+      <p class="note">Gegevens van Open Food Facts, ingevuld door gebruikers (licentie ODbL). Klopt iets niet met het etiket? Pas het daarna aan in je lijst.</p>
     </div>
-    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
-    <div class="btn-row" id="photo-btns">
-      <button class="btn primary" id="take">Foto maken</button>
-      <button class="btn" id="demo">Voorbeeld</button>
-    </div>
-
-    <div id="result" hidden>
-      <div class="card" style="margin-top:12px">
-        <div class="total-line"><span class="h">Op je bord</span><b id="scan-total">663</b></div>
-        <ul class="items" id="items"></ul>
-        <p class="note">Een foto geeft een schatting. Schuif de portie bij als het niet klopt; dat maakt het meeste verschil.</p>
-      </div>
-      <button class="btn primary block" id="add-scan">Toevoegen aan avondeten</button>
-    </div>
+    <p class="note">Zoeken en barcodes gaan via internet naar Open Food Facts. Alleen je zoekwoord of het barcodenummer, niets anders. Zonder internet kun je eten zelf invoeren.</p>
   </section>
 
   <!-- ===== VOORTGANG ===== -->
+  <!-- js/progress.js vult dit scherm. -->
   <section class="screen" id="s-voortgang" aria-label="Voortgang">
-    <header class="top"><div><h1>Voortgang</h1><p>Laatste 4 weken</p></div></header>
+    <header class="top"><div><h1>Voortgang</h1><p>Je gewicht over de weken</p></div></header>
 
     <div class="card">
-      <div class="row"><span class="muted">Gemiddelde deze week</span><span class="muted">Doel 75,0 kg</span></div>
-      <div class="wbig" style="margin-top:6px">68,4<small>kg</small></div>
-      <svg class="chart" id="chart" viewBox="0 0 400 150" preserveAspectRatio="none" role="img" aria-label="Gewicht per dag en weekgemiddelde"></svg>
-      <div class="stats">
-        <div><b>+0,6 kg</b><span>in 4 weken</span></div>
-        <div><b>+0,15</b><span>kg per week</span></div>
-        <div><b>± 26</b><span>weken te gaan</span></div>
+      <form class="form" id="w-form" novalidate style="margin-top:0">
+        <label>Gewicht vandaag in kg<input id="w-kg" inputmode="decimal" enterkeyhint="done" placeholder="Bijvoorbeeld 68,4"></label>
+        <p class="err" id="w-err" hidden></p>
+        <button class="btn primary block" id="w-save" type="submit" disabled>Bewaar gewicht</button>
+      </form>
+    </div>
+
+    <div class="card empty-state" id="w-empty">
+      <div class="h">Nog geen metingen</div>
+      <p class="muted">Vul hierboven je gewicht in. Na twee weken vergelijkt de app je weekgemiddelden en stelt hij zo nodig je dagdoel bij.</p>
+    </div>
+
+    <div class="card adjust" id="w-adjust" hidden>
+      <div class="h">Voorstel: je plan bijstellen</div>
+      <p class="muted" id="w-adjust-t"></p>
+      <div class="btn-row"><button class="btn primary" id="w-yes">Akkoord</button><button class="btn" id="w-no">Zo laten</button></div>
+    </div>
+
+    <div class="card" id="w-stats" hidden>
+      <div class="row"><span class="muted">Gemiddelde laatste 7 dagen</span></div>
+      <div class="wbig" id="w-avg" style="margin-top:6px"></div>
+      <svg class="chart" id="w-chart" viewBox="0 0 400 150" role="img" aria-label="Je gewicht per weging en het gemiddelde van 7 dagen"></svg>
+      <p class="note" id="w-status"></p>
+      <details class="why-d"><summary>Waarom?</summary><p class="note" id="w-why"></p></details>
+    </div>
+
+    <div class="card">
+      <div class="h">Mijlpalen</div>
+      <div class="stats" style="grid-template-columns:1fr 1fr">
+        <div><b id="rw-total">0</b><span>dagen bijgehouden</span></div>
+        <div><b id="rw-streak">0</b><span>dagen op rij</span></div>
       </div>
+      <ul class="rw" id="rw-list"></ul>
+      <details class="why-d"><summary>Waarom?</summary><p class="note" id="rw-why"></p></details>
     </div>
 
-    <div class="card adjust">
-      <div class="h">Je plan is bijgesteld</div>
-      <p class="muted">Je kwam de laatste 2 weken langzamer aan dan gepland (0,15 in plaats van 0,40 kg per week). Je dagdoel gaat daarom 150 kcal omhoog.</p>
-      <div class="btn-row"><button class="btn primary">Akkoord</button><button class="btn">Zo laten</button></div>
-    </div>
-
-    <div class="card">
-      <div class="row"><span class="h">Dagdoel gehaald</span><span class="muted">12 dagen op rij</span></div>
-      <div class="heat" id="heat"></div>
+    <div class="card" id="w-list-card" hidden>
+      <div class="h">Metingen</div>
+      <ul class="wlist" id="w-list"></ul>
     </div>
   </section>
 
   <!-- ===== PLAN ===== -->
   <section class="screen" id="s-plan" aria-label="Plan">
-    <header class="top"><div><h1>Jouw plan</h1><p>Vul je eigen gegevens in</p></div></header>
+    <header class="top"><div><h1>Jouw plan</h1><p>Uit je antwoorden op het beginscherm</p></div></header>
+    <div class="pv" id="plan-view"></div>
+    <button class="btn block" data-go="profiel" style="margin-top:14px">Antwoorden bekijken of aanpassen</button>
+    <button class="btn block" data-go="bronnen" style="margin-top:10px">Alle bronnen</button>
+  </section>
+
+  <!-- ===== TRAINING (logboek) ===== -->
+  <section class="screen" id="s-training" aria-label="Training">
+    <header class="top"><div><h1>Training</h1><p>Je sets per oefening</p></div></header>
 
     <div class="card">
-      <div class="field"><label>Geslacht</label>
-        <div class="mini-seg" id="sex"><button aria-pressed="true" data-v="m">Man</button><button aria-pressed="false" data-v="v">Vrouw</button></div></div>
-      <div class="field"><label>Leeftijd</label><div class="stepper" data-k="age" data-step="1"><button aria-label="Minder">−</button><output></output><button aria-label="Meer">+</button></div></div>
-      <div class="field"><label>Lengte</label><div class="stepper" data-k="height" data-step="1"><button aria-label="Minder">−</button><output></output><button aria-label="Meer">+</button></div></div>
-      <div class="field"><label>Gewicht</label><div class="stepper" data-k="weight" data-step="0.1"><button aria-label="Minder">−</button><output></output><button aria-label="Meer">+</button></div></div>
-      <div class="field" style="display:block"><label>Hoe actief ben je?</label>
-        <div class="seg" id="act" style="margin:10px 0 0">
-          <button aria-pressed="false" data-v="1.2">Zit veel</button>
-          <button aria-pressed="false" data-v="1.375">Licht</button>
-          <button aria-pressed="true" data-v="1.55">Sport 3x</button>
-          <button aria-pressed="false" data-v="1.725">Sport 5x+</button>
-        </div></div>
+      <form class="form" id="t-form" novalidate style="margin-top:0">
+        <label>Oefening<select id="t-ex"></select></label>
+        <p class="note" id="t-skip" hidden></p>
+        <p class="note" id="t-last"></p>
+        <p class="note" id="t-up" hidden></p>
+        <div class="form2">
+          <label>Herhalingen<input id="t-reps" inputmode="numeric" enterkeyhint="next" placeholder="Bijvoorbeeld 10"></label>
+          <label>Gewicht in kg<input id="t-kg" inputmode="decimal" enterkeyhint="done" placeholder="0 = eigen gewicht"></label>
+        </div>
+        <p class="err" id="t-err" hidden></p>
+        <button class="btn primary block" type="submit">Set toevoegen</button>
+      </form>
+    </div>
+
+    <div class="card empty-state" id="t-empty">
+      <div class="h">Nog geen sets voor deze oefening</div>
+      <p class="muted">Voeg je eerste set toe: kies een oefening, vul je herhalingen en gewicht in en tik op Set toevoegen.</p>
+    </div>
+
+    <div class="card" id="t-card" hidden>
+      <div class="h">Vandaag</div>
+      <ul class="wlist" id="t-today"></ul>
+      <div class="row" style="margin-top:14px"><span class="muted">Zwaarste set per dag</span></div>
+      <svg class="chart" id="t-chart" viewBox="0 0 400 150" role="img" aria-label="Je zwaarste set per dag voor deze oefening"></svg>
+      <details class="why-d"><summary>Waarom?</summary><p class="note" id="t-why"></p></details>
+    </div>
+    <button class="btn block" data-go="vandaag">Terug naar Vandaag</button>
+  </section>
+
+  <!-- ===== BRONNEN ===== -->
+  <section class="screen" id="s-bronnen" aria-label="Bronnen">
+    <header class="top"><div><h1>Bronnen</h1><p>Waar elk getal en elk advies in de app vandaan komt</p></div></header>
+    <div id="sources"></div>
+    <button class="btn block" data-go="profiel">Terug naar Profiel</button>
+  </section>
+
+  <!-- ===== PROFIEL ===== -->
+  <section class="screen" id="s-profiel" aria-label="Profiel">
+    <header class="top"><div><h1>Profiel</h1><p>Je antwoorden, je plan en de app</p></div></header>
+
+    <div class="card">
+      <div class="row"><span class="h">Je plan</span><button class="link" data-go="plan">Hele plan</button></div>
+      <dl class="kv" id="pf-plan"></dl>
     </div>
 
     <div class="card">
-      <div class="pace-row"><span>Aankomen per week</span><b id="pace-v">0,40 kg</b></div>
-      <input type="range" id="pace" min="0.1" max="0.5" step="0.05" value="0.4" aria-label="Tempo in kilo per week">
-      <p class="note" style="margin-top:2px">Rustig aankomen (0,25 tot 0,5 kg per week) geeft meer spier en minder vet.</p>
+      <div class="h">Je antwoorden</div>
+      <dl class="kv" id="pf-answers"></dl>
+      <button class="btn block" id="replan" style="margin-top:12px">Plan opnieuw maken</button>
+      <p class="note">Je oude antwoorden staan al ingevuld. Pas aan wat veranderd is, bijvoorbeeld je gewicht.</p>
     </div>
 
-    <div class="card calc" id="calc"></div>
+    <div class="card">
+      <div class="h">Bronnen</div>
+      <p class="note" style="margin-top:4px">Elk getal in de app komt uit onderzoek, een richtlijn of een officiële database.</p>
+      <button class="btn block" data-go="bronnen" style="margin-top:12px">Alle bronnen</button>
+    </div>
+
+    <div class="card">
+      <div class="h">Kleur</div>
+      <div class="themes" id="themes" role="group" aria-label="Kleurenthema"></div>
+    </div>
+
+    <div class="card">
+      <div class="h">Je gegevens</div>
+      <p class="note" style="margin-top:4px">Alles staat alleen op deze telefoon. Alleen als je eten zoekt of een barcode gebruikt, gaat dat zoekwoord of nummer naar Open Food Facts.</p>
+      <button class="btn block" id="wipe" style="margin-top:12px">Gegevens wissen</button>
+      <div class="confirm" id="wipe-confirm" hidden>
+        <b>Weet je het zeker?</b>
+        <p>Je antwoorden, je plan en wat je vandaag hebt gegeten worden gewist. Dit kun je niet ongedaan maken. Daarna begin je opnieuw bij het beginscherm.</p>
+        <div class="btn-row"><button class="btn" id="wipe-yes">Ja, wis alles</button><button class="btn" id="wipe-no">Annuleren</button></div>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -157,10 +492,29 @@
   <div class="grab"></div>
   <div class="h">Wat heb je gegeten?</div>
   <div class="opts">
-    <button class="opt main" data-scan="foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><b>Foto maken</b><span>De app schat de kcal</span></div></button>
-    <button class="opt" data-scan="barcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></svg><b>Barcode</b><span>Precies, voor verpakt eten</span></button>
-    <button class="opt" data-scan="zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Zoeken</b><span>Nederlandse productenlijst</span></button>
+    <button class="opt main" id="add-own"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><div><b>Zelf invoeren</b><span>Naam, kcal en eiwit, bijvoorbeeld van het etiket</span></div></button>
+    <button class="opt" id="add-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Zoeken</b><span>Producten uit Open Food Facts</span></button>
+    <button class="opt" id="add-barcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></svg><b>Barcode</b><span>Foto of nummer van de verpakking</span></button>
   </div>
+  <p class="note">Zoeken en barcodes gaan via internet naar Open Food Facts. Alleen je zoekwoord of het barcodenummer, niets anders.</p>
+</div>
+
+<!-- Zelf eten invoeren of aanpassen. js/main.js vult en leest dit formulier. -->
+<div class="sheet" id="food" role="dialog" aria-labelledby="food-h">
+  <div class="grab"></div>
+  <div class="h" id="food-h">Zelf invoeren</div>
+  <form class="form" id="food-form" novalidate>
+    <label>Wat at je?<input id="f-what" autocomplete="off" enterkeyhint="next" placeholder="Bijvoorbeeld: boterham met kaas"></label>
+    <div class="form2">
+      <label>Kcal<input id="f-kcal" inputmode="numeric" enterkeyhint="next" placeholder="0"></label>
+      <label>Eiwit in gram<input id="f-p" inputmode="decimal" enterkeyhint="next" placeholder="0"></label>
+    </div>
+    <label>Hoe laat?<input id="f-time" type="time"></label>
+    <p class="err" id="f-err" hidden></p>
+    <p class="note">Weet je het eiwit niet? Laat het leeg. Kcal en eiwit staan op het etiket, per portie of per 100 gram.</p>
+    <button class="btn primary block" id="f-save" type="submit">Bewaar</button>
+    <div class="btn-row" id="f-edit" hidden><button class="btn" type="button" id="f-del">Weghalen</button><button class="btn" type="button" id="f-cancel">Annuleren</button></div>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status"><span id="toast-text"></span><button id="undo">Ongedaan maken</button></div>

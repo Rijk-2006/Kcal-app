@@ -7,7 +7,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 
 const dir = path.join(__dirname, 'app');
 const port = +process.argv[2] || 5180;
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 
 http.createServer((req, res) => {
   let file = path.join(dir, decodeURIComponent(req.url.split('?')[0]));
