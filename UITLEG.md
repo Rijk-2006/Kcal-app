@@ -269,3 +269,24 @@ Er is ook een betere manier, en die zit al in de app: na twee weken vergelijkt h
 **Oefening.** Nu komt een oefening onderaan bij 2 van de laatste 3 keer. Maak er 3 van de laatste 4 keer van. Welke twee getallen in `skipped()` moet je aanpassen? Draai daarna `tests/meegroeien.spec.js`. Slaagt de test nog? Waarom wel of niet?
 
 ---
+
+## Stappenplan 10. Verwachte spiergroei: overgeslagen
+**Wat er gebeurde.** Niet gebouwd. Er is geen nieuwe code. De regel was: alleen bouwen met een stevige bron voor de bandbreedte.
+
+**Wat ik vond.** De beste bron is een meta-analyse: Benito e.a. (2020), *A Systematic Review with Meta-Analysis of the Effect of Resistance Training on Whole-Body Muscle Growth in Healthy Adult Males*, Int J Environ Res Public Health 17(4):1285 (PMC7068252). In 111 studies met 1.927 gezonde mannen gaf krachttraining gemiddeld **1,53 kg** meer spiermassa (95%-betrouwbaarheidsinterval 1,30 tot 1,76 kg).
+
+**Waarom dat niet genoeg is:**
+1. Het interval van 1,30 tot 1,76 kg zegt hoe zeker we zijn van het **gemiddelde**. Het zegt niet hoeveel **jij** groeit. Tussen mensen zit veel meer verschil.
+2. De studies duurden verschillend lang, en de duur verklaarde het verschil niet. Je kunt er dus geen "zoveel kilo per maand" van maken.
+3. Er deden alleen mannen mee. De app is ook voor vrouwen.
+4. Een deel van de "vetvrije massa" is water en opgeslagen koolhydraten, geen spier.
+
+Een getal als "over 3 maanden 1,3 tot 1,8 kg spier" zou dus zekerder klinken dan het is. Dat is precies wat de afspraken verbieden.
+
+**Wat de app wel doet.** Je ziet of je sterker wordt in de grafiek per oefening (stap 7) en of je aankomt in de gewichtsgrafiek (stap 3). Dat is wat er echt met jou gebeurt.
+
+**Open vraag voor jou (Rijk).** Vind je een bron die een bandbreedte per persoon en per tijd geeft (liefst een review of meta-analyse, met mannen en vrouwen)? Dan kan deze stap alsnog.
+
+**Oefening.** Zoek zelf de samenvatting van Benito e.a. (2020) op via PMC7068252. Wat zeggen ze over het aantal sets per training? Klopt dat met het advies van rond 10 sets per spiergroep per week uit je plan?
+
+---
