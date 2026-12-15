@@ -67,7 +67,7 @@
 - Stappenplan 8: overgeslagen met uitleg (UITLEG.md). Compendium 2024: 02054 = 3,5 MET, 02050 = 6,0 MET → ~55-110 kcal/dag; plan() telt +0,2 PAL ≈ 340 kcal/dag. Open vraag voor Rijk in de PR.
 - Stappenplan af: 9 (in het logboek: `t-up` voorstel zwaarder als vorige keer alle sets ≥ bovenkant herhalingen; `skipped()` → vaak overgeslagen onderaan + `t-skip`). Geen percentage: ACSM 2009 niet zelf kunnen lezen (PubMed blokkeert).
 - Stappenplan 10: overgeslagen. Benito 2020 (PMC7068252): +1,53 kg [1,30-1,76] = BI van het gemiddelde, alleen mannen, duur verklaart niets → geen bandbreedte per persoon. Open vraag.
-- Volgende: eindbeschrijving van de PR (alle stappen gedaan).
+- Klaar: hele stappenplan gedaan, PR #2 heeft de eindbeschrijving (open vragen, testresultaat, lessen, Voor Obsidian). Volgende sessie: wacht op Rijks antwoord op de open vragen.
 - Tests: 84 geslaagd, 0 overgeslagen.
 
 ## Lessen
