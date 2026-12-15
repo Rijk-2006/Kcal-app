@@ -184,6 +184,13 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .why-d summary { cursor: pointer; color: var(--soft); font-size: 13px; margin-top: 10px; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
 .why-d a { color: var(--soft); }
 
+/* mijlpalen: gehaald = volle tekst, nog niet = gedimd. Geen extra kleuren. */
+.rw { list-style: none; padding: 0; margin-top: 10px; }
+.rw li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
+.rw li:first-child { border-top: 0; }
+.rw li.earned { color: var(--text); }
+.rw li.earned span { color: var(--muted); font-size: 13px; }
+
 /* ---------- Profiel ---------- */
 /* Een lijstje "naam: waarde" (dl = definition list). */
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 0; margin-top: 8px; font-size: 14px; }

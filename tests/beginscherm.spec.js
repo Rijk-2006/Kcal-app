@@ -167,7 +167,7 @@ test('na "Start mijn eerste dag" zie je Vandaag met je dagdoel, ook na verversen
 
   // Bewaard onder dezelfde sleutel, met de oude onderdelen en de nieuwe (answers en plan).
   const bewaard = await page.evaluate(() => JSON.parse(localStorage.getItem('kcal-app')));
-  expect(Object.keys(bewaard).sort()).toEqual(['answers', 'checked', 'date', 'meals', 'plan', 'planned', 'profile', 'recent', 'surplus', 'weights']);
+  expect(Object.keys(bewaard).sort()).toEqual(['answers', 'checked', 'date', 'earned', 'logged', 'meals', 'plan', 'planned', 'profile', 'recent', 'surplus', 'weights']);
   expect(bewaard.plan.kcal).toBe(3240);
   expect(bewaard.meals).toEqual([]);
 

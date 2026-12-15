@@ -50,5 +50,5 @@ test('Voortgang is eerlijk leeg zonder metingen', async ({ page }) => {
   await page.getByRole('navigation').getByRole('button', { name: 'Voortgang' }).click();
   const scherm = page.locator('#s-voortgang');
   await expect(scherm).toContainText('Nog geen metingen');
-  for (const nep of ['68,4', 'dagen op rij', 'Je plan is bijgesteld', 'weken te gaan']) await expect(scherm).not.toContainText(nep);
+  for (const nep of ['68,4', '12 dagen op rij', 'Je plan is bijgesteld', 'weken te gaan']) await expect(scherm).not.toContainText(nep);
 });

@@ -125,3 +125,25 @@ Bij elke oefening hoort een test. Doe de oefening, draai `npm test` en kijk of a
 - Een functie meegeven (`onChange`): `progress.js` weet niet hoe de app bewaart; `main.js` geeft een functie mee die dat doet.
 
 **Oefening.** In `weekly()` moet je minstens 2 keer per week wegen. Maak daar 3 van. Welke test in `tests/gewicht.spec.js` blijft groen en waarom? (Tip: hoe vaak weegt de test per week?)
+
+---
+
+## Stappenplan 4. Beloningen: mijlpalen en reeksen
+**Wat het doet.** Op Voortgang staat een kaart "Mijlpalen":
+- **Dagen bijgehouden**: op hoeveel dagen je eten of je gewicht invulde. Dit getal gaat nooit omlaag.
+- **Dagen op rij**: je reeks. Heb je vandaag nog niets ingevuld, dan telt hij tot en met gisteren. Een dag overslaan geeft geen melding.
+- **Mijlpalen**: eerste dag, 7 en 30 dagen bijgehouden, 7 dagen op rij, twee weken gewogen, 1 kg aangekomen, halverwege, streefgewicht. Een mijlpaal die je haalt, houd je.
+- Haal je een mijlpaal, dan zie je dat kort in de melding onderin.
+
+**Waarom zo rustig?** Mazeas e.a. (2022) bundelden 16 studies: spelelementen laten mensen iets meer bewegen (klein tot middelgroot effect). Na afloop is het effect kleiner. Het onderzoek gaat over bewegen, niet over eten bijhouden. Daarom: geen straf, geen pushmeldingen en geen "reeks verbroken". Voor wie gevoelig is voor eetproblemen kan druk rond eten juist slecht uitpakken; ook daarom geen druk.
+
+**Bestanden.** `app/js/rewards.js` (nieuw: `MILESTONES`, `rewards()`), `app/js/main.js` (`markLogged`, `showRewards`), test: `tests/beloningen.spec.js`.
+
+**Bewaren.** Erbij gekomen: `logged` (dagen) en `earned` (mijlpalen met datum). Oudere gegevens zonder `logged` laden gewoon: dan tellen je wegingen als bijgehouden dagen.
+
+**JavaScript.**
+- `new Set([...])`: een lijst zonder dubbele waarden. Twee keer dezelfde dag telt één keer.
+- `while (nums.has(d)) { streak++; d--; }`: tel terug zolang de vorige dag er ook in zit.
+- `?.` en `??`: `ws[0]?.kg ?? Infinity` betekent "het gewicht van de eerste meting, of (als die er niet is) oneindig".
+
+**Oefening.** Voeg een mijlpaal toe: "14 dagen bijgehouden". Je hebt twee regels nodig in `rewards.js` (één in `MILESTONES`, één in `reached`). Pas daarna in `tests/beloningen.spec.js` het aantal behaalde mijlpalen aan in de test met 7 dagen. Moet dat getal veranderen? Waarom wel of niet?

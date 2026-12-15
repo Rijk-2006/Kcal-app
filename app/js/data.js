@@ -8,4 +8,6 @@
 //   recent  = eten dat je eerder zelf invoerde, voor "Snel toevoegen" (blijft ook morgen staan)
 //   weights = je metingen: [{ d: '2026-12-15', kg: 68.4 }]
 //   checked = de dag waarop je voor het laatst op een voorstel tot bijstellen reageerde
-export const state = { goal: 0, protein: 0, meals: [], planned: [], recent: [], weights: [], checked: null };
+//   logged  = de dagen waarop je iets invulde: ['2026-12-15', ...]
+//   earned  = je mijlpalen en wanneer je ze haalde: { eerste: '2026-12-15' }
+export const state = { goal: 0, protein: 0, meals: [], planned: [], recent: [], weights: [], checked: null, logged: [], earned: {} };

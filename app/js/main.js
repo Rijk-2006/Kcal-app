@@ -6,6 +6,7 @@ import { load, save, clear } from './storage.js';
 import { startOnboarding } from './onboarding.js';
 import { renderPlanView } from './planview.js';
 import { renderProgress } from './progress.js';
+import { rewards, MILESTONES } from './rewards.js';
 import { THEMES, applyTheme, loadTheme, saveTheme } from './theme.js';
 import { fmt, dec, hm, svgEl as el } from './util.js';
 
@@ -39,7 +40,7 @@ function plannedFrom(p) {
 // Alles in één keer bewaren. 'profile' is een korte samenvatting van je antwoorden.
 function saveAll() {
   const profile = { sex: answers.sex, age: answers.age, height: answers.height, weight: answers.weight, target: answers.target };
-  save({ date: day, profile, meals: state.meals, planned: state.planned, recent: state.recent, weights: state.weights, surplus, checked: state.checked, answers, plan: myPlan });
+  save({ date: day, profile, meals: state.meals, planned: state.planned, recent: state.recent, weights: state.weights, surplus, checked: state.checked, logged: state.logged, earned: state.earned, answers, plan: myPlan });
 }
 
 // Nieuwe antwoorden: plan uitrekenen en bewaren. Wat je vandaag al gegeten hebt, blijft staan.
@@ -140,8 +141,16 @@ function remember(m) {
 function addMeal(m) {
   state.meals.push(m);
   remember(m);
+  const extra = markLogged();
   saveAll(); updateToday();
-  toast(`+${fmt(m.kcal)} kcal toegevoegd`, () => { state.meals = state.meals.filter(x => x !== m); });
+  toast(`+${fmt(m.kcal)} kcal toegevoegd${extra}`, () => { state.meals = state.meals.filter(x => x !== m); });
+}
+
+// Vandaag telt als bijgehouden. Geeft de tekst van een nieuwe mijlpaal terug (of '').
+function markLogged() {
+  if (!state.logged.includes(day)) state.logged.push(day);
+  const { nieuw } = rewards(state, answers, today());
+  return nieuw.length ? ` · Mijlpaal: ${nieuw.at(-1).t}` : '';
 }
 
 // Snel toevoegen: knoppen met wat je eerder zelf invoerde. Nog niets ingevoerd? Dan geen knoppen.
@@ -213,7 +222,20 @@ $('scrim').onclick = () => { sheet(false); closeFood(); };
 $('add-own').onclick = () => openFood();
 
 /* ---------- voortgang ---------- */
+// Mijlpalen en reeks op Voortgang.
+function showRewards() {
+  const r = rewards(state, answers, today());
+  if (r.nieuw.length) saveAll();
+  $('rw-total').textContent = r.total;
+  $('rw-streak').textContent = r.streak;
+  $('rw-list').innerHTML = MILESTONES.map(m => state.earned[m.id]
+    ? `<li class="earned"><b>${m.t}</b><span>${state.earned[m.id].split('-').reverse().slice(0, 2).join('-')}</span></li>`
+    : `<li><span>${m.t}</span><span>nog niet</span></li>`).join('');
+  $('rw-why').innerHTML = `Je reeks telt de dagen achter elkaar waarop je eten of je gewicht invulde. Een dag overslaan is niet erg: je mijlpalen en je totaal blijven staan. In onderzoek laten spelelementen zoals mijlpalen mensen iets meer bewegen; het effect is klein tot middelgroot en na afloop kleiner <a href="${SRC.mazeas.u}" target="_blank" rel="noopener">(Mazeas e.a. 2022)</a>. Daarom houdt de app het rustig: geen meldingen en geen straf.`;
+}
+
 function showProgress() {
+  showRewards();
   renderProgress({ state, answers, plan: myPlan, today: today(), makePlan,
     // s = nieuw overschot (Akkoord), null = terug naar normaal is hier niet nodig, undefined = alleen opnieuw tekenen
     onChange: s => {
@@ -233,7 +255,8 @@ $('w-form').onsubmit = e => {
   const d = today();
   state.weights = [...state.weights.filter(w => w.d !== d), { d, kg: Math.round(kgIn() * 10) / 10 }];
   $('w-kg').value = ''; $('w-save').disabled = true; $('w-kg').blur();
-  saveAll(); showProgress(); toast('Gewicht bewaard');
+  const extra = markLogged();
+  saveAll(); showProgress(); toast(`Gewicht bewaard${extra}`);
 };
 
 /* ---------- bronnen ---------- */
@@ -334,10 +357,12 @@ if (saved && saved.answers && saved.plan) {
   answers = saved.answers;
   myPlan = saved.plan;
   // Maaltijden alleen als ze van vandaag zijn; anders begint een nieuwe, lege dag.
-  // Oudere versies hadden nog geen 'recent', 'weights', 'surplus' of 'checked'.
+  // Oudere versies hadden nog geen 'recent', 'weights', 'surplus', 'checked', 'logged' of 'earned'.
   state.recent = saved.recent || [];
   state.weights = saved.weights || [];
   state.checked = saved.checked || null;
+  state.logged = saved.logged || [];
+  state.earned = saved.earned || {};
   surplus = saved.surplus ?? null;
   if (saved.date === today()) {
     state.meals = saved.meals || [];

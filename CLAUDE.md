@@ -54,11 +54,13 @@
 - Af: stap 0 (dit bestand), stap 1 (OPDRACHT 4-6 ingevuld, koolhydraten en vet weg, Voortgang eerlijk leeg, beloftes weg, lettertype lokaal).
 - Stappenplan af: 1 (bronnenpagina: Profiel of Plan → Alle bronnen; elke bron in SRC heeft g = groep en w = waarvoor).
 - Stappenplan af: 2 (zelf eten invoeren/aanpassen/weghalen; fotoscan weg; Snel toevoegen = `recent`, je eigen eerdere invoer).
-- Bewaard formaat: `{ date, profile, meals, planned, recent, weights, surplus, checked, answers, plan }` onder sleutel `kcal-app`; thema onder `kcal-thema`.
+- Bewaard formaat: `{ date, profile, meals, planned, recent, weights, surplus, checked, logged, earned, answers, plan }` onder sleutel `kcal-app`; thema onder `kcal-thema`.
 - Stappenplan af: 3 (gewicht op Voortgang, grafiek, na 14 dagen voorstel tot bijstellen; regels in `surplusRange`/`rateBand` in plan.js, scherm in progress.js).
 - Bewaard formaat erbij: `weights` [{d, kg}], `surplus` (bijgesteld overschot of null), `checked` (datum laatste reactie op voorstel).
-- Volgende: stappenplan stap 4 (beloningen).
-- Tests: 56 geslaagd, 0 overgeslagen.
+- Stappenplan af: 4 (mijlpalen en reeks op Voortgang, rewards.js; geen straf; bron Mazeas 2022 in SRC).
+- Bewaard formaat erbij: `logged` [datums], `earned` {id: datum}.
+- Volgende: stappenplan stap 5 (NEVO en Open Food Facts).
+- Tests: 62 geslaagd, 0 overgeslagen.
 
 ## Lessen
 Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het oploste en hoe je het de volgende keer meteen goed doet. Alleen lessen die je echt hebt gecontroleerd. Lees ze altijd eerst. Begin met wat in PR #1 al geleerd is, zoals de Playwright-versie in de cloud en de datum die in UTC werd berekend.
