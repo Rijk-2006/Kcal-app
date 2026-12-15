@@ -13,7 +13,7 @@ import { hm, svgEl } from './util.js';
 
 /* ---------- antwoorden ---------- */
 // Zo staan de antwoorden als je nog niets hebt ingevuld. null = nog niet gekozen.
-export const NEW_ANSWERS = { appetite: null, sport: null, pref: null, days: null, place: null, time: null, pain: null, why: [], target: 74, meals: 3, goal: null, sex: null, age: 20, height: 180, weight: 68, work: null, sessions: null, exp: null, wake: 7.5, sleep: 23.5, diet: [], safety: [] };
+export const NEW_ANSWERS = { appetite: null, sport: null, pref: null, days: null, place: null, time: null, pain: null, why: [], target: 74, meals: 3, goal: null, sex: null, age: 20, height: 180, weight: 68, work: null, sessions: null, exp: null, wake: 7.5, sleep: 23.5, diet: [], safety: [], own: null, ownDays: [] };
 // A = de antwoorden van nu. Alle knoppen hieronder schrijven hierin.
 const A = { ...NEW_ANSWERS };
 
@@ -29,6 +29,9 @@ export function startOnboarding({ answers = {}, replan = false, onDone, onCancel
   // Lijstjes (why, diet, safety) kopiëren we, zodat we de bewaarde versie niet per ongeluk aanpassen.
   Object.assign(A, NEW_ANSWERS, answers);
   for (const k of ['why', 'diet', 'safety']) A[k] = [...(A[k] || [])];
+  A.ownDays = (A.ownDays || []).map(d => [...d]);
+  // Oude antwoorden (van voor stappenplan 6) hebben nog geen eigen schema: die hadden het schema van de app.
+  if (replan && !A.own) A.own = 'nee';
   $('#ob-cancel').hidden = !replan;
   $('#start').textContent = replan ? 'Bewaar mijn nieuwe plan' : 'Start mijn eerste dag';
   syncUI();
@@ -63,13 +66,29 @@ function show(i, dir = 1) {
 /* ---------- mag je door? ---------- */
 function check() {
   const s = steps[cur].dataset.step;
+  if (s === 'trainplan') ownDays();
   if (s === 'streef') drawProj(A, $('#proj'), $('#proj-t'));
   const ok = {
     doel: !!A.goal, reden: A.why.length > 0, streef: A.target !== null && A.target > A.weight, jij: !!A.sex && A.age !== null && A.height !== null && A.weight !== null, dag: !!A.work, training: A.sessions !== null && !!A.exp,
-    trainplan: !!A.days && !!A.place && !!A.time && !!A.pain, leefstijl: !!A.appetite && A.sport !== null && (A.place !== 'gym' || !!A.pref), ritme: A.meals !== null && A.sleep - A.wake >= 10, wensen: A.diet.length > 0, check: A.safety.length > 0,
+    trainplan: !!A.days && !!A.place && !!A.time && !!A.pain && !!A.own && (A.own !== 'zelf' || [...Array(A.days)].every((_, i) => A.ownDays[i]?.length > 0)), leefstijl: !!A.appetite && A.sport !== null && (A.place !== 'gym' || !!A.pref), ritme: A.meals !== null && A.sleep - A.wake >= 10, wensen: A.diet.length > 0, check: A.safety.length > 0,
   }[s];
   const btn = steps[cur].querySelector('[data-next]');
   if (btn) btn.disabled = ok === false;
+}
+
+/* ---------- zelf samenstellen: per trainingsdag je oefeningen kiezen ---------- */
+// De sleutels (knie, duwH, ...) zijn de bewegingspatronen uit plan.js. In je plan komt de oefening die bij jouw plek past.
+const MOVES = { knie: 'Squat of beenpers', heup: 'Deadlift of hip thrust', been1: 'Lunge of split squat', duwH: 'Bankdrukken of push-up', duwV: 'Schouderpers', trekH: 'Roeien', trekV: 'Lat pulldown of optrekken', romp: 'Plank' };
+function ownDays() {
+  const box = $('#own-days');
+  box.hidden = A.own !== 'zelf' || !A.days;
+  if (box.hidden) return;
+  box.innerHTML = [...Array(A.days)].map((_, i) => `<p class="label">Dag ${i + 1}</p><div class="chips" data-day="${i}">${Object.entries(MOVES).map(([k, t]) => `<button class="opt small" data-v="${k}" aria-pressed="${!!A.ownDays[i]?.includes(k)}"><span><b>${t}</b></span></button>`).join('')}</div>`).join('');
+  box.querySelectorAll('[data-day] .opt').forEach(b => b.onclick = () => {
+    const i = +b.parentElement.dataset.day, d = A.ownDays[i] ||= [], k = b.dataset.v;
+    A.ownDays[i] = d.includes(k) ? d.filter(x => x !== k) : [...d, k];
+    check();
+  });
 }
 
 /* ---------- vriendelijke meldingen ---------- */

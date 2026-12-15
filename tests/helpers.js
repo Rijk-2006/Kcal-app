@@ -26,7 +26,7 @@ async function metPlan(page, extra = {}) {
 // Loopt alle vragen van het beginscherm door en komt uit bij "Jouw plan".
 // Met opties.stopBij = 'trainplan' (of een andere stap) stopt hij eerder.
 async function naarPlan(page, training = '3', opties = {}) {
-  const o = { leeftijd: null, dagen: '3', plek: 'gym', tijd: '45', pijn: 'nee', ervaring: 'start', eetlust: 'gaatwel', sport: '0', voorkeur: 'any', dieet: 'geen', stopBij: null, ...opties };
+  const o = { leeftijd: null, dagen: '3', plek: 'gym', tijd: '45', pijn: 'nee', ervaring: 'start', eetlust: 'gaatwel', sport: '0', voorkeur: 'any', dieet: 'geen', schema: 'nee', stopBij: null, ...opties };
   // Een getal zelf intypen in plaats van een knop kiezen.
   const typ = (vraag, getal) => page.locator(`#ob [data-single=${vraag}] + .own input`).fill(getal);
   if (!o.alGeopend) await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -54,7 +54,11 @@ async function naarPlan(page, training = '3', opties = {}) {
   if (o.dagenZelf) await typ('days', o.dagenZelf); else await page.locator(`#ob [data-single=days] [data-v="${o.dagen}"]`).click();
   await page.locator(`#ob [data-single=place] [data-v=${o.plek}]`).click();
   if (o.tijdZelf) await typ('time', o.tijdZelf); else await page.locator(`#ob [data-single=time] [data-v="${o.tijd}"]`).click();
-  await page.locator(`#ob [data-single=pain] [data-v=${o.pijn}]`).click(); await volgende();
+  await page.locator(`#ob [data-single=pain] [data-v=${o.pijn}]`).click();
+  await page.locator(`#ob [data-single=own] [data-v=${o.schema}]`).click();
+  // Zelf samenstellen: o.perDag = [['knie','duwH'], ...], één lijstje oefeningen per trainingsdag.
+  for (const [i, dag] of (o.perDag || []).entries()) for (const k of dag) await page.locator(`#ob [data-day="${i}"] [data-v=${k}]`).click();
+  await volgende();
   await volgende();                                                     // ritme
   await page.locator(`#ob [data-single=appetite] [data-v=${o.eetlust}]`).click();
   await page.locator(`#ob [data-single=sport] [data-v="${o.sport}"]`).click();

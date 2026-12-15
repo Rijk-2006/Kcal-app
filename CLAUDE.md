@@ -60,8 +60,10 @@
 - Stappenplan af: 4 (mijlpalen en reeks op Voortgang, rewards.js; geen straf; bron Mazeas 2022 in SRC).
 - Bewaard formaat erbij: `logged` [datums], `earned` {id: datum}.
 - Stappenplan af: 5, deels: zoeken en barcode via Open Food Facts (food.js, ZXing lokaal in app/vendor, foto i.p.v. live camera). NEVO NIET: de download vraagt akkoord met voorwaarden → open punt voor Rijk.
-- Volgende: stappenplan stap 6 (eigen trainingsschema).
-- Tests: 68 geslaagd, 0 overgeslagen.
+- Stappenplan af: 6 (vraag "Heb je al een eigen schema?" in het beginscherm; ppl/ul/fb/zelf; tip alleen bij een spiergroep < 2x per week; `lowGroups` in plan.js).
+- Bewaard formaat erbij (in `answers`): `own` (nee/ppl/ul/fb/zelf of null) en `ownDays` [[patroon, ...] per dag].
+- Volgende: stappenplan stap 7 (trainingslogboek).
+- Tests: 73 geslaagd, 0 overgeslagen.
 
 ## Lessen
 Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het oploste en hoe je het de volgende keer meteen goed doet. Alleen lessen die je echt hebt gecontroleerd. Lees ze altijd eerst. Begin met wat in PR #1 al geleerd is, zoals de Playwright-versie in de cloud en de datum die in UTC werd berekend.
@@ -72,3 +74,4 @@ Elke keer dat iets misgaat: schrijf kort op wat er misging, waarom, hoe je het o
 4. **`getByLabel` zoekt op een stukje tekst.** Wat misging: `getByLabel('Kcal')` vond ook een knop met aria-label "Pasta, 600 kcal: aanpassen". Oplossing: `getByLabel('Kcal', { exact: true })`. Volgende keer: korte labels in tests altijd met `exact: true`.
 5. **Open Food Facts zoeken geeft soms 503.** Wat misging: een echte zoekopdracht faalde met HTTP 503, ook zonder extra header; een barcode opzoeken werkte wel. Waarom: de zoekserver van Open Food Facts is soms te druk (ze hebben ook een limiet van 10 zoekopdrachten per minuut). Oplossing: de app vangt het op met een eerlijke melding; tests gebruiken `page.route` in plaats van het echte Open Food Facts. Volgende keer: echte API's nooit in de vaste tests, wel één keer met de hand proberen (een paar pogingen).
 6. **ZXing 0.21 kan geen EAN-13 maken.** Wat misging: `MultiFormatWriter` gaf "No encoder available for format 7". Oplossing: in de test de EAN-13-barcode zelf tekenen met de standaard codetabellen. Volgende keer: eerst kijken welke onderdelen een library echt exporteert (`Object.keys(ZXing)`).
+7. **Nieuwe verplichte vraag in het beginscherm.** Wat misging: na de vraag "Heb je al een eigen schema?" bleef bij "Plan opnieuw maken" de knop Volgende uit, want oude antwoorden hadden `own` nog niet. Oplossing: in `startOnboarding` bij replan een standaard invullen die past bij wat die gebruiker al had (`own = 'nee'`). Volgende keer: bij elke nieuwe verplichte vraag meteen de test van "Plan opnieuw maken" (profiel.spec) draaien en een standaard kiezen voor oude antwoorden.

@@ -99,6 +99,25 @@ export const BALANS = ['Op één been staan (30 sec per been)', 'Hiel-teen lopen
 export const DAYS = { 1: ['wo'], 2: ['ma', 'do'], 3: ['ma', 'wo', 'vr'], 4: ['ma', 'di', 'do', 'vr'], 5: ['ma', 'di', 'wo', 'vr', 'za'], 6: ['ma', 'di', 'wo', 'do', 'vr', 'za'], 7: ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'] };
 export const WEEK = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
 
+// Welke grote spiergroepen elk bewegingspatroon traint (WHO 2020 noemt "alle grote spiergroepen").
+// Bij duwen (bankdrukken, push-up) werken je schouders ook mee.
+export const GROUPS = { knie: ['Benen'], heup: ['Benen'], been1: ['Benen'], duwH: ['Borst', 'Schouders'], duwV: ['Schouders'], trekH: ['Rug'], trekV: ['Rug'], romp: ['Romp'] };
+const GROUP_ORDER = ['Benen', 'Borst', 'Schouders', 'Rug', 'Romp'];
+// Bekende schema's die je al kunt hebben (stappenplan 6). Per trainingsdag: [naam, bewegingspatronen].
+const A1 = ['knie', 'duwH', 'trekV', 'heup', 'romp', 'been1'], B1 = ['heup', 'trekH', 'duwV', 'knie', 'romp', 'been1'];
+const UP = ['duwH', 'trekH', 'duwV', 'trekV', 'romp', 'duwH'], LO = ['knie', 'heup', 'been1', 'romp', 'knie', 'heup'];
+const OWN = {
+  ppl: [['Push', ['duwH', 'duwV', 'romp']], ['Pull', ['trekV', 'trekH']], ['Benen', ['knie', 'heup', 'been1', 'romp']]],
+  ul: [['Bovenlichaam', UP], ['Onderlichaam', LO]],
+  fb: [['Hele lichaam A', A1], ['Hele lichaam B', B1]],
+};
+// Hoe vaak per week elke spiergroep aan bod komt, en welke minder dan 2 keer (WHO 2020, ACSM 2026).
+export function lowGroups(sessions) {
+  const n = Object.fromEntries(GROUP_ORDER.map(g => [g, 0]));
+  for (const s of sessions) new Set(s.keys.flatMap(k => GROUPS[k])).forEach(g => n[g]++);
+  return { n, low: GROUP_ORDER.filter(g => n[g] < 2) };
+}
+
 export function buildTraining(a) {
   const age = a.age, older = age >= 65, middle = age >= 40 && age < 65;
   const beginner = a.exp === 'start' || a.sessions === 0;
@@ -106,34 +125,33 @@ export function buildTraining(a) {
   // voorkeur telt mee (plezier = volhouden, ACSM 2026), maar veiligheid gaat voor
   const lvl = easy ? 0 : (a.place === 'gym' && a.pref === 'machine' ? 0 : 1);
   // 1 tot 7 dagen. Beginners hoogstens 3 krachtdagen (ACSM 2009); de rest van de week mag bewegen of sport zijn.
-  const days = beginner ? Math.min(3, a.days) : a.days;
-  const split = days <= 3 ? 'heel' : 'bovenonder';
+  // Heb je al een eigen schema, dan houden we jouw aantal dagen aan.
+  const own = OWN[a.own] || a.own === 'zelf' ? a.own : null;
+  const days = beginner && !own ? Math.min(3, a.days) : a.days;
+  const split = own || (days <= 3 ? 'heel' : 'bovenonder');
   // aantal oefeningen per training uit je tijd (minstens 3, zodat duwen, trekken en benen er altijd in zitten; 30 min: 4, 60+ min: 6)
   const perSession = a.time < 25 ? 3 : a.time < 40 ? 4 : a.time < 55 ? 5 : 6;
   // herhalingen: elk gewicht werkt voor spiergroei als je genoeg moeite doet (ACSM 2026);
   // beginners, 40+ en mensen met klachten krijgen lichtere gewichten met meer herhalingen
   const reps = older ? '8–12' : (easy || middle) ? '10–15' : '6–12';
-  // sets per oefening zo dat elke spiergroep richting ~10 sets per week gaat (ACSM 2026); beginners starten met 2 (ACSM 2009)
-  const hitsPerWeek = split === 'heel' ? days : Math.floor(days / 2);
-  // minstens 4 sets per spiergroep per week (Iversen 2021), dus bij 1 dag meer sets per oefening
-  const sets = Math.min(4, Math.max(2, beginner ? Math.ceil(4 / hitsPerWeek) : Math.round(10 / hitsPerWeek)));
   const pick = k => EX[k][a.place][lvl];
   let sessions;
-  if (split === 'heel') {
-    const A1 = ['knie', 'duwH', 'trekV', 'heup', 'romp', 'been1'];
-    const B1 = ['heup', 'trekH', 'duwV', 'knie', 'romp', 'been1'];
-    sessions = DAYS[days].map((d, i) => ({ day: d, name: `Hele lichaam ${i % 2 ? 'B' : 'A'}`, ex: (i % 2 ? B1 : A1).slice(0, perSession).map(pick) }));
-  } else {
-    const UP = ['duwH', 'trekH', 'duwV', 'trekV', 'romp', 'duwH'];
-    const LO = ['knie', 'heup', 'been1', 'romp', 'knie', 'heup'];
-    sessions = DAYS[days].map((d, i) => ({ day: d, name: i % 2 ? 'Onderlichaam' : 'Bovenlichaam', ex: (i % 2 ? LO : UP).slice(0, perSession).map(pick) }))
-      .map(s => ({ ...s, ex: [...new Set(s.ex)] }));
+  if (own === 'zelf') sessions = DAYS[days].map((d, i) => ({ day: d, name: `Dag ${i + 1}`, keys: (a.ownDays || [])[i] || [] }));
+  else {
+    const T = OWN[own] || (split === 'heel' ? [['Hele lichaam A', A1], ['Hele lichaam B', B1]] : [['Bovenlichaam', UP], ['Onderlichaam', LO]]);
+    sessions = DAYS[days].map((d, i) => ({ day: d, name: T[i % T.length][0], keys: [...new Set(T[i % T.length][1].slice(0, perSession))] }));
   }
+  sessions.forEach(s => s.ex = [...new Set(s.keys.map(pick))]);
+  const { n, low } = lowGroups(sessions);
+  // sets per oefening zo dat elke spiergroep richting ~10 sets per week gaat (ACSM 2026); beginners starten met 2 (ACSM 2009)
+  const hitsPerWeek = own ? Math.max(1, Math.min(...Object.values(n).filter(x => x > 0))) : split === 'heel' ? days : Math.floor(days / 2);
+  // minstens 4 sets per spiergroep per week (Iversen 2021), dus bij 1 dag meer sets per oefening
+  const sets = Math.min(4, Math.max(2, beginner ? Math.ceil(4 / hitsPerWeek) : Math.round(10 / hitsPerWeek)));
   if (older) sessions.forEach(s => s.balance = true);
   const effort = older ? 'Stop ruim voor het uiterste: je moet nog 2 à 3 herhalingen kunnen.' : 'Stop als je er nog 1 à 3 had gekund. Tot het uiterste gaan is niet nodig.';
   // zwaarder voor kracht (ACSM 2026); niet voor beginners, 40+ of bij pijn, want die krijgen lichtere gewichten met meer herhalingen
   const strong = a.why.includes('sterker') && !easy && !middle;
-  return { days, askedDays: a.days, split, sets, reps, sessions, effort, older, beginner, easy, strong, place: a.place, time: a.time };
+  return { days, askedDays: a.days, split, own, low: own ? low : [], sets, reps, sessions, effort, older, beginner, easy, strong, place: a.place, time: a.time };
 }
 
 /* ---------- hulpjes bij het plan ---------- */

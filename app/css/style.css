@@ -274,3 +274,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .toast button { color: var(--lime); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* eigen schema: per dag oefeningen kiezen, en de tip bij je trainingsplan */
+#own-days .chips{display:flex;flex-wrap:wrap;gap:8px}
+#own-days .chips .opt{width:auto;min-height:40px;padding:8px 12px}
+.tp .tip{margin:10px 16px 0;padding:12px 14px;border-radius:var(--r-ctrl);background:var(--raised);color:var(--soft);font-size:14px;line-height:1.45}
+.tp .tip b{display:block;margin-bottom:2px;color:var(--text)}

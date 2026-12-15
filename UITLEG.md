@@ -176,3 +176,31 @@ Bij elke oefening hoort een test. Doe de oefening, draai `npm test` en kijk of a
 - In de tests doet `page.route(...)` alsof hij Open Food Facts is. Zo hangen de tests niet af van internet.
 
 **Oefening.** In `food.js` staat `page_size=20`. Maak er 5 van en zoek in de app op "kwark". Hoeveel resultaten zie je nu? Zet het daarna terug.
+
+## Stappenplan 6. Je eigen trainingsschema
+**Wat het doet.** In het beginscherm, bij "Jouw training", staat de vraag **"Heb je al een eigen schema?"**. Je kiest:
+- **Nee, maak er een voor mij**: de app maakt een schema, net als eerst.
+- **Push / pull / legs**: een dag duwen (borst, schouders), een dag trekken (rug), een dag benen.
+- **Upper / lower**: om en om bovenlichaam en onderlichaam.
+- **Full body**: elke training je hele lichaam.
+- **Zelf samenstellen**: per trainingsdag kies je je oefeningen. Je kunt pas verder als elke dag minstens één oefening heeft.
+
+Daarna telt de app hoe vaak elke grote spiergroep (benen, borst, schouders, rug, romp) per week aan bod komt. Is dat minder dan 2 keer, dan zie je bij je trainingsplan één **tip** met die spiergroepen. Anders zie je niets. Je schema blijft van jou: de app verandert het niet.
+
+**Waarom 2 keer?** De WHO (2020) raadt aan om "op 2 of meer dagen per week alle grote spiergroepen" te trainen; de ACSM (2026) zegt hetzelfde. Dat staat al in de bronnen van het plan.
+
+**Een keuze die ik maakte.** Bij duwen (bankdrukken, push-up) werken je schouders mee, dus dat telt ook voor schouders. Armen tel ik niet apart: die werken mee bij duwen en trekken.
+
+**Bestanden.** `app/index.html` (de vraag), `app/js/onboarding.js` (`MOVES`, `ownDays()` voor de knoppen per dag), `app/js/plan.js` (`GROUPS`, `OWN`, `lowGroups()`, en `buildTraining` gebruikt jouw schema), `app/js/planview.js` (de tip en de namen van de schema's), test: `tests/schema.spec.js`.
+
+**Bewaren.** In je antwoorden staan nu ook `own` (welk schema) en `ownDays` (bij zelf samenstellen: per dag een lijstje). Oude antwoorden zonder deze twee laden gewoon: dan krijg je het schema dat de app maakt.
+
+**JavaScript.**
+- `Object.fromEntries(...)`: maakt een object uit paren, hier `{ Benen: 0, Borst: 0, ... }` om te tellen.
+- `s.keys.flatMap(k => GROUPS[k])`: van elke oefening de spiergroepen, samen in één lijst.
+- `filter(g => n[g] < 2)`: alleen de spiergroepen die minder dan 2 keer voorkomen.
+- `A.ownDays[i] ||= []`: "als dag i nog geen lijstje heeft, maak dan een leeg lijstje".
+
+**Oefening.** Voeg "Armen" toe als spiergroep: een nieuwe oefening `arm: 'Biceps curl'` in `MOVES` en in `EX` (plan.js), en `arm: ['Armen']` in `GROUPS`. Vergeet `GROUP_ORDER` niet. Wat gebeurt er nu met de tip bij push/pull/legs? Is dat eerlijk, als armen ook meewerken bij duwen en trekken?
+
+---

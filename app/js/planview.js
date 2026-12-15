@@ -56,12 +56,14 @@ const IC = {
 };
 
 /* ---------- trainingsplan ---------- */
+// Hoe het schema heet, in gewone woorden.
+const SPLIT_TXT = { heel: 'Je hele lichaam per training', bovenonder: 'Om en om boven- en onderlichaam', ppl: 'Push, pull en benen', ul: 'Upper/lower: boven- en onderlichaam', fb: 'Full body: je hele lichaam per training', zelf: 'Je eigen schema' };
 function renderTraining(q, tr) {
   const placeTxt = { gym: 'in de sportschool', thuisgewicht: 'thuis met halters of elastieken', thuis: 'thuis zonder spullen' }[tr.place];
-  const splitTxt = tr.split === 'heel' ? 'je hele lichaam per training' : 'om en om boven- en onderlichaam';
+  const splitTxt = SPLIT_TXT[tr.split].toLowerCase();
   const why = [
-    `Elke grote spiergroep krijgt minstens 2 keer per week werk, zoals de WHO en de ACSM aanraden ${cite('who')} ${cite('acsm26')}.`,
-    tr.split === 'heel' ? `Met ${tr.days} dagen werkt een training voor je hele lichaam het best ${cite('acsm')}.` : `Met ${tr.days} dagen kun je boven- en onderlichaam afwisselen; elke spiergroep komt dan nog steeds 2 keer per week aan bod ${cite('acsm26')}.`,
+    tr.own ? `Je houdt je eigen schema aan. De app telt hoe vaak elke grote spiergroep per week aan bod komt; de WHO en de ACSM raden minstens 2 keer aan ${cite('who')} ${cite('acsm26')}.` : `Elke grote spiergroep krijgt minstens 2 keer per week werk, zoals de WHO en de ACSM aanraden ${cite('who')} ${cite('acsm26')}.`,
+    tr.own ? '' : tr.split === 'heel' ? `Met ${tr.days} dagen werkt een training voor je hele lichaam het best ${cite('acsm')}.` : `Met ${tr.days} dagen kun je boven- en onderlichaam afwisselen; elke spiergroep komt dan nog steeds 2 keer per week aan bod ${cite('acsm26')}.`,
     tr.beginner ? `Je begint met 2 sets per oefening; voor beginners geeft dat al bijna evenveel resultaat als meer sets ${cite('acsm')}.` : `Met ${tr.sets} sets per oefening kom je rond de 10 sets per spiergroep per week, het advies voor spiergroei ${cite('acsm26')}.`,
     `Lichte en zware gewichten werken allebei voor spiergroei, zolang je genoeg moeite doet ${cite('acsm26')}. ${tr.easy ? 'Daarom kiezen we gewichten waarmee je ' + tr.reps + ' keer kunt: makkelijker om de techniek te leren en vriendelijker voor je gewrichten.' : ''}`,
     tr.place !== 'gym' ? `Thuis trainen met je eigen gewicht of elastieken werkt ook goed ${cite('acsm26')}.` : '',
@@ -71,7 +73,8 @@ function renderTraining(q, tr) {
   q('.tp').innerHTML = `
     <div class="dh"><b>Jouw trainingsplan</b><span>${tr.days} dagen per week, ${splitTxt}, ${placeTxt}, ongeveer ${tr.time} minuten</span></div>
     <div class="week">${WEEK.map(d => { const s = tr.sessions.find(x => x.day === d); return `<span class="${s ? 'on' : ''}">${d}</span>`; }).join('')}</div>
-    <div class="sess">${tr.sessions.slice(0, tr.split === 'heel' ? 2 : 2).map(s => `
+    ${tr.low.length ? `<div class="tip"><b>Tip</b> Deze spiergroepen komen minder dan 2 keer per week aan bod: ${tr.low.join(', ')}. De WHO en de ACSM raden minstens 2 keer per week aan ${cite('who')} ${cite('acsm26')}. Zet er bijvoorbeeld een oefening voor op een andere dag.</div>` : ''}
+    <div class="sess">${tr.sessions.filter((s, i, all) => all.findIndex(x => x.name === s.name) === i).map(s => `
       <div class="s"><b>${s.name}</b><span class="m">${tr.sets} sets van ${tr.reps} herhalingen</span>
         <ol>${s.ex.map(e => `<li>${e}</li>`).join('')}${s.balance ? `<li class="bal">Balans: ${BALANS.join(', ')}</li>` : ''}</ol></div>`).join('')}
     </div>
@@ -186,7 +189,7 @@ function renderPlan(q, A, uid, adjSurplus) {
   const top = [
     [fmt(p.kcal), '', 'kcal per dag', `Zo kom je ongeveer ${dec(p.rate, 2)} kg per week aan`],
     [p.protein, 'g', 'eiwit per dag', `Verdeeld over ${p.meals} keer, ongeveer ${p.perMeal} g per keer`],
-    [tr.days, 'x', 'trainen per week', `${tr.split === 'heel' ? 'Hele lichaam' : 'Boven- en onderlichaam om en om'}, ongeveer ${tr.time} minuten`],
+    [tr.days, 'x', 'trainen per week', `${SPLIT_TXT[tr.split]}, ongeveer ${tr.time} minuten`],
   ];
   q('.top3').innerHTML = `<h2>Je 3 belangrijkste punten</h2><ol>${top.map(([n, u, t, d]) => `<li><span class="n">${n}${u ? `<small>${u}</small>` : ''}</span><span class="t">${t}<span>${d}</span></span></li>`).join('')}</ol>`;
   const surplus = Math.round(p.kcal - p.maintain);
