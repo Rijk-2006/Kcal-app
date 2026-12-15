@@ -229,3 +229,22 @@ Daarna telt de app hoe vaak elke grote spiergroep (benen, borst, schouders, rug,
 **Oefening.** Laat bij **Vandaag** ook het totaal zien: "Totaal: 3 sets, 27 herhalingen". Gebruik `todays.length` en `reduce`. Schrijf er een test bij in `tests/logboek.spec.js`.
 
 ---
+
+## Stappenplan 8. Verbrande kcal per training: overgeslagen
+**Wat er gebeurde.** Deze stap is bewust niet gebouwd. Er is geen nieuwe code.
+
+**Waarom niet?** Ik heb het opgezocht in het 2024 Adult Compendium of Physical Activities (pacompendium.com). Daar staat krachttraining met "meerdere oefeningen, 8–15 herhalingen" op **3,5 MET** (code 02054) en zware krachttraining (powerlifting, bodybuilding) op **6,0 MET** (code 02050). 1 MET is wat je in rust verbruikt.
+
+Een rekenvoorbeeld met het standaardvoorbeeld (man, 20 jaar, 180 cm, 68 kg, 3 keer per week 45 minuten):
+- **Volgens het Compendium:** (3,5 − 1) × 68 kg × 0,75 uur × 3 keer ÷ 7 dagen ≈ **55 kcal per dag**. Bij 6,0 MET is dat ongeveer 110. We halen er 1 MET af, omdat je rustverbruik al in je plan zit.
+- **Wat het plan nu doet:** voor 3 of 4 trainingen per week gaat je activiteit (PAL) 0,2 omhoog. Dat is 0,2 × 1.710 kcal rustverbruik ≈ **340 kcal per dag**.
+
+Die twee verschillen 3 tot 6 keer. Met MET-waarden zou je dagdoel dus met zo'n 300 kcal omlaag gaan. Dat is een grote verandering aan het belangrijkste getal van de app, op basis van een gemiddelde. Het Compendium geeft gemiddelden voor groepen mensen, en het verschil tussen 3,5 en 6,0 hangt af van hoe zwaar je traint. De app weet dat niet.
+
+Er is ook een betere manier, en die zit al in de app: na twee weken vergelijkt hij je echte weekgemiddelden en stelt hij je dagdoel bij (Iraki e.a. 2019). Dat meet wat je lichaam echt doet. Tel je training er nog eens apart bij op, dan tel je hem dubbel.
+
+**Open vraag voor jou (Rijk).** Wil je de verhoging van 0,1 tot 0,3 PAL vervangen door MET-waarden? Dan gaat je dagdoel omlaag. Mijn advies: laat het zo en vertrouw op het bijstellen na twee weken. Komt het plan te hoog uit, dan zie je dat aan je gewicht en stelt de app het bij.
+
+**Oefening.** Reken het zelf uit voor jouw eigen gewicht, jouw aantal trainingen en jouw tijd per training. Doe het één keer met 3,5 MET en één keer met 6,0 MET. Hoeveel kcal per dag scheelt het met wat jouw plan nu optelt (0,1, 0,2 of 0,3 × je rustverbruik)? Je rustverbruik staat bij "Waarom?" onder je dagdoel.
+
+---

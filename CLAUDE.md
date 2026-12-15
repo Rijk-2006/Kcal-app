@@ -64,7 +64,8 @@
 - Bewaard formaat erbij (in `answers`): `own` (nee/ppl/ul/fb/zelf of null) en `ownDays` [[patroon, ...] per dag].
 - Stappenplan af: 7 (trainingslogboek: kaart Training op Vandaag → scherm `s-training`, training.js; vorige keer, sets van vandaag, grafiek zwaarste set per dag).
 - Bewaard formaat erbij: `workouts` [{d, ex, r, kg}] (kg 0 = eigen gewicht).
-- Volgende: stappenplan stap 8 (MET of overslaan).
+- Stappenplan 8: overgeslagen met uitleg (UITLEG.md). Compendium 2024: 02054 = 3,5 MET, 02050 = 6,0 MET → ~55-110 kcal/dag; plan() telt +0,2 PAL ≈ 340 kcal/dag. Open vraag voor Rijk in de PR.
+- Volgende: stappenplan stap 9 (meegroeien).
 - Tests: 79 geslaagd, 0 overgeslagen.
 
 ## Lessen
